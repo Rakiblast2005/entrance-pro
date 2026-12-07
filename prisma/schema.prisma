@@ -1,0 +1,827 @@
+generator client {
+  provider   = "prisma-client-js"
+  engineType = "client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id              String               @id @default(uuid()) @db.Uuid
+  email           String               @unique
+  name            String
+  passwordHash    String?              @map("password_hash")
+  role            Role                 @default(STUDENT)
+  authProvider    String               @default("local") @map("auth_provider")
+  externalId      String?              @unique @map("external_id")
+  isActive        Boolean              @default(true) @map("is_active")
+  createdAt       DateTime             @default(now()) @map("created_at")
+  updatedAt       DateTime             @updatedAt @map("updated_at")
+  adminUser       AdminUser?
+  auditLogs       AuditLog[]
+  bookmarks       BookmarkedChapter[]
+  bookmarkedExams BookmarkedExam[]
+  mockTests       MockTest[]
+  notifications   Notification[]
+  resetTokens     PasswordResetToken[]
+  reports         PerformanceReport[]
+  savedQuestions  SavedQuestion[]
+  attempts        StudentAttempt[]
+  enrollments     StudentExam[]
+  profile         StudentProfile?
+  progress        StudentProgress[]
+  plans           StudyPlan[]
+
+  @@map("users")
+}
+
+model StudentProfile {
+  id                String           @id @default(uuid()) @db.Uuid
+  userId            String           @unique @map("user_id") @db.Uuid
+  school            String?
+  city              String?
+  preparationLevel  PreparationLevel @default(BEGINNER) @map("preparation_level")
+  studyHoursPerDay  Float            @default(2) @map("study_hours_per_day")
+  preferredSubjects String[]         @default([]) @map("preferred_subjects")
+  createdAt         DateTime         @default(now()) @map("created_at")
+  updatedAt         DateTime         @updatedAt @map("updated_at")
+  user              User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("student_profiles")
+}
+
+model AdminUser {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @unique @map("user_id") @db.Uuid
+  scopes    String[] @default([])
+  createdAt DateTime @default(now()) @map("created_at")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("admin_users")
+}
+
+model PasswordResetToken {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  tokenHash String    @unique @map("token_hash")
+  expiresAt DateTime  @map("expires_at")
+  usedAt    DateTime? @map("used_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("password_reset_tokens")
+}
+
+model University {
+  id            String             @id @default(uuid()) @db.Uuid
+  slug          String             @unique
+  name          String
+  shortName     String             @map("short_name")
+  officialUrl   String?            @map("official_url")
+  status        VerificationStatus @default(PENDING)
+  verifiedAt    DateTime?          @map("verified_at")
+  createdAt     DateTime           @default(now()) @map("created_at")
+  updatedAt     DateTime           @updatedAt @map("updated_at")
+  state         String?
+  city          String?
+  archivedAt    DateTime?          @map("archived_at")
+  archiveReason String?            @map("archive_reason")
+  campuses      Campus[]
+  exams         Examination[]
+
+  @@map("universities")
+}
+
+model Examination {
+  id                  String              @id @default(uuid()) @db.Uuid
+  universityId        String?             @map("university_id") @db.Uuid
+  slug                String              @unique
+  code                String
+  name                String
+  description         String?
+  streamOptions       String[]            @default([]) @map("stream_options")
+  accentColor         String              @default("#4f46e5") @map("accent_color")
+  isActive            Boolean             @default(true) @map("is_active")
+  status              VerificationStatus  @default(PENDING)
+  sourceUrl           String?             @map("source_url")
+  verifiedAt          DateTime?           @map("verified_at")
+  officialExamDate    DateTime?           @map("official_exam_date")
+  createdAt           DateTime            @default(now()) @map("created_at")
+  updatedAt           DateTime            @updatedAt @map("updated_at")
+  fullName            String?             @map("full_name")
+  category            ExamCategory        @default(PRIVATE_UNIVERSITY)
+  lifecycle           ExamLifecycle       @default(UNVERIFIED)
+  conductingAuthority String?             @map("conducting_authority")
+  state               String?
+  notes               String?
+  academicYear        String?             @map("academic_year")
+  mode                String?
+  officialWebsite     String?             @map("official_website")
+  admissionWebsite    String?             @map("admission_website")
+  archivedAt          DateTime?           @map("archived_at")
+  archiveReason       String?             @map("archive_reason")
+  replacedById        String?             @map("replaced_by_id") @db.Uuid
+  verification_passes Int                 @default(0)
+  last_verified_note  String?
+  announcements       Announcement[]
+  bookmarkedBy        BookmarkedExam[]
+  aliases             ExamAlias[]
+  facts               ExamFact[]
+  keyDates            ExamKeyDate[]
+  patterns            ExamPattern[]
+  replacedBy          Examination?        @relation("ExamReplacement", fields: [replacedById], references: [id])
+  replaces            Examination[]       @relation("ExamReplacement")
+  university          University?         @relation(fields: [universityId], references: [id])
+  mockTests           MockTest[]
+  monitorSources      MonitorSource[]
+  papers              PreviousYearPaper[]
+  questions           Question[]
+  enrollments         StudentExam[]
+  syllabi             Syllabus[]
+
+  @@index([universityId])
+  @@index([category, lifecycle])
+  @@index([state])
+  @@map("examinations")
+}
+
+model ExamPattern {
+  id                     String             @id @default(uuid()) @db.Uuid
+  examinationId          String             @map("examination_id") @db.Uuid
+  version                Int                @default(1)
+  label                  String
+  effectiveYear          Int?               @map("effective_year")
+  durationMinutes        Int                @map("duration_minutes")
+  totalQuestions         Int                @map("total_questions")
+  totalMarks             Float?             @map("total_marks")
+  negativeMarking        Boolean            @default(false) @map("negative_marking")
+  navigationRules        Json               @default("{}") @map("navigation_rules")
+  markingScheme          Json               @default("{}") @map("marking_scheme")
+  difficultyDistribution Json               @default("{}") @map("difficulty_distribution")
+  notes                  String?
+  isCurrent              Boolean            @default(true) @map("is_current")
+  status                 VerificationStatus @default(PENDING)
+  sourceUrl              String?            @map("source_url")
+  verifiedAt             DateTime?          @map("verified_at")
+  createdAt              DateTime           @default(now()) @map("created_at")
+  updatedAt              DateTime           @updatedAt @map("updated_at")
+  academicYear           String?            @map("academic_year")
+  examination            Examination        @relation(fields: [examinationId], references: [id], onDelete: Cascade)
+  sections               ExamSection[]
+  mockTests              MockTest[]
+  attempts               StudentAttempt[]
+
+  @@unique([examinationId, version])
+  @@map("exam_patterns")
+}
+
+model ExamSection {
+  id                  String       @id @default(uuid()) @db.Uuid
+  patternId           String       @map("pattern_id") @db.Uuid
+  subjectId           String?      @map("subject_id") @db.Uuid
+  name                String
+  position            Int
+  stream              String?
+  questionCount       Int          @map("question_count")
+  marksPerQuestion    Float?       @map("marks_per_question")
+  negativeMarks       Float        @default(0) @map("negative_marks")
+  questionType        QuestionType @default(MCQ) @map("question_type")
+  timeLimitMinutes    Int?         @map("time_limit_minutes")
+  isOptional          Boolean      @default(false) @map("is_optional")
+  optionalMaxAttempts Int?         @map("optional_max_attempts")
+  partialMarking      Json?        @map("partial_marking")
+  pattern             ExamPattern  @relation(fields: [patternId], references: [id], onDelete: Cascade)
+  subject             Subject?     @relation(fields: [subjectId], references: [id])
+
+  @@unique([patternId, position])
+  @@map("exam_sections")
+}
+
+model Subject {
+  id        String        @id @default(uuid()) @db.Uuid
+  slug      String        @unique
+  name      String
+  sections  ExamSection[]
+  questions Question[]
+  units     Unit[]
+
+  @@map("subjects")
+}
+
+model Syllabus {
+  id            String             @id @default(uuid()) @db.Uuid
+  examinationId String             @map("examination_id") @db.Uuid
+  version       Int                @default(1)
+  status        VerificationStatus @default(PENDING)
+  sourceUrl     String?            @map("source_url")
+  sourceFileUrl String?            @map("source_file_url")
+  verifiedAt    DateTime?          @map("verified_at")
+  createdAt     DateTime           @default(now()) @map("created_at")
+  examination   Examination        @relation(fields: [examinationId], references: [id], onDelete: Cascade)
+  units         Unit[]
+
+  @@unique([examinationId, version])
+  @@map("syllabi")
+}
+
+model Unit {
+  id         String    @id @default(uuid()) @db.Uuid
+  syllabusId String    @map("syllabus_id") @db.Uuid
+  subjectId  String    @map("subject_id") @db.Uuid
+  title      String
+  position   Int
+  chapters   Chapter[]
+  subject    Subject   @relation(fields: [subjectId], references: [id])
+  syllabus   Syllabus  @relation(fields: [syllabusId], references: [id], onDelete: Cascade)
+
+  @@index([syllabusId, subjectId])
+  @@map("units")
+}
+
+model Chapter {
+  id        String              @id @default(uuid()) @db.Uuid
+  unitId    String              @map("unit_id") @db.Uuid
+  title     String
+  position  Int
+  bookmarks BookmarkedChapter[]
+  unit      Unit                @relation(fields: [unitId], references: [id], onDelete: Cascade)
+  questions Question[]
+  topics    Topic[]
+
+  @@index([unitId])
+  @@map("chapters")
+}
+
+model Topic {
+  id               String            @id @default(uuid()) @db.Uuid
+  chapterId        String            @map("chapter_id") @db.Uuid
+  parentTopicId    String?           @map("parent_topic_id") @db.Uuid
+  title            String
+  position         Int
+  theory           String?
+  formulas         String?
+  shortNotes       String?           @map("short_notes")
+  difficulty       Difficulty        @default(MEDIUM)
+  estimatedMinutes Int?              @map("estimated_minutes")
+  questions        Question[]
+  progress         StudentProgress[]
+  chapter          Chapter           @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+  parent           Topic?            @relation("SubTopics", fields: [parentTopicId], references: [id])
+  children         Topic[]           @relation("SubTopics")
+
+  @@index([chapterId])
+  @@map("topics")
+}
+
+model PreviousYearPaper {
+  id            String      @id @default(uuid()) @db.Uuid
+  examinationId String      @map("examination_id") @db.Uuid
+  year          Int
+  shift         String?
+  fileUrl       String?     @map("file_url")
+  fileHash      String?     @unique @map("file_hash")
+  status        PaperStatus @default(UPLOADED)
+  uploadedById  String?     @map("uploaded_by_id") @db.Uuid
+  verified      Boolean     @default(false)
+  sourceNote    String?     @map("source_note")
+  extractionLog Json?       @map("extraction_log")
+  createdAt     DateTime    @default(now()) @map("created_at")
+  examination   Examination @relation(fields: [examinationId], references: [id], onDelete: Cascade)
+  questions     Question[]
+
+  @@index([examinationId, year])
+  @@map("previous_year_papers")
+}
+
+model Question {
+  id            String             @id @default(uuid()) @db.Uuid
+  examinationId String             @map("examination_id") @db.Uuid
+  subjectId     String             @map("subject_id") @db.Uuid
+  chapterId     String?            @map("chapter_id") @db.Uuid
+  topicId       String?            @map("topic_id") @db.Uuid
+  paperId       String?            @map("paper_id") @db.Uuid
+  statement     String
+  type          QuestionType       @default(MCQ)
+  difficulty    Difficulty         @default(MEDIUM)
+  correctAnswer String             @map("correct_answer")
+  explanation   String?
+  source        QuestionSource     @default(MANUAL)
+  year          Int?
+  marks         Float              @default(1)
+  negativeMarks Float              @default(0) @map("negative_marks")
+  reviewStatus  ReviewStatus       @default(DRAFT) @map("review_status")
+  contentHash   String             @unique @map("content_hash")
+  isSample      Boolean            @default(false) @map("is_sample")
+  createdAt     DateTime           @default(now()) @map("created_at")
+  updatedAt     DateTime           @updatedAt @map("updated_at")
+  mockLinks     MockTestQuestion[]
+  options       QuestionOption[]
+  chapter       Chapter?           @relation(fields: [chapterId], references: [id])
+  examination   Examination        @relation(fields: [examinationId], references: [id])
+  paper         PreviousYearPaper? @relation(fields: [paperId], references: [id])
+  subject       Subject            @relation(fields: [subjectId], references: [id])
+  topic         Topic?             @relation(fields: [topicId], references: [id])
+  saved         SavedQuestion[]
+  answers       StudentAnswer[]
+
+  @@index([examinationId, subjectId, chapterId, difficulty])
+  @@index([reviewStatus])
+  @@map("questions")
+}
+
+model QuestionOption {
+  id         String   @id @default(uuid()) @db.Uuid
+  questionId String   @map("question_id") @db.Uuid
+  label      String
+  text       String
+  position   Int
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([questionId, label])
+  @@map("question_options")
+}
+
+model MockTest {
+  id              String             @id @default(uuid()) @db.Uuid
+  examinationId   String             @map("examination_id") @db.Uuid
+  patternId       String?            @map("pattern_id") @db.Uuid
+  createdById     String?            @map("created_by_id") @db.Uuid
+  title           String
+  category        MockCategory       @default(FULL_LENGTH)
+  durationMinutes Int                @map("duration_minutes")
+  totalMarks      Float              @map("total_marks")
+  isSample        Boolean            @default(false) @map("is_sample")
+  createdAt       DateTime           @default(now()) @map("created_at")
+  questions       MockTestQuestion[]
+  createdBy       User?              @relation(fields: [createdById], references: [id])
+  examination     Examination        @relation(fields: [examinationId], references: [id])
+  pattern         ExamPattern?       @relation(fields: [patternId], references: [id])
+  attempts        StudentAttempt[]
+
+  @@index([examinationId, category])
+  @@map("mock_tests")
+}
+
+model MockTestQuestion {
+  id          String   @id @default(uuid()) @db.Uuid
+  mockTestId  String   @map("mock_test_id") @db.Uuid
+  questionId  String   @map("question_id") @db.Uuid
+  position    Int
+  sectionName String?  @map("section_name")
+  mockTest    MockTest @relation(fields: [mockTestId], references: [id], onDelete: Cascade)
+  question    Question @relation(fields: [questionId], references: [id])
+
+  @@unique([mockTestId, position])
+  @@unique([mockTestId, questionId])
+  @@map("mock_test_questions")
+}
+
+model StudentAttempt {
+  id             String             @id @default(uuid()) @db.Uuid
+  userId         String             @map("user_id") @db.Uuid
+  mockTestId     String             @map("mock_test_id") @db.Uuid
+  status         AttemptStatus      @default(IN_PROGRESS)
+  startedAt      DateTime           @default(now()) @map("started_at")
+  submittedAt    DateTime?          @map("submitted_at")
+  deadlineAt     DateTime           @map("deadline_at")
+  score          Float?
+  patternId      String?            @map("pattern_id") @db.Uuid
+  patternVersion Int?               @map("pattern_version")
+  report         PerformanceReport?
+  answers        StudentAnswer[]
+  mockTest       MockTest           @relation(fields: [mockTestId], references: [id])
+  pattern        ExamPattern?       @relation(fields: [patternId], references: [id])
+  user           User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, startedAt])
+  @@map("student_attempts")
+}
+
+model StudentAnswer {
+  id           String         @id @default(uuid()) @db.Uuid
+  attemptId    String         @map("attempt_id") @db.Uuid
+  questionId   String         @map("question_id") @db.Uuid
+  selected     String?
+  status       AnswerStatus   @default(NOT_VISITED)
+  timeSpentSec Int            @default(0) @map("time_spent_sec")
+  isCorrect    Boolean?       @map("is_correct")
+  marksAwarded Float?         @map("marks_awarded")
+  updatedAt    DateTime       @updatedAt @map("updated_at")
+  attempt      StudentAttempt @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  question     Question       @relation(fields: [questionId], references: [id])
+
+  @@unique([attemptId, questionId])
+  @@map("student_answers")
+}
+
+model PerformanceReport {
+  id         String         @id @default(uuid()) @db.Uuid
+  attemptId  String         @unique @map("attempt_id") @db.Uuid
+  userId     String         @map("user_id") @db.Uuid
+  summary    Json
+  aiAnalysis Json?          @map("ai_analysis")
+  createdAt  DateTime       @default(now()) @map("created_at")
+  attempt    StudentAttempt @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  user       User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("performance_reports")
+}
+
+model StudentExam {
+  id             String      @id @default(uuid()) @db.Uuid
+  userId         String      @map("user_id") @db.Uuid
+  examinationId  String      @map("examination_id") @db.Uuid
+  stream         String?
+  targetExamDate DateTime?   @map("target_exam_date")
+  targetScore    Float?      @map("target_score")
+  isPrimary      Boolean     @default(false) @map("is_primary")
+  createdAt      DateTime    @default(now()) @map("created_at")
+  archivedAt     DateTime?   @map("archived_at")
+  archiveReason  String?     @map("archive_reason")
+  noticeAckAt    DateTime?   @map("notice_ack_at")
+  examination    Examination @relation(fields: [examinationId], references: [id])
+  user           User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, examinationId])
+  @@map("student_exams")
+}
+
+model StudentProgress {
+  id        String         @id @default(uuid()) @db.Uuid
+  userId    String         @map("user_id") @db.Uuid
+  topicId   String         @map("topic_id") @db.Uuid
+  status    ProgressStatus @default(NOT_STARTED)
+  updatedAt DateTime       @updatedAt @map("updated_at")
+  topic     Topic          @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  user      User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, topicId])
+  @@map("student_progress")
+}
+
+model StudyPlan {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  title     String
+  plan      Json
+  isActive  Boolean  @default(true) @map("is_active")
+  createdAt DateTime @default(now()) @map("created_at")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("study_plans")
+}
+
+model SavedQuestion {
+  id         String   @id @default(uuid()) @db.Uuid
+  userId     String   @map("user_id") @db.Uuid
+  questionId String   @map("question_id") @db.Uuid
+  createdAt  DateTime @default(now()) @map("created_at")
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, questionId])
+  @@map("saved_questions")
+}
+
+model BookmarkedChapter {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  chapterId String   @map("chapter_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at")
+  chapter   Chapter  @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, chapterId])
+  @@map("bookmarked_chapters")
+}
+
+model Announcement {
+  id            String               @id @default(uuid()) @db.Uuid
+  examinationId String?              @map("examination_id") @db.Uuid
+  title         String
+  body          String?
+  category      AnnouncementCategory @default(OTHER)
+  sourceUrl     String?              @map("source_url")
+  status        VerificationStatus   @default(PENDING)
+  isSample      Boolean              @default(false) @map("is_sample")
+  publishedAt   DateTime?            @map("published_at")
+  lastCheckedAt DateTime?            @map("last_checked_at")
+  verifiedById  String?              @map("verified_by_id") @db.Uuid
+  createdAt     DateTime             @default(now()) @map("created_at")
+  examination   Examination?         @relation(fields: [examinationId], references: [id])
+
+  @@index([examinationId, publishedAt])
+  @@map("announcements")
+}
+
+model MonitorSource {
+  id            String             @id @default(uuid()) @db.Uuid
+  examinationId String?            @map("examination_id") @db.Uuid
+  url           String
+  label         String
+  contentHash   String?            @map("content_hash")
+  lastCheckedAt DateTime?          @map("last_checked_at")
+  lastStatus    String?            @map("last_status")
+  isActive      Boolean            @default(true) @map("is_active")
+  authority     String?
+  status        VerificationStatus @default(PENDING)
+  verifiedAt    DateTime?          @map("verified_at")
+  notes         String?
+  examination   Examination?       @relation(fields: [examinationId], references: [id])
+
+  @@map("monitor_sources")
+}
+
+model Notification {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  title     String
+  body      String?
+  link      String?
+  readAt    DateTime? @map("read_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, readAt])
+  @@map("notifications")
+}
+
+model AuditLog {
+  id         String   @id @default(uuid()) @db.Uuid
+  actorId    String?  @map("actor_id") @db.Uuid
+  action     String
+  entityType String   @map("entity_type")
+  entityId   String?  @map("entity_id")
+  before     Json?
+  after      Json?
+  createdAt  DateTime @default(now()) @map("created_at")
+  actor      User?    @relation(fields: [actorId], references: [id])
+
+  @@index([entityType, entityId])
+  @@index([actorId, createdAt])
+  @@map("audit_logs")
+}
+
+model ExamAlias {
+  id            String      @id @default(uuid()) @db.Uuid
+  examinationId String      @map("examination_id") @db.Uuid
+  alias         String
+  aliasKey      String      @unique @map("alias_key")
+  kind          AliasKind   @default(ABBREVIATION)
+  createdAt     DateTime    @default(now()) @map("created_at")
+  examination   Examination @relation(fields: [examinationId], references: [id], onDelete: Cascade)
+
+  @@index([examinationId])
+  @@map("exam_aliases")
+}
+
+model ExamKeyDate {
+  id              String             @id @default(uuid()) @db.Uuid
+  examinationId   String             @map("examination_id") @db.Uuid
+  academicYear    String             @map("academic_year")
+  kind            KeyDateKind
+  label           String?
+  startsOn        DateTime?          @map("starts_on") @db.Date
+  endsOn          DateTime?          @map("ends_on") @db.Date
+  status          VerificationStatus @default(PENDING)
+  sourceUrl       String?            @map("source_url")
+  sourceAuthority String?            @map("source_authority")
+  verifiedAt      DateTime?          @map("verified_at")
+  createdAt       DateTime           @default(now()) @map("created_at")
+  examination     Examination        @relation(fields: [examinationId], references: [id], onDelete: Cascade)
+
+  @@index([examinationId, academicYear])
+  @@map("exam_key_dates")
+}
+
+/// Generic verified facts (eligibility, fees, counselling, languages, handbook links …). academic_year '' = year-independent.
+model ExamFact {
+  id              String             @id @default(uuid()) @db.Uuid
+  examinationId   String             @map("examination_id") @db.Uuid
+  academicYear    String             @default("") @map("academic_year")
+  key             String
+  value           String
+  status          VerificationStatus @default(PENDING)
+  sourceUrl       String?            @map("source_url")
+  sourceAuthority String?            @map("source_authority")
+  verifiedAt      DateTime?          @map("verified_at")
+  updatedAt       DateTime           @updatedAt @map("updated_at")
+  examination     Examination        @relation(fields: [examinationId], references: [id], onDelete: Cascade)
+
+  @@unique([examinationId, academicYear, key])
+  @@map("exam_facts")
+}
+
+model Campus {
+  id           String             @id @default(uuid()) @db.Uuid
+  universityId String             @map("university_id") @db.Uuid
+  slug         String
+  name         String
+  city         String?
+  state        String?
+  status       VerificationStatus @default(PENDING)
+  sourceUrl    String?            @map("source_url")
+  verifiedAt   DateTime?          @map("verified_at")
+  createdAt    DateTime           @default(now()) @map("created_at")
+  programmes   CampusProgramme[]
+  university   University         @relation(fields: [universityId], references: [id], onDelete: Cascade)
+
+  @@unique([universityId, slug])
+  @@map("campuses")
+}
+
+model Programme {
+  id       String            @id @default(uuid()) @db.Uuid
+  slug     String            @unique
+  name     String
+  degree   String            @default("B.Tech")
+  code     String?
+  campuses CampusProgramme[]
+
+  @@map("programmes")
+}
+
+/// Which campus offers which programme in which admission year. Campuses are never assumed to offer identical programmes.
+model CampusProgramme {
+  id           String             @id @default(uuid()) @db.Uuid
+  campusId     String             @map("campus_id") @db.Uuid
+  programmeId  String             @map("programme_id") @db.Uuid
+  academicYear String             @map("academic_year")
+  status       VerificationStatus @default(PENDING)
+  sourceUrl    String?            @map("source_url")
+  verifiedAt   DateTime?          @map("verified_at")
+  campus       Campus             @relation(fields: [campusId], references: [id], onDelete: Cascade)
+  programme    Programme          @relation(fields: [programmeId], references: [id], onDelete: Cascade)
+
+  @@unique([campusId, programmeId, academicYear])
+  @@map("campus_programmes")
+}
+
+model BookmarkedExam {
+  id            String      @id @default(uuid()) @db.Uuid
+  userId        String      @map("user_id") @db.Uuid
+  examinationId String      @map("examination_id") @db.Uuid
+  createdAt     DateTime    @default(now()) @map("created_at")
+  examination   Examination @relation(fields: [examinationId], references: [id], onDelete: Cascade)
+  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, examinationId])
+  @@map("bookmarked_exams")
+}
+
+enum Role {
+  STUDENT
+  REVIEWER
+  ADMIN
+}
+
+enum VerificationStatus {
+  VERIFIED
+  PENDING
+  UNVERIFIED
+  SAMPLE
+  ARCHIVED
+}
+
+enum ExamCategory {
+  NATIONAL
+  STATE
+  PRIVATE_UNIVERSITY
+  ADMISSION_PROCESS
+}
+
+enum ExamLifecycle {
+  ACTIVE
+  UPCOMING
+  UNVERIFIED
+  DISCONTINUED
+  ARCHIVED
+}
+
+enum KeyDateKind {
+  APPLICATION_OPEN
+  APPLICATION_CLOSE
+  EXAM_WINDOW
+  EXAM_DATE
+  SLOT_BOOKING
+  ADMIT_CARD
+  RESULT
+  COUNSELLING
+  OTHER
+}
+
+enum AliasKind {
+  ABBREVIATION
+  FORMER_NAME
+  ALTERNATE_SPELLING
+  INCORRECT_LEGACY
+}
+
+enum PreparationLevel {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+}
+
+enum ProgressStatus {
+  NOT_STARTED
+  STUDYING
+  COMPLETED
+  NEEDS_REVISION
+  MASTERED
+}
+
+enum Difficulty {
+  EASY
+  MEDIUM
+  HARD
+  ADVANCED
+}
+
+enum QuestionType {
+  MCQ
+  NUMERICAL
+  ASSERTION_REASON
+  MATCH_FOLLOWING
+  PASSAGE
+  OTHER
+  MULTI_CORRECT
+  INTEGER
+}
+
+enum QuestionSource {
+  PREVIOUS_YEAR
+  AI_GENERATED
+  MANUAL
+  SAMPLE
+}
+
+enum ReviewStatus {
+  DRAFT
+  PENDING_REVIEW
+  APPROVED
+  REJECTED
+}
+
+enum PaperStatus {
+  UPLOADED
+  PROCESSING
+  EXTRACTED
+  REVIEWED
+  FAILED
+}
+
+enum MockCategory {
+  FULL_LENGTH
+  SUBJECT
+  CHAPTER
+  TOPIC
+  PYQ_PATTERN
+  IMPORTANT
+  DIFFICULT
+  SPEED
+  DAILY
+  ADAPTIVE
+}
+
+enum AttemptStatus {
+  IN_PROGRESS
+  SUBMITTED
+  EXPIRED
+  ABANDONED
+}
+
+enum AnswerStatus {
+  NOT_VISITED
+  NOT_ANSWERED
+  ANSWERED
+  MARKED
+  ANSWERED_MARKED
+}
+
+enum AnnouncementCategory {
+  APPLICATION_OPEN
+  DEADLINE
+  EXAM_DATE
+  SLOT_BOOKING
+  ADMIT_CARD
+  SYLLABUS_CHANGE
+  PATTERN_CHANGE
+  ELIGIBILITY
+  FEES
+  COUNSELLING
+  RESULT
+  RANK_LIST
+  ADMISSION
+  OTHER
+}
+
+enum PaperKind {
+  PDF
+  SYLLABUS
+}

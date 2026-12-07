@@ -1,0 +1,173 @@
+"use client";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { useState } from "react";
+import {
+  AlertCircle,
+  Bell,
+  BookOpen,
+  Bot,
+  ClipboardCheck,
+  Compass,
+  FilePlus2,
+  GitCompare,
+  GraduationCap,
+  HelpCircle,
+  Landmark,
+  LayoutDashboard,
+  LogOut,
+  Megaphone,
+  Menu,
+  ShieldCheck,
+  UserRound,
+  Users,
+  X,
+} from "lucide-react";
+import { Logo } from "@/components/logo";
+import { ThemeToggle } from "@/components/theme-toggle";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { sendJson } from "@/lib/client-api";
+import { cn } from "@/lib/utils";
+
+const STUDENT_NAV = [
+  { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/explore", label: "Explore Exams", icon: Compass },
+  { href: "/exams", label: "My Exams", icon: GraduationCap },
+  { href: "/syllabus", label: "Syllabus & Notes", icon: BookOpen },
+  { href: "/practice", label: "Question Bank", icon: HelpCircle },
+  { href: "/mock-tests", label: "Mock Tests", icon: ClipboardCheck },
+  { href: "/mistakes", label: "Mistake Notebook", icon: AlertCircle },
+  { href: "/ai-tutor", label: "AI Tutor", icon: Bot },
+  { href: "/admissions", label: "Admission Guide", icon: Landmark },
+  { href: "/updates", label: "2026 Updates", icon: Bell },
+  { href: "/compare", label: "Compare Exams", icon: GitCompare },
+  { href: "/profile", label: "Profile", icon: UserRound },
+];
+
+const ADMIN_NAV = [
+  { href: "/admin", label: "Admin Command Center", icon: ShieldCheck },
+  { href: "/admin/questions", label: "Question & PYQ Manager", icon: FilePlus2 },
+  { href: "/admin/mocks", label: "CBT Mock Builder", icon: ClipboardCheck },
+  { href: "/admin/announcements", label: "Announcements & Alerts", icon: Megaphone },
+  { href: "/admin/users", label: "User & Role Management", icon: Users },
+  { href: "/practice", label: "Preview Question Bank", icon: HelpCircle },
+  { href: "/explore", label: "Exam Catalogue", icon: Compass },
+  { href: "/updates", label: "Live 2026 Updates", icon: Bell },
+  { href: "/profile", label: "Admin Profile", icon: UserRound },
+];
+
+export function AppShell({
+  user,
+  children,
+}: {
+  user: { name: string; email: string; role?: string };
+  children: React.ReactNode;
+}) {
+  const pathname = usePathname();
+  const router = useRouter();
+  const [open, setOpen] = useState(false);
+
+  const isAdmin = user.role === "ADMIN";
+  const navItems = isAdmin ? ADMIN_NAV : STUDENT_NAV;
+  const homeHref = isAdmin ? "/admin" : "/dashboard";
+
+  async function logout() {
+    await sendJson("/api/auth/logout");
+    router.replace("/");
+    router.refresh();
+  }
+
+  const nav = (
+    <nav aria-label="Main" className="flex flex-col gap-1">
+      {navItems.map(({ href, label, icon: Icon }) => {
+        const active =
+          href === "/admin"
+            ? pathname === "/admin"
+            : pathname === href || pathname.startsWith(href + "/");
+        return (
+          <Link
+            key={href}
+            href={href}
+            onClick={() => setOpen(false)}
+            aria-current={active ? "page" : undefined}
+            className={cn(
+              "flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors",
+              active
+                ? "bg-primary/10 text-primary"
+                : "text-muted-foreground hover:bg-muted hover:text-foreground"
+            )}
+          >
+            <Icon className="size-4" /> {label}
+          </Link>
+        );
+      })}
+    </nav>
+  );
+
+  return (
+    <div className="min-h-dvh lg:grid lg:grid-cols-[16rem_1fr]">
+      <aside className="hidden border-r bg-card lg:flex lg:flex-col lg:p-4">
+        <div className="mb-6 flex items-center justify-between gap-2 px-2">
+          <Logo href={homeHref} />
+          <div className="flex items-center gap-1.5">
+            <Link
+              href="/"
+              title="Public Landing Page"
+              className="rounded-md border px-2 py-0.5 text-[11px] font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            >
+              Home
+            </Link>
+            {isAdmin && <Badge variant="default">ADMIN</Badge>}
+          </div>
+        </div>
+        {nav}
+        <div className="mt-auto space-y-2 border-t pt-4">
+          <div className="px-2 text-sm">
+            <div className="flex items-center gap-2">
+              <p className="truncate font-medium">{user.name}</p>
+            </div>
+            <p className="truncate text-xs text-muted-foreground">{user.email}</p>
+          </div>
+          <Button variant="ghost" size="sm" className="w-full justify-start" onClick={logout}>
+            <LogOut className="mr-2 size-4" /> Sign out
+          </Button>
+        </div>
+      </aside>
+
+      <div className="flex min-w-0 flex-col">
+        <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b bg-background/80 px-4 backdrop-blur">
+          <div className="flex items-center gap-2 lg:hidden">
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label="Open menu"
+              aria-expanded={open}
+              onClick={() => setOpen((o) => !o)}
+            >
+              {open ? <X /> : <Menu />}
+            </Button>
+            <Logo href={homeHref} />
+          </div>
+          <div className="hidden text-sm text-muted-foreground lg:block">
+            {isAdmin
+              ? "ENTRANCE PRO · Administrator Control Center & Content Governance"
+              : "ENTRANCE PRO · Complete B.Tech Entrance Preparation & Admission Suite"}
+          </div>
+          <ThemeToggle />
+        </header>
+        {open && (
+          <div className="border-b bg-card p-3 lg:hidden">
+            {nav}
+            <Button variant="ghost" size="sm" className="mt-2 w-full justify-start" onClick={logout}>
+              <LogOut className="mr-2 size-4" /> Sign out
+            </Button>
+          </div>
+        )}
+        <main id="main" className="mx-auto w-full max-w-6xl flex-1 p-4 sm:p-6">
+          {children}
+        </main>
+      </div>
+    </div>
+  );
+}
