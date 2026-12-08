@@ -40,97 +40,55 @@ export function MockTestBrowser({
   attempts: AttemptSummaryItem[];
 }) {
   const [query, setQuery] = useState("");
-  const [selectedExam, setSelectedExam] = useState("ALL");
-  const [selectedCategory, setSelectedCategory] = useState("ALL");
   const [selectedSubjectByMock, setSelectedSubjectByMock] = useState<Record<string, string>>({});
   const [selectedTopicByMock, setSelectedTopicByMock] = useState<Record<string, string>>({});
 
-  const examCodes = useMemo(() => {
-    const set = new Set(mocks.map((m) => m.examCode));
-    return ["ALL", ...Array.from(set).sort()];
-  }, [mocks]);
-
-  const categories = useMemo(() => {
-    const set = new Set(mocks.map((m) => m.category));
-    return ["ALL", ...Array.from(set)];
-  }, [mocks]);
-
   const filteredMocks = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return mocks.filter((m) => {
-      if (selectedExam !== "ALL" && m.examCode !== selectedExam) return false;
-      if (selectedCategory !== "ALL" && m.category !== selectedCategory) return false;
-      if (!q) return true;
-      return (
+    if (!q) return mocks;
+    return mocks.filter(
+      (m) =>
         m.title.toLowerCase().includes(q) ||
         m.examCode.toLowerCase().includes(q) ||
         m.examName.toLowerCase().includes(q) ||
         m.category.toLowerCase().includes(q)
-      );
-    });
-  }, [mocks, query, selectedExam, selectedCategory]);
+    );
+  }, [mocks, query]);
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-col gap-3 rounded-xl border bg-card p-4 md:flex-row md:items-center">
-        <div className="relative flex-1">
+      <div className="rounded-xl border bg-card p-4">
+        <div className="relative">
           <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search by exam (VITEEE, MET, AEEE...) or mock test name..."
+            placeholder="Search box (e.g., VIT, VITEEE, MET, AEEE)..."
             className="pl-9"
             aria-label="Search mock tests"
           />
         </div>
-
-        <select
-          value={selectedExam}
-          onChange={(e) => setSelectedExam(e.target.value)}
-          aria-label="Filter by exam"
-          className="h-9 rounded-md border bg-background px-3 text-sm"
-        >
-          {examCodes.map((code) => (
-            <option key={code} value={code}>
-              {code === "ALL" ? "All Exams" : code}
-            </option>
-          ))}
-        </select>
-
-        <select
-          value={selectedCategory}
-          onChange={(e) => setSelectedCategory(e.target.value)}
-          aria-label="Filter by test type"
-          className="h-9 rounded-md border bg-background px-3 text-sm"
-        >
-          {categories.map((cat) => (
-            <option key={cat} value={cat}>
-              {cat === "ALL" ? "All Test Types" : cat.replace("_", " ")}
-            </option>
-          ))}
-        </select>
       </div>
 
       {filteredMocks.length === 0 ? (
         <Card>
           <CardContent className="py-10 text-center text-sm text-muted-foreground">
-            No mock tests match &ldquo;{query}&rdquo; with the current filters.
+            No mock tests found for &ldquo;{query}&rdquo;.
           </CardContent>
         </Card>
       ) : (
         <div className="grid gap-4 md:grid-cols-2">
           {filteredMocks.map((m) => {
-            const chosenSubject = selectedSubjectByMock[m.id] ?? "ALL";
-            const availableTopics =
-              chosenSubject !== "ALL" ? (m.topicsBySubject[chosenSubject] ?? []) : [];
-            const rawTopic = selectedTopicByMock[m.id] ?? "ALL";
+            const chosenSubject = selectedSubjectByMock[m.id] ?? "";
+            const availableTopics = chosenSubject ? (m.topicsBySubject[chosenSubject] ?? []) : [];
+            const rawTopic = selectedTopicByMock[m.id] ?? "";
             const chosenTopic =
-              chosenSubject !== "ALL" && availableTopics.includes(rawTopic) ? rawTopic : "ALL";
+              chosenSubject && availableTopics.includes(rawTopic) ? rawTopic : "";
 
             const params = new URLSearchParams();
-            if (chosenSubject !== "ALL") params.set("subject", chosenSubject);
-            if (chosenTopic !== "ALL") params.set("topic", chosenTopic);
-            if (chosenSubject !== "ALL" || chosenTopic !== "ALL") params.set("fresh", "1");
+            if (chosenSubject) params.set("subject", chosenSubject);
+            if (chosenTopic) params.set("topic", chosenTopic);
+            if (chosenSubject || chosenTopic) params.set("fresh", "1");
 
             const startQuery = params.toString() ? `?${params.toString()}` : "";
             const freshParams = new URLSearchParams(params);
@@ -163,7 +121,7 @@ export function MockTestBrowser({
                         htmlFor={`subject-${m.id}`}
                         className="block text-xs font-medium text-muted-foreground"
                       >
-                        1. Subject
+                        Subject
                       </label>
                       <select
                         id={`subject-${m.id}`}
@@ -176,12 +134,12 @@ export function MockTestBrowser({
                           }));
                           setSelectedTopicByMock((prev) => ({
                             ...prev,
-                            [m.id]: "ALL",
+                            [m.id]: "",
                           }));
                         }}
                         className="h-9 w-full rounded-md border bg-background px-3 text-sm"
                       >
-                        <option value="ALL">All Subjects</option>
+                        <option value="">Select Subject</option>
                         {m.subjects.map((sub) => (
                           <option key={sub} value={sub}>
                             {sub}
@@ -195,12 +153,12 @@ export function MockTestBrowser({
                         htmlFor={`topic-${m.id}`}
                         className="block text-xs font-medium text-muted-foreground"
                       >
-                        2. Topic ({chosenSubject === "ALL" ? "Select subject first" : chosenSubject})
+                        Topic ({m.examCode} {chosenSubject || "Syllabus"})
                       </label>
                       <select
                         id={`topic-${m.id}`}
                         value={chosenTopic}
-                        disabled={chosenSubject === "ALL"}
+                        disabled={!chosenSubject}
                         onChange={(e) =>
                           setSelectedTopicByMock((prev) => ({
                             ...prev,
@@ -209,8 +167,12 @@ export function MockTestBrowser({
                         }
                         className="h-9 w-full rounded-md border bg-background px-3 text-sm disabled:cursor-not-allowed disabled:opacity-50"
                       >
-                        <option value="ALL">
-                          {chosenSubject === "ALL" ? "All Topics" : `All ${chosenSubject} Topics`}
+                        <option value="">
+                          {!chosenSubject
+                            ? "Select subject first"
+                            : availableTopics.length > 0
+                              ? `All ${chosenSubject} Topics`
+                              : `No syllabus topics listed for ${chosenSubject}`}
                         </option>
                         {availableTopics.map((t) => (
                           <option key={t} value={t}>

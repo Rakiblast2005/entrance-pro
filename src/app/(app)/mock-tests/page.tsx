@@ -2,12 +2,6 @@
 import { requireUser } from "@/lib/auth/session";
 import { MockTestBrowser } from "@/components/mock-test/mock-test-browser";
 
-const DEFAULT_TOPICS_BY_SUBJECT: Record<string, string[]> = {
-  Physics: ["Mechanics", "Kinematics", "Laws of Motion", "Work, Energy & Power", "Electromagnetism", "Current Electricity", "Optics", "Modern Physics"],
-  Chemistry: ["Mole Concept & Stoichiometry", "Atomic Structure", "Chemical Bonding", "Thermodynamics", "Equilibrium", "Electrochemistry", "Organic Chemistry", "Coordination Compounds"],
-  Mathematics: ["Calculus", "Limits & Continuity", "Differential Equations", "Algebra", "Matrices & Determinants", "Coordinate Geometry", "Vectors & 3D", "Probability"],
-};
-
 export default async function MockTestsPage() {
   const user = await requireUser("/mock-tests");
 
@@ -45,31 +39,26 @@ export default async function MockTestsPage() {
   }
 
   const mockItems = mocks.map((m) => {
-    const questionSubjects = Array.from(
-      new Set(m.questions.map((q) => q.question.subject.name).filter(Boolean))
-    );
     const examSyllabi = syllabiByExam.get(m.examination.id) ?? [];
+
+    const questionSubjects = m.questions
+      .map((q) => q.question.subject.name)
+      .filter((v): v is string => Boolean(v && v.trim()));
 
     const syllabusSubjects = examSyllabi
       .map((s) => String(s.subject ?? s.subjectName ?? "").trim())
       .filter(Boolean);
 
-    const subjectNames = Array.from(
-      new Set([
-        ...questionSubjects,
-        ...syllabusSubjects,
-        ...(questionSubjects.length === 0 && syllabusSubjects.length === 0
-          ? ["Physics", "Chemistry", "Mathematics"]
-          : []),
-      ])
-    );
+    const subjectNames = Array.from(new Set([...syllabusSubjects, ...questionSubjects]));
 
     const topicsBySubject: Record<string, string[]> = {};
     for (const sub of subjectNames) {
-      const dbTopics = examSyllabi
+      const subLower = sub.toLowerCase();
+
+      const fromSyllabus = examSyllabi
         .filter((s) => {
           const sName = String(s.subject ?? s.subjectName ?? "").toLowerCase();
-          return sName.includes(sub.toLowerCase()) || sub.toLowerCase().includes(sName);
+          return sName === subLower || sName.includes(subLower) || subLower.includes(sName);
         })
         .flatMap((s) =>
           [s.topic, s.topicName, s.chapter, s.unit, s.unitName]
@@ -77,12 +66,12 @@ export default async function MockTestsPage() {
             .filter(Boolean)
         );
 
-      const fallbackKey = Object.keys(DEFAULT_TOPICS_BY_SUBJECT).find((k) =>
-        sub.toLowerCase().includes(k.toLowerCase())
-      );
-      const fallbackTopics = fallbackKey ? DEFAULT_TOPICS_BY_SUBJECT[fallbackKey] : [];
+      const fromMockSections = m.questions
+        .filter((link) => link.question.subject.name.toLowerCase() === subLower)
+        .map((link) => (link.sectionName ?? "").trim())
+        .filter((sec) => sec && sec.toLowerCase() !== subLower);
 
-      topicsBySubject[sub] = Array.from(new Set([...dbTopics, ...fallbackTopics]));
+      topicsBySubject[sub] = Array.from(new Set([...fromSyllabus, ...fromMockSections]));
     }
 
     return {
@@ -115,7 +104,7 @@ export default async function MockTestsPage() {
       <div>
         <h1 className="text-2xl font-bold tracking-tight">CBT Mock Test Center</h1>
         <p className="text-sm text-muted-foreground">
-          Search exams, select a subject first, pick a topic from that subject, and start a timed mock test.
+          Search exams, choose a subject, pick a topic from that exam&apos;s syllabus, and launch topic-based questions.
         </p>
       </div>
 

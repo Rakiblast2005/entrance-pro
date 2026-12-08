@@ -72,36 +72,9 @@ export default async function TakeMockTestPage({
   const normSubject = subject?.trim().toLowerCase();
   const normTopic = topic?.trim().toLowerCase();
 
-  let filteredLinks = mock.questions;
-
-  if (normSubject && normSubject !== "all") {
-    const bySubject = filteredLinks.filter((link) =>
-      link.question.subject.name.toLowerCase().includes(normSubject)
-    );
-    if (bySubject.length > 0) filteredLinks = bySubject;
-  }
-
-  if (normTopic && normTopic !== "all") {
-    const byTopic = filteredLinks.filter(
-      (link) =>
-        (link.sectionName ?? "").toLowerCase().includes(normTopic) ||
-        link.question.statement.toLowerCase().includes(normTopic) ||
-        link.question.subject.name.toLowerCase().includes(normTopic)
-    );
-    if (byTopic.length > 0) filteredLinks = byTopic;
-  }
-
-  const focusParts = [subject, topic].filter(
-    (v): v is string => Boolean(v && v.toLowerCase() !== "all")
-  );
-  const focusLabel = focusParts.join(" · ");
-
-  const items = filteredLinks.map((link, idx) => ({
+  let questionsList = mock.questions.map((link) => ({
     id: link.question.id,
-    position: idx + 1,
-    sectionName: focusLabel
-      ? `${link.sectionName ?? link.question.subject.name} · ${focusLabel}`
-      : link.sectionName,
+    sectionName: link.sectionName,
     statement: link.question.statement,
     marks: link.question.marks,
     negativeMarks: link.question.negativeMarks,
@@ -112,6 +85,66 @@ export default async function TakeMockTestPage({
       text: o.text,
       position: o.position,
     })),
+  }));
+
+  if (normSubject || normTopic) {
+    const bankQuestions = await db.question.findMany({
+      where: normSubject
+        ? { subject: { name: { equals: subject!.trim(), mode: "insensitive" } } }
+        : undefined,
+      include: {
+        subject: { select: { name: true } },
+        options: { orderBy: { position: "asc" } },
+      },
+      take: 200,
+    });
+
+    const seen = new Set(questionsList.map((q) => q.id));
+    for (const q of bankQuestions) {
+      if (!seen.has(q.id)) {
+        seen.add(q.id);
+        questionsList.push({
+          id: q.id,
+          sectionName: topic ? `${q.subject.name} · ${topic}` : q.subject.name,
+          statement: q.statement,
+          marks: q.marks,
+          negativeMarks: q.negativeMarks,
+          subjectName: q.subject.name,
+          options: q.options.map((o) => ({
+            id: o.id,
+            label: o.label,
+            text: o.text,
+            position: o.position,
+          })),
+        });
+      }
+    }
+  }
+
+  if (normSubject) {
+    questionsList = questionsList.filter(
+      (q) => q.subjectName.toLowerCase() === normSubject || q.subjectName.toLowerCase().includes(normSubject)
+    );
+  }
+
+  if (normTopic) {
+    questionsList = questionsList.filter((q) => {
+      const text = `${q.sectionName ?? ""} ${q.statement}`.toLowerCase();
+      return text.includes(normTopic);
+    });
+  }
+
+  const focusLabel = [subject, topic].filter(Boolean).join(" · ");
+
+  const items = questionsList.map((q, idx) => ({
+    id: q.id,
+    position: idx + 1,
+    sectionName: focusLabel ? `${q.subjectName} · ${focusLabel}` : q.sectionName,
+    statement: q.statement,
+    marks: q.marks,
+    negativeMarks: q.negativeMarks,
+    subjectName: q.subjectName,
+    options: q.options,
   }));
 
   return (
