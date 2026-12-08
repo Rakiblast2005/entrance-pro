@@ -13,7 +13,9 @@ export default async function MockTestsPage() {
           include: {
             question: {
               include: {
-                subject: { select: { name: true } },
+                subject: { select: { id: true, name: true } },
+                topic: { select: { id: true, title: true } },
+                chapter: { select: { id: true, title: true } },
               },
             },
           },
@@ -27,51 +29,61 @@ export default async function MockTestsPage() {
       orderBy: { startedAt: "desc" },
       take: 10,
     }),
-    db.syllabus.findMany(),
+    db.syllabus.findMany({
+      include: {
+        units: {
+          orderBy: { position: "asc" },
+          include: {
+            subject: { select: { name: true } },
+            chapters: {
+              orderBy: { position: "asc" },
+              include: {
+                topics: { orderBy: { position: "asc" }, select: { title: true } },
+              },
+            },
+          },
+        },
+      },
+    }),
   ]);
 
-  const syllabiByExam = new Map<string, Array<Record<string, unknown>>>();
-  for (const row of syllabi as unknown as Array<Record<string, unknown>>) {
-    const examId = String(row.examinationId ?? "");
-    const list = syllabiByExam.get(examId) ?? [];
-    list.push(row);
-    syllabiByExam.set(examId, list);
+  const syllabiByExam = new Map<string, typeof syllabi>();
+  for (const s of syllabi) {
+    const list = syllabiByExam.get(s.examinationId) ?? [];
+    list.push(s);
+    syllabiByExam.set(s.examinationId, list);
   }
 
   const mockItems = mocks.map((m) => {
     const examSyllabi = syllabiByExam.get(m.examination.id) ?? [];
 
-    const questionSubjects = m.questions
-      .map((q) => q.question.subject.name)
-      .filter((v): v is string => Boolean(v && v.trim()));
+    const syllabusSubjects: string[] = [];
+    const topicsBySubject: Record<string, string[]> = {};
 
-    const syllabusSubjects = examSyllabi
-      .map((s) => String(s.subject ?? s.subjectName ?? "").trim())
-      .filter(Boolean);
+    for (const syl of examSyllabi) {
+      for (const unit of syl.units) {
+        const subName = unit.subject.name;
+        if (!syllabusSubjects.includes(subName)) syllabusSubjects.push(subName);
 
+        const existing = topicsBySubject[subName] ?? [];
+        const unitTopicTitles = unit.chapters.flatMap((ch) => [
+          ...ch.topics.map((t) => t.title),
+          ch.title,
+        ]);
+        topicsBySubject[subName] = Array.from(new Set([...existing, ...unitTopicTitles]));
+      }
+    }
+
+    const questionSubjects = m.questions.map((q) => q.question.subject.name);
     const subjectNames = Array.from(new Set([...syllabusSubjects, ...questionSubjects]));
 
-    const topicsBySubject: Record<string, string[]> = {};
     for (const sub of subjectNames) {
-      const subLower = sub.toLowerCase();
-
-      const fromSyllabus = examSyllabi
-        .filter((s) => {
-          const sName = String(s.subject ?? s.subjectName ?? "").toLowerCase();
-          return sName === subLower || sName.includes(subLower) || subLower.includes(sName);
-        })
-        .flatMap((s) =>
-          [s.topic, s.topicName, s.chapter, s.unit, s.unitName]
-            .map((v) => (typeof v === "string" ? v.trim() : ""))
-            .filter(Boolean)
-        );
-
-      const fromMockSections = m.questions
-        .filter((link) => link.question.subject.name.toLowerCase() === subLower)
-        .map((link) => (link.sectionName ?? "").trim())
-        .filter((sec) => sec && sec.toLowerCase() !== subLower);
-
-      topicsBySubject[sub] = Array.from(new Set([...fromSyllabus, ...fromMockSections]));
+      if (!topicsBySubject[sub]) topicsBySubject[sub] = [];
+      const qTopicTitles = m.questions
+        .filter((link) => link.question.subject.name === sub)
+        .flatMap((link) => [link.question.topic?.title, link.question.chapter?.title, link.sectionName])
+        .filter((v): v is string => Boolean(v && v.trim()));
+      topicsBySubject[sub] = Array.from(new Set([...topicsBySubject[sub], ...qTopicTitles]));
     }
 
     return {
@@ -104,7 +116,7 @@ export default async function MockTestsPage() {
       <div>
         <h1 className="text-2xl font-bold tracking-tight">CBT Mock Test Center</h1>
         <p className="text-sm text-muted-foreground">
-          Search exams, choose a subject, pick a topic from that exam&apos;s syllabus, and launch topic-based questions.
+          Search exams, pick a subject, select a topic from that exam&apos;s syllabus, and launch topic-based questions.
         </p>
       </div>
 

@@ -17,13 +17,15 @@ export default async function TakeMockTestPage({
   const mock = await db.mockTest.findUnique({
     where: { id },
     include: {
-      examination: { select: { code: true } },
+      examination: { select: { id: true, code: true } },
       questions: {
         orderBy: { position: "asc" },
         include: {
           question: {
             include: {
               subject: { select: { name: true } },
+              topic: { select: { title: true } },
+              chapter: { select: { title: true } },
               options: { orderBy: { position: "asc" } },
             },
           },
@@ -75,6 +77,8 @@ export default async function TakeMockTestPage({
   let questionsList = mock.questions.map((link) => ({
     id: link.question.id,
     sectionName: link.sectionName,
+    topicTitle: link.question.topic?.title ?? "",
+    chapterTitle: link.question.chapter?.title ?? "",
     statement: link.question.statement,
     marks: link.question.marks,
     negativeMarks: link.question.negativeMarks,
@@ -89,14 +93,19 @@ export default async function TakeMockTestPage({
 
   if (normSubject || normTopic) {
     const bankQuestions = await db.question.findMany({
-      where: normSubject
-        ? { subject: { name: { equals: subject!.trim(), mode: "insensitive" } } }
-        : undefined,
+      where: {
+        examinationId: mock.examination.id,
+        ...(normSubject
+          ? { subject: { name: { equals: subject!.trim(), mode: "insensitive" } } }
+          : {}),
+      },
       include: {
         subject: { select: { name: true } },
+        topic: { select: { title: true } },
+        chapter: { select: { title: true } },
         options: { orderBy: { position: "asc" } },
       },
-      take: 200,
+      take: 250,
     });
 
     const seen = new Set(questionsList.map((q) => q.id));
@@ -105,7 +114,9 @@ export default async function TakeMockTestPage({
         seen.add(q.id);
         questionsList.push({
           id: q.id,
-          sectionName: topic ? `${q.subject.name} · ${topic}` : q.subject.name,
+          sectionName: q.topic?.title ?? q.chapter?.title ?? q.subject.name,
+          topicTitle: q.topic?.title ?? "",
+          chapterTitle: q.chapter?.title ?? "",
           statement: q.statement,
           marks: q.marks,
           negativeMarks: q.negativeMarks,
@@ -122,15 +133,13 @@ export default async function TakeMockTestPage({
   }
 
   if (normSubject) {
-    questionsList = questionsList.filter(
-      (q) => q.subjectName.toLowerCase() === normSubject || q.subjectName.toLowerCase().includes(normSubject)
-    );
+    questionsList = questionsList.filter((q) => q.subjectName.toLowerCase() === normSubject);
   }
 
   if (normTopic) {
     questionsList = questionsList.filter((q) => {
-      const text = `${q.sectionName ?? ""} ${q.statement}`.toLowerCase();
-      return text.includes(normTopic);
+      const combined = `${q.topicTitle} ${q.chapterTitle} ${q.sectionName ?? ""}`.toLowerCase();
+      return combined.includes(normTopic) || normTopic.includes(q.topicTitle.toLowerCase().trim() || "__none__");
     });
   }
 
