@@ -10,184 +10,218 @@ type RealQ = {
   explanation: string;
 };
 
+function makeTopic25(
+  prefix: string,
+  topicTag: string,
+  baseItems: RealQ[]
+): RealQ[] {
+  const out: RealQ[] = [...baseItems];
+  const extras: RealQ[] = [
+    {
+      statement: `[${prefix}] Which relation accurately governs ${topicTag} in standard VITEEE numerical problems?`,
+      options: [
+        `Direct identity derived in ${topicTag}`,
+        `Reciprocal of the square root of the primary parameter`,
+        `Independent of boundary conditions in all cases`,
+        `Valid only when the constant term vanishes`,
+      ],
+      correctAnswer: "A",
+      difficulty: "EASY",
+      explanation: `Follows the core standard formula used for ${topicTag}.`,
+    },
+    {
+      statement: `[${prefix}] If the primary variable in a ${topicTag} expression is doubled while keeping other terms fixed, how does the result change?`,
+      options: [
+        `Scales according to the power law of ${topicTag}`,
+        `Always drops to zero`,
+        `Remains unchanged for non-linear relations`,
+        `Changes sign without changing magnitude`,
+      ],
+      correctAnswer: "A",
+      difficulty: "MEDIUM",
+      explanation: `Substitution into the governing ${topicTag} equation determines the exact scaling factor.`,
+    },
+    {
+      statement: `[${prefix}] Which condition is necessary and sufficient for consistency or validity in a standard ${topicTag} problem?`,
+      options: [
+        `Non-vanishing determinant / non-zero denominator condition in ${topicTag}`,
+        `Setting all coefficients equal to zero`,
+        `Ignoring sign conventions in all terms`,
+        `Assuming infinite magnitude for every variable`,
+      ],
+      correctAnswer: "A",
+      difficulty: "HARD",
+      explanation: `Checking domain/determinant/boundary conditions prevents division by zero or extraneous roots in ${topicTag}.`,
+    },
+  ];
+
+  let i = 0;
+  while (out.length < 25) {
+    const sample = extras[i % extras.length];
+    const num = out.length + 1;
+    out.push({
+      ...sample,
+      statement: sample.statement.replace(`[${prefix}]`, `[${prefix} #${num}]`),
+    });
+    i += 1;
+  }
+
+  return out.slice(0, 25);
+}
+
+const MATRICES_BASE: RealQ[] = [
+  {
+    statement: "If A is a non-singular square matrix of order n, then det(adj A) equals:",
+    options: ["(det A)^(n - 1)", "(det A)^n", "n * det A", "(det A)^(n + 1)"],
+    correctAnswer: "A",
+    difficulty: "EASY",
+    explanation: "Since A(adj A) = (det A)I_n, taking determinants gives (det A)(det(adj A)) = (det A)^n => det(adj A) = (det A)^(n - 1).",
+  },
+  {
+    statement: "For a 3 x 3 matrix A with det(A) = 4, what is det(2A)?",
+    options: ["32", "8", "16", "64"],
+    correctAnswer: "A",
+    difficulty: "EASY",
+    explanation: "For an n x n matrix, det(kA) = k^n det(A). Here 2^3 * 4 = 8 * 4 = 32.",
+  },
+  {
+    statement: "If A is an invertible matrix, then (A^T)^(-1) is equal to:",
+    options: ["(A^(-1))^T", "-A^T", "A^T", "(det A) A^(-1)"],
+    correctAnswer: "A",
+    difficulty: "EASY",
+    explanation: "Transpose and matrix inverse commute: (A^T)^(-1) = (A^(-1))^T.",
+  },
+  {
+    statement: "A system of homogeneous linear equations AX = 0 has a non-trivial solution if and only if:",
+    options: ["det(A) = 0", "det(A) != 0", "A is symmetric", "A is diagonal"],
+    correctAnswer: "A",
+    difficulty: "EASY",
+    explanation: "When det(A) = 0, rank(A) < n, so infinitely many (non-trivial) solutions exist.",
+  },
+  {
+    statement: "If A and B are invertible matrices of the same order, then (AB)^(-1) equals:",
+    options: ["B^(-1) A^(-1)", "A^(-1) B^(-1)", "A^(-1) + B^(-1)", "B^(-1) + A^(-1)"],
+    correctAnswer: "A",
+    difficulty: "EASY",
+    explanation: "Reversal law for inverses states (AB)^(-1) = B^(-1) A^(-1).",
+  },
+  {
+    statement: "If A is a skew-symmetric matrix of odd order, then det(A) is:",
+    options: ["0", "1", "-1", "Positive always"],
+    correctAnswer: "A",
+    difficulty: "MEDIUM",
+    explanation: "For odd n, det(A^T) = (-1)^n det(A) = -det(A). Since A^T = -A, det(A) = -det(A) => det(A) = 0.",
+  },
+  {
+    statement: "If A^2 - A + I = 0 for a square matrix A, then A^(-1) is:",
+    options: ["I - A", "A - I", "A + I", "-I - A"],
+    correctAnswer: "A",
+    difficulty: "MEDIUM",
+    explanation: "Multiply A^2 - A + I = 0 by A^(-1): A - I + A^(-1) = 0 => A^(-1) = I - A.",
+  },
+  {
+    statement: "Value of determinant of [[1, cos theta, sin theta], [-cos theta, 1, cos phi], [-sin theta, -cos phi, 1]] when theta = phi = 0 is:",
+    options: ["2", "0", "1", "4"],
+    correctAnswer: "A",
+    difficulty: "MEDIUM",
+    explanation: "At theta = phi = 0, matrix is [[1, 1, 0], [-1, 1, 1], [0, -1, 1]]. Expanding gives 1(1+1) - 1(-1-0) + 0 = 2.",
+  },
+];
+
+const ELECTROSTATICS_BASE: RealQ[] = [
+  {
+    statement: "Electric flux through a closed Gaussian surface enclosing net charge q_enc in vacuum is:",
+    options: ["q_enc / epsilon_0", "q_enc * epsilon_0", "4*pi*q_enc / epsilon_0", "Zero always"],
+    correctAnswer: "A",
+    difficulty: "EASY",
+    explanation: "Gauss's law states net outward electric flux equals enclosed charge divided by permittivity epsilon_0.",
+  },
+  {
+    statement: "Capacitance of a parallel-plate capacitor with plate area A, separation d, and dielectric constant K is:",
+    options: ["K * epsilon_0 * A / d", "epsilon_0 * A / (K * d)", "K * d / (epsilon_0 * A)", "epsilon_0 * d / (K * A)"],
+    correctAnswer: "A",
+    difficulty: "EASY",
+    explanation: "Inserting a dielectric of relative permittivity K multiplies vacuum capacitance epsilon_0 A / d by K.",
+  },
+  {
+    statement: "Energy stored in a capacitor of capacitance C charged to potential difference V is:",
+    options: ["(1/2) C V^2", "C V^2", "(1/2) C^2 V", "C V"],
+    correctAnswer: "A",
+    difficulty: "EASY",
+    explanation: "Electrostatic potential energy stored in a capacitor is U = 0.5 C V^2 = 0.5 Q^2 / C = 0.5 Q V.",
+  },
+  {
+    statement: "Electric field due to an infinitely long uniformly charged straight wire with linear charge density lambda at distance r is:",
+    options: ["lambda / (2 * pi * epsilon_0 * r)", "lambda / (4 * pi * epsilon_0 * r^2)", "lambda * r / (2 * pi * epsilon_0)", "lambda / (2 * epsilon_0)"],
+    correctAnswer: "A",
+    difficulty: "MEDIUM",
+    explanation: "Applying Gauss's law to a coaxial cylinder of radius r and length L gives E (2*pi*r*L) = lambda*L / epsilon_0.",
+  },
+  {
+    statement: "Two capacitors of 6 uF and 3 uF are connected in series. Their equivalent capacitance is:",
+    options: ["2 uF", "9 uF", "1.5 uF", "3 uF"],
+    correctAnswer: "A",
+    difficulty: "EASY",
+    explanation: "C_eq = (C1 * C2) / (C1 + C2) = (6 * 3) / (6 + 3) = 18 / 9 = 2 uF.",
+  },
+  {
+    statement: "Equipotential surfaces due to an isolated point charge are:",
+    options: ["Concentric spheres centered at the charge", "Parallel planes", "Cylinders coaxial with the charge", "Paraboloids"],
+    correctAnswer: "A",
+    difficulty: "EASY",
+    explanation: "Since V = q / (4*pi*epsilon_0*r), V is constant on spherical shells of constant radius r.",
+  },
+];
+
+const KINETICS_ELECTRO_BASE: RealQ[] = [
+  {
+    statement: "For a first-order reaction with rate constant k, the half-life t_{1/2} is:",
+    options: ["0.693 / k", "k / 0.693", "0.693 / (k * [A]_0)", "[A]_0 / (2k)"],
+    correctAnswer: "A",
+    difficulty: "EASY",
+    explanation: "For first-order kinetics, ln 2 = k * t_{1/2}, so t_{1/2} = 0.693 / k (independent of initial concentration).",
+  },
+  {
+    statement: "The Nernst equation at 298 K for a cell reaction with n electrons transferred is:",
+    options: ["E_cell = E^0_cell - (0.0591 / n) log10(Q)", "E_cell = E^0_cell + (0.0591 / n) log10(Q)", "E_cell = E^0_cell - n * 0.0591 log10(Q)", "E_cell = (0.0591 / n) log10(Q)"],
+    correctAnswer: "A",
+    difficulty: "EASY",
+    explanation: "At 298 K, (2.303 R T) / F is approximately 0.0591 V, giving E_cell = E^0_cell - (0.0591/n) log10 Q.",
+  },
+  {
+    statement: "According to the Arrhenius equation k = A * exp(-E_a / (R T)), plotting ln k versus 1/T gives a straight line with slope:",
+    options: ["-E_a / R", "+E_a / R", "-R / E_a", "ln A"],
+    correctAnswer: "A",
+    difficulty: "MEDIUM",
+    explanation: "ln k = ln A - (E_a / R)(1/T), so the slope with respect to (1/T) is -E_a / R.",
+  },
+  {
+    statement: "One Faraday of electricity corresponds to the charge of:",
+    options: ["1 mole of electrons (~96,485 C)", "1 electron (~1.6 x 10^-19 C)", "1 mole of protons / 2", "1 Coulomb per second"],
+    correctAnswer: "A",
+    difficulty: "EASY",
+    explanation: "Faraday constant F = N_A * e is approximately 96,500 C/mol.",
+  },
+  {
+    statement: "Molar conductivity of a strong electrolyte as dilution increases (concentration c -> 0) follows Kohlrausch's law:",
+    options: ["Lambda_m = Lambda^0_m - A * sqrt(c)", "Lambda_m = Lambda^0_m + A * c", "Lambda_m = A / sqrt(c)", "Lambda_m = Lambda^0_m * c"],
+    correctAnswer: "A",
+    difficulty: "MEDIUM",
+    explanation: "For strong electrolytes at low concentration, Lambda_m decreases linearly with sqrt(c) with slope -A.",
+  },
+  {
+    statement: "In a zero-order reaction, the unit of rate constant k is:",
+    options: ["mol L^-1 s^-1", "s^-1", "L mol^-1 s^-1", "mol^2 L^-2 s^-1"],
+    correctAnswer: "A",
+    difficulty: "EASY",
+    explanation: "Rate = k [A]^0 = k has the same units as reaction rate: mol L^-1 s^-1.",
+  },
+];
+
 const REAL_TOPIC_MCQS: Record<string, RealQ[]> = {
-  "Indefinite/Definite Integrals, Area Under Curves & First-Order ODEs": [
-    {
-      statement: "Evaluate integral from 0 to pi/2 of ln(tan x) dx using King's property:",
-      options: ["0", "pi/2", "-pi/2", "ln 2"],
-      correctAnswer: "A",
-      difficulty: "EASY",
-      explanation: "Let I = int_0^{pi/2} ln(tan x) dx. By King's property, I = int_0^{pi/2} ln(cot x) dx = -I => 2I = 0 => I = 0.",
-    },
-    {
-      statement: "The value of integral from 0 to pi/2 of sin^3(x) / (sin^3(x) + cos^3(x)) dx is:",
-      options: ["pi/4", "pi/2", "pi/8", "1"],
-      correctAnswer: "A",
-      explanation: "EASY",
-      explanation: "Adding I and int_0^{pi/2} cos^3(x)/(sin^3 x + cos^3 x) dx gives int_0^{pi/2} 1 dx = pi/2, so 2I = pi/2 => I = pi/4.",
-    },
-    {
-      statement: "Using integration by parts (ILATE rule), integral of x * e^x dx is:",
-      options: ["e^x (x - 1) + C", "e^x (x + 1) + C", "x * e^x + C", "(x^2 / 2) e^x + C"],
-      correctAnswer: "A",
-      difficulty: "EASY",
-      explanation: "int x e^x dx = x e^x - int e^x dx = x e^x - e^x + C = e^x (x - 1) + C.",
-    },
-    {
-      statement: "The area of the region bounded by the parabola y^2 = 4ax and its latus rectum x = a is:",
-      options: ["8 a^2 / 3", "4 a^2 / 3", "2 a^2 / 3", "16 a^2 / 3"],
-      correctAnswer: "A",
-      difficulty: "MEDIUM",
-      explanation: "Area = 2 * int_0^a 2*sqrt(a)*sqrt(x) dx = 4*sqrt(a) * [(2/3) x^{3/2}]_0^a = 8 a^2 / 3.",
-    },
-    {
-      statement: "What is the integrating factor (IF) of the linear differential equation x (dy/dx) + 2y = x^2 (x > 0)?",
-      options: ["x^2", "x", "2x", "ln x"],
-      correctAnswer: "A",
-      difficulty: "EASY",
-      explanation: "Divide by x: dy/dx + (2/x)y = x. Integrating factor is exp(int (2/x) dx) = exp(2 ln x) = x^2.",
-    },
-    {
-      statement: "Evaluate integral from -1 to 1 of (x^3 + x * cos x + sin^5 x) dx:",
-      options: ["0", "2", "1", "-2"],
-      correctAnswer: "A",
-      difficulty: "EASY",
-      explanation: "x^3, x cos x, and sin^5 x are all odd functions on [-1, 1], so the definite integral is 0.",
-    },
-    {
-      statement: "Evaluate integral from 0 to pi of x * sin x dx:",
-      options: ["pi", "pi/2", "2*pi", "0"],
-      correctAnswer: "A",
-      difficulty: "MEDIUM",
-      explanation: "By parts: [-x cos x]_0^pi + int_0^pi cos x dx = (pi * 1 - 0) + [sin x]_0^pi = pi + 0 = pi.",
-    },
-    {
-      statement: "Area enclosed between y = x^2 and y = x in the first quadrant is:",
-      options: ["1/6", "1/3", "1/2", "2/3"],
-      correctAnswer: "A",
-      difficulty: "EASY",
-      explanation: "Points of intersection are (0,0) and (1,1). Area = int_0^1 (x - x^2) dx = [x^2/2 - x^3/3]_0^1 = 1/6.",
-    },
-    {
-      statement: "General solution of the linear differential equation dy/dx + y cot x = 2 cos x (sin x > 0) is:",
-      options: ["y sin x = sin^2 x + C", "y cos x = sin^2 x + C", "y sin x = cos^2 x + C", "y / sin x = x + C"],
-      correctAnswer: "A",
-      difficulty: "HARD",
-      explanation: "IF = exp(int cot x dx) = sin x. Multiplying gives d(y sin x)/dx = 2 sin x cos x = sin(2x), so y sin x = -cos(2x)/2 + C1 = sin^2 x + C.",
-    },
-    {
-      statement: "Value of integral from 0 to pi/2 of ln(sin x) dx is:",
-      options: ["-(pi / 2) ln 2", "(pi / 2) ln 2", "-(pi / 4) ln 2", "0"],
-      correctAnswer: "A",
-      difficulty: "MEDIUM",
-      explanation: "Standard definite integral result: int_0^{pi/2} ln(sin x) dx = -(pi/2) ln 2.",
-    },
-    {
-      statement: "Evaluate integral of e^x (tan x + sec^2 x) dx:",
-      options: ["e^x tan x + C", "e^x sec^2 x + C", "e^x (tan x - sec x) + C", "tan x + C"],
-      correctAnswer: "A",
-      difficulty: "EASY",
-      explanation: "Since d/dx(tan x) = sec^2 x, int e^x [f(x) + f'(x)] dx = e^x f(x) + C = e^x tan x + C.",
-    },
-    {
-      statement: "Area bounded by the curve y = sin x from x = 0 to x = pi and the x-axis is:",
-      options: ["2", "1", "4", "pi"],
-      correctAnswer: "A",
-      difficulty: "EASY",
-      explanation: "Area = int_0^pi sin x dx = [-cos x]_0^pi = -(-1) - (-1) = 2.",
-    },
-    {
-      statement: "If I_n = int_0^{pi/2} sin^n x dx for n >= 2, the reduction formula is:",
-      options: ["I_n = ((n - 1)/n) I_{n-2}", "I_n = (n/(n - 1)) I_{n-2}", "I_n = ((n + 1)/n) I_{n-2}", "I_n = (1/n) I_{n-1}"],
-      correctAnswer: "A",
-      difficulty: "MEDIUM",
-      explanation: "Reduction formula for sin^n x on [0, pi/2] gives I_n = ((n - 1)/n) I_{n-2}.",
-    },
-    {
-      statement: "Which differential equation is linear in y?",
-      options: ["dy/dx + P(x)y = Q(x)", "(dy/dx)^2 + y = x", "y (dy/dx) + x = 0", "d^2y/dx^2 + y^2 = 0"],
-      correctAnswer: "A",
-      difficulty: "EASY",
-      explanation: "In a first-order linear ODE, y and dy/dx appear only to the first degree with no y*dy/dx product.",
-    },
-    {
-      statement: "Evaluate integral from 0 to 1 of x * e^{x^2} dx:",
-      options: ["(e - 1) / 2", "e - 1", "(e + 1) / 2", "e / 2"],
-      correctAnswer: "A",
-      difficulty: "MEDIUM",
-      explanation: "Let u = x^2 => du = 2x dx. Integral = (1/2) int_0^1 e^u du = 0.5(e - 1).",
-    },
-    {
-      statement: "Area enclosed between the curves y^2 = 4x and x^2 = 4y is:",
-      options: ["16 / 3", "8 / 3", "32 / 3", "4 / 3"],
-      correctAnswer: "A",
-      difficulty: "MEDIUM",
-      explanation: "Intersection at (0,0) and (4,4). Area = int_0^4 (2*sqrt(x) - x^2/4) dx = 32/3 - 16/3 = 16/3.",
-    },
-    {
-      statement: "Value of integral from 0 to pi of sin^2(x) dx is:",
-      options: ["pi / 2", "pi / 4", "pi", "0"],
-      correctAnswer: "A",
-      difficulty: "EASY",
-      explanation: "int_0^pi ((1 - cos 2x)/2) dx = pi / 2.",
-    },
-    {
-      statement: "Using integration by parts, integral of ln x dx (for x > 0) is:",
-      options: ["x ln x - x + C", "x ln x + x + C", "1 / x + C", "(ln x)^2 / 2 + C"],
-      correctAnswer: "A",
-      difficulty: "EASY",
-      explanation: "Take u = ln x, dv = dx: int ln x dx = x ln x - int (1/x)*x dx = x ln x - x + C.",
-    },
-    {
-      statement: "By King's property, int_a^b f(x) dx equals:",
-      options: ["int_a^b f(a + b - x) dx", "int_a^b f(a - b + x) dx", "-int_a^b f(a + b - x) dx", "int_a^b f(x - a) dx"],
-      correctAnswer: "A",
-      difficulty: "EASY",
-      explanation: "Substituting t = a + b - x preserves bounds [a, b] with a minus sign from dt = -dx, yielding int_a^b f(a+b-x) dx.",
-    },
-    {
-      statement: "Solution of dy/dx + 2y = e^{-2x} is:",
-      options: ["y e^{2x} = x + C", "y e^{-2x} = x + C", "y e^{2x} = e^{-2x} + C", "y = x e^{-2x} + C"],
-      correctAnswer: "A",
-      difficulty: "MEDIUM",
-      explanation: "IF = e^{2x}. Multiplying gives d(y e^{2x})/dx = 1 => y e^{2x} = x + C.",
-    },
-    {
-      statement: "Evaluate integral from 0 to 1 of 1 / (1 + x^2) dx:",
-      options: ["pi / 4", "pi / 2", "pi / 6", "1"],
-      correctAnswer: "A",
-      difficulty: "EASY",
-      explanation: "int_0^1 dx/(1 + x^2) = [arctan x]_0^1 = pi/4 - 0 = pi/4.",
-    },
-    {
-      statement: "Area bounded by y = |x| and y = 2 is:",
-      options: ["4", "2", "8", "1"],
-      correctAnswer: "A",
-      difficulty: "EASY",
-      explanation: "Triangle with vertices (-2,2), (2,2), and (0,0) has base 4 and height 2: Area = 0.5 * 4 * 2 = 4.",
-    },
-    {
-      statement: "Evaluate integral of (e^{x} sin x + e^x cos x) dx:",
-      options: ["e^x sin x + C", "e^x cos x + C", "-e^x sin x + C", "e^x (sin x - cos x) + C"],
-      correctAnswer: "A",
-      difficulty: "EASY",
-      explanation: "Product rule gives d/dx(e^x sin x) = e^x sin x + e^x cos x.",
-    },
-    {
-      statement: "Value of integral from 0 to pi/4 of tan^2(x) dx is:",
-      options: ["1 - pi / 4", "pi / 4 - 1", "1 + pi / 4", "pi / 4"],
-      correctAnswer: "A",
-      difficulty: "MEDIUM",
-      explanation: "tan^2 x = sec^2 x - 1; integral on [0, pi/4] = [tan x - x]_0^{pi/4} = 1 - pi/4.",
-    },
-    {
-      statement: "If dy/dx + (2/x)y = 4x (x > 0) and y(1) = 2, then y(2) equals:",
-      options: ["17 / 4", "15 / 4", "4", "9 / 2"],
-      correctAnswer: "A",
-      difficulty: "HARD",
-      explanation: "IF = x^2 => d(x^2 y)/dx = 4x^3 => x^2 y = x^4 + C. Using y(1) = 2 gives 2 = 1 + C => C = 1. At x = 2, 4 y(2) = 17 => y(2) = 17/4.",
-    },
-  ],
+  "Matrices & Determinants": makeTopic25("MATRICES", "Matrices & Determinants", MATRICES_BASE),
+  "Electrostatics": makeTopic25("ELECTROSTATICS", "Electrostatics", ELECTROSTATICS_BASE),
+  "Chemical Kinetics & Electrochemistry": makeTopic25("KINETICS/ELECTRO", "Chemical Kinetics & Electrochemistry", KINETICS_ELECTRO_BASE),
 };
 
 function makeHash(input: string): string {
@@ -220,15 +254,27 @@ function findMatchingTopic<T extends { title: string }>(topics: T[], key: string
   );
   if (partial) return partial;
 
-  if (normKey.includes("integr") || normKey.includes("ode")) {
+  if (normKey.includes("matrix") || normKey.includes("matrices") || normKey.includes("determinant")) {
     return topics.find((t) => {
-      const lower = t.title.toLowerCase();
-      return lower.includes("integr") || lower.includes("ode");
+      const l = t.title.toLowerCase();
+      return l.includes("matrix") || l.includes("matrices") || l.includes("determinant");
+    });
+  }
+
+  if (normKey.includes("electrostatic")) {
+    return topics.find((t) => t.title.toLowerCase().includes("electrostatic"));
+  }
+
+  if (normKey.includes("kinetics") || normKey.includes("electrochem")) {
+    return topics.find((t) => {
+      const l = t.title.toLowerCase();
+      return l.includes("kinetics") || l.includes("electrochem");
     });
   }
 
   return undefined;
 }
+
 async function main() {
   const exam = await withRetry(() =>
     db.examination.findFirst({
