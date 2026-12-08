@@ -1,6 +1,6 @@
 "use client";
+import dynamic from "next/dynamic";
 import { useState } from "react";
-import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { computeTotals, sectionsForStream } from "@/lib/exam-config/schema";
@@ -9,6 +9,28 @@ export type SectionView = {
   id: string; name: string; subject: string | null; stream: string | null; questionCount: number;
   marksPerQuestion: number | null; negativeMarks: number; questionType: string;
 };
+
+
+const PatternBarChart = dynamic(async () => {
+  const r = await import("recharts");
+  return function ChartImpl({ data, accent }: { data: { name: string; value: number }[]; accent: string }) {
+    return (
+      <div className="h-56 w-full">
+        <r.ResponsiveContainer width="100%" height="100%">
+          <r.BarChart data={data}>
+            <r.CartesianGrid strokeDasharray="3 3" />
+            <r.XAxis dataKey="name" />
+            <r.YAxis />
+            <r.Tooltip />
+            <r.Bar dataKey="value">
+              {data.map((_, i) => <r.Cell key={i} fill={accent || "#2563eb"} />)}
+            </r.Bar>
+          </r.BarChart>
+        </r.ResponsiveContainer>
+      </div>
+    );
+  };
+}, { ssr: false });
 
 export function PatternExplorer({ sections, streams, defaultStream, durationMinutes, negativeMarking, accent }: {
   sections: SectionView[]; streams: string[]; defaultStream: string | null; durationMinutes: number; negativeMarking: boolean; accent: string;
@@ -71,17 +93,7 @@ export function PatternExplorer({ sections, streams, defaultStream, durationMinu
       <Card>
         <CardHeader><CardTitle>{marksKnown ? "Marks distribution" : "Question distribution (marks not verified)"}</CardTitle></CardHeader>
         <CardContent>
-          <div className="h-56" role="img" aria-label="Bar chart of marks per section">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={chart} margin={{ left: -16, right: 8, top: 8 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
-                <XAxis dataKey="name" tick={{ fill: "var(--muted-foreground)", fontSize: 12 }} />
-                <YAxis tick={{ fill: "var(--muted-foreground)", fontSize: 12 }} />
-                <Tooltip contentStyle={{ background: "var(--card)", border: "1px solid var(--border)", borderRadius: 8 }} formatter={(v) => [v, marksKnown ? "Marks" : "Questions"]} />
-                <Bar dataKey="value" radius={[6, 6, 0, 0]}>{chart.map((_, i) => <Cell key={i} fill={accent} />)}</Bar>
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
+          <PatternBarChart data={chart} accent={accent} />
         </CardContent>
       </Card>
     </div>
