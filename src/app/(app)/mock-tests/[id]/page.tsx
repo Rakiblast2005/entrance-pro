@@ -36,43 +36,9 @@ export default async function TakeMockTestPage({
 
   if (!mock) notFound();
 
-  if (fresh === "1") {
-    await db.studentAttempt.updateMany({
-      where: { userId: user.id, mockTestId: mock.id, status: "IN_PROGRESS" },
-      data: { status: "EXPIRED", submittedAt: new Date() },
-    });
-  }
-
-  let attempt = await db.studentAttempt.findFirst({
-    where: { userId: user.id, mockTestId: mock.id, status: "IN_PROGRESS" },
-    orderBy: { startedAt: "desc" },
-  });
-
-  if (attempt && new Date() > attempt.deadlineAt) {
-    await db.studentAttempt.update({
-      where: { id: attempt.id },
-      data: { status: "EXPIRED", submittedAt: attempt.deadlineAt },
-    });
-    attempt = null;
-  }
-
-  if (!attempt) {
-    const now = new Date();
-    const deadlineAt = new Date(now.getTime() + mock.durationMinutes * 60 * 1000);
-    attempt = await db.studentAttempt.create({
-      data: {
-        userId: user.id,
-        mockTestId: mock.id,
-        startedAt: now,
-        deadlineAt,
-        status: "IN_PROGRESS",
-        patternId: mock.patternId,
-      },
-    });
-  }
-
   const normSubject = subject?.trim().toLowerCase();
   const normTopic = topic?.trim().toLowerCase();
+  const isFilteredDrill = Boolean(normSubject || normTopic);
 
   let questionsList = mock.questions.map((link) => ({
     id: link.question.id,
@@ -91,7 +57,7 @@ export default async function TakeMockTestPage({
     })),
   }));
 
-  if (normSubject || normTopic) {
+  if (isFilteredDrill) {
     const bankQuestions = await db.question.findMany({
       where: {
         examinationId: mock.examination.id,
@@ -139,7 +105,49 @@ export default async function TakeMockTestPage({
   if (normTopic) {
     questionsList = questionsList.filter((q) => {
       const combined = `${q.topicTitle} ${q.chapterTitle} ${q.sectionName ?? ""}`.toLowerCase();
-      return combined.includes(normTopic) || normTopic.includes(q.topicTitle.toLowerCase().trim() || "__none__");
+      return (
+        combined.includes(normTopic) ||
+        normTopic.includes(q.topicTitle.toLowerCase().trim() || "__none__")
+      );
+    });
+  }
+
+  const effectiveDurationMinutes = isFilteredDrill
+    ? Math.max(2, Math.ceil(questionsList.length * 1.5))
+    : mock.durationMinutes;
+
+  if (fresh === "1") {
+    await db.studentAttempt.updateMany({
+      where: { userId: user.id, mockTestId: mock.id, status: "IN_PROGRESS" },
+      data: { status: "EXPIRED", submittedAt: new Date() },
+    });
+  }
+
+  let attempt = await db.studentAttempt.findFirst({
+    where: { userId: user.id, mockTestId: mock.id, status: "IN_PROGRESS" },
+    orderBy: { startedAt: "desc" },
+  });
+
+  if (attempt && new Date() > attempt.deadlineAt) {
+    await db.studentAttempt.update({
+      where: { id: attempt.id },
+      data: { status: "EXPIRED", submittedAt: attempt.deadlineAt },
+    });
+    attempt = null;
+  }
+
+  if (!attempt) {
+    const now = new Date();
+    const deadlineAt = new Date(now.getTime() + effectiveDurationMinutes * 60 * 1000);
+    attempt = await db.studentAttempt.create({
+      data: {
+        userId: user.id,
+        mockTestId: mock.id,
+        startedAt: now,
+        deadlineAt,
+        status: "IN_PROGRESS",
+        patternId: mock.patternId,
+      },
     });
   }
 
@@ -162,7 +170,7 @@ export default async function TakeMockTestPage({
       title={focusLabel ? `${mock.title} (${focusLabel})` : mock.title}
       examCode={mock.examination.code}
       category={mock.category}
-      durationMinutes={mock.durationMinutes}
+      durationMinutes={effectiveDurationMinutes}
       deadlineIso={attempt.deadlineAt.toISOString()}
       questions={items}
     />
