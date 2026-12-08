@@ -14,7 +14,7 @@ import { listCatalog, ownerName } from "@/lib/exam-config/service";
 export const dynamic = "force-dynamic"; // live counts
 
 const features = [
-  { icon: BookOpenCheck, title: "Nationwide exam catalogue", text: "National, state and university exams ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ each with its own configuration, dates, facts and verification status. Add or correct an exam without redesigning anything.", live: true },
+  { icon: BookOpenCheck, title: "Nationwide exam catalogue", text: "National, state and university exams — each with its own configuration, dates, facts and verification status. Add or correct an exam without redesigning anything.", live: true },
   { icon: CalendarClock, title: "Dashboard & exam countdown", text: "Track your own target dates, days remaining and what to do next.", live: true },
   { icon: ShieldCheck, title: "Honest data labelling", text: "Every pattern and date shows whether it is verified, pending or sample. Nothing is invented.", live: true },
   { icon: BookOpenCheck, title: "Syllabus tracker", text: "Unit -> chapter -> topic progress with formula sheets, worked exam approaches, and revision tracking.", live: true },
@@ -43,6 +43,8 @@ export default async function Landing() {
     { label: "Mock tests completed", value: attempts },
   ];
   void verifiedAnn; void processes;
+
+  const exploreHref = user ? "/explore" : "/login?next=%2Fexplore";
 
   return (
     <div>
@@ -73,18 +75,18 @@ export default async function Landing() {
         <section className="relative overflow-hidden border-b">
           <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(60%_50%_at_50%_0%,color-mix(in_oklch,var(--primary)_18%,transparent),transparent)]" />
           <div className="mx-auto max-w-4xl px-4 py-20 text-center sm:py-28">
-            <Reveal><Badge className="mb-5">Early build Ãƒâ€šÃ‚Â· exam catalogue, dashboard and comparison are live</Badge></Reveal>
+            <Reveal><Badge className="mb-5">Early build · exam catalogue, dashboard and comparison are live</Badge></Reveal>
             <Reveal delay={0.05}>
               <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">India&apos;s <span className="text-primary">AI-powered</span> engineering entrance examination preparation and admission guidance platform</h1>
             </Reveal>
             <Reveal delay={0.1}>
               <p className="mx-auto mt-5 max-w-2xl text-lg text-muted-foreground">
                 Explore national, state and university engineering entrance exams in one place. Every pattern, date and fact shows whether it is
-                officially verified, pending, or sample data ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ nothing is guessed.
+                officially verified, pending, or sample data — nothing is guessed.
               </p>
             </Reveal>
             <Reveal delay={0.15} className="mt-8 flex flex-wrap justify-center gap-3">
-              <Button asChild size="lg"><Link href={user ? "/explore" : "/register"}>{user ? "Explore exams" : "Get started free"} <ArrowRight /></Link></Button>
+              <Button asChild size="lg"><Link href={exploreHref}>Explore exams <ArrowRight /></Link></Button>
               <Button asChild size="lg" variant="outline"><a href="#exams">See supported exams</a></Button>
             </Reveal>
           </div>
@@ -109,13 +111,13 @@ export default async function Landing() {
               </Reveal>
             ))}
           </div>
-          <p className="mt-6 text-sm"><Link href="/explore" className="font-medium text-primary hover:underline">Explore all {catalog.length} examinations and admission processes ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢</Link></p>
+          <p className="mt-6 text-sm"><Link href={exploreHref} className="font-medium text-primary hover:underline">Explore all {catalog.length} examinations and admission processes →</Link></p>
         </section>
 
         <section id="features" className="scroll-mt-16 border-y bg-muted/40">
           <div className="mx-auto max-w-6xl px-4 py-16">
             <h2 className="text-2xl font-semibold tracking-tight">Platform features</h2>
-            <p className="mt-1 text-muted-foreground">What works today, and what is being built next ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ we show the real status.</p>
+            <p className="mt-1 text-muted-foreground">What works today, and what is being built next — we show the real status.</p>
             <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {features.map((f, i) => (
                 <Reveal key={f.title} delay={(i % 3) * 0.05}>
