@@ -8,10 +8,10 @@ export default async function TakeMockTestPage({
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ topic?: string; fresh?: string }>;
+  searchParams: Promise<{ subject?: string; topic?: string; fresh?: string }>;
 }) {
   const { id } = await params;
-  const { topic, fresh } = await searchParams;
+  const { subject, topic, fresh } = await searchParams;
   const user = await requireUser(`/mock-tests/${id}`);
 
   const mock = await db.mockTest.findUnique({
@@ -69,23 +69,39 @@ export default async function TakeMockTestPage({
     });
   }
 
-  const normalizedTopic = topic?.trim().toLowerCase();
-  const filteredLinks =
-    normalizedTopic && normalizedTopic !== "all"
-      ? mock.questions.filter(
-          (link) =>
-            link.question.subject.name.toLowerCase().includes(normalizedTopic) ||
-            (link.sectionName ?? "").toLowerCase().includes(normalizedTopic) ||
-            link.question.statement.toLowerCase().includes(normalizedTopic)
-        )
-      : mock.questions;
+  const normSubject = subject?.trim().toLowerCase();
+  const normTopic = topic?.trim().toLowerCase();
 
-  const sourceLinks = filteredLinks.length > 0 ? filteredLinks : mock.questions;
+  let filteredLinks = mock.questions;
 
-  const items = sourceLinks.map((link, idx) => ({
+  if (normSubject && normSubject !== "all") {
+    const bySubject = filteredLinks.filter((link) =>
+      link.question.subject.name.toLowerCase().includes(normSubject)
+    );
+    if (bySubject.length > 0) filteredLinks = bySubject;
+  }
+
+  if (normTopic && normTopic !== "all") {
+    const byTopic = filteredLinks.filter(
+      (link) =>
+        (link.sectionName ?? "").toLowerCase().includes(normTopic) ||
+        link.question.statement.toLowerCase().includes(normTopic) ||
+        link.question.subject.name.toLowerCase().includes(normTopic)
+    );
+    if (byTopic.length > 0) filteredLinks = byTopic;
+  }
+
+  const focusParts = [subject, topic].filter(
+    (v): v is string => Boolean(v && v.toLowerCase() !== "all")
+  );
+  const focusLabel = focusParts.join(" · ");
+
+  const items = filteredLinks.map((link, idx) => ({
     id: link.question.id,
     position: idx + 1,
-    sectionName: topic && topic !== "all" ? `${link.sectionName ?? link.question.subject.name} · ${topic}` : link.sectionName,
+    sectionName: focusLabel
+      ? `${link.sectionName ?? link.question.subject.name} · ${focusLabel}`
+      : link.sectionName,
     statement: link.question.statement,
     marks: link.question.marks,
     negativeMarks: link.question.negativeMarks,
@@ -101,7 +117,7 @@ export default async function TakeMockTestPage({
   return (
     <CbtRunner
       attemptId={attempt.id}
-      title={topic && topic !== "all" ? `${mock.title} (${topic})` : mock.title}
+      title={focusLabel ? `${mock.title} (${focusLabel})` : mock.title}
       examCode={mock.examination.code}
       category={mock.category}
       durationMinutes={mock.durationMinutes}

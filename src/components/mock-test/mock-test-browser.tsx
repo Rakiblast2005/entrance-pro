@@ -18,6 +18,7 @@ export type MockCardItem = {
   examCode: string;
   examName: string;
   subjects: string[];
+  topicsBySubject: Record<string, string[]>;
 };
 
 export type AttemptSummaryItem = {
@@ -31,18 +32,6 @@ export type AttemptSummaryItem = {
   startedAt: string;
 };
 
-const TOPIC_OPTIONS = [
-  "All Topics",
-  "Physics",
-  "Chemistry",
-  "Mathematics",
-  "Mechanics",
-  "Electromagnetism",
-  "Organic Chemistry",
-  "Calculus",
-  "Algebra",
-];
-
 export function MockTestBrowser({
   mocks,
   attempts,
@@ -53,6 +42,7 @@ export function MockTestBrowser({
   const [query, setQuery] = useState("");
   const [selectedExam, setSelectedExam] = useState("ALL");
   const [selectedCategory, setSelectedCategory] = useState("ALL");
+  const [selectedSubjectByMock, setSelectedSubjectByMock] = useState<Record<string, string>>({});
   const [selectedTopicByMock, setSelectedTopicByMock] = useState<Record<string, string>>({});
 
   const examCodes = useMemo(() => {
@@ -130,15 +120,22 @@ export function MockTestBrowser({
       ) : (
         <div className="grid gap-4 md:grid-cols-2">
           {filteredMocks.map((m) => {
-            const chosenTopic = selectedTopicByMock[m.id] ?? "All Topics";
-            const topicParam =
-              chosenTopic && chosenTopic !== "All Topics"
-                ? `?topic=${encodeURIComponent(chosenTopic)}`
-                : "";
-            const freshParam =
-              chosenTopic && chosenTopic !== "All Topics"
-                ? `${topicParam ? "&" : "?"}fresh=1`
-                : "";
+            const chosenSubject = selectedSubjectByMock[m.id] ?? "ALL";
+            const availableTopics =
+              chosenSubject !== "ALL" ? (m.topicsBySubject[chosenSubject] ?? []) : [];
+            const rawTopic = selectedTopicByMock[m.id] ?? "ALL";
+            const chosenTopic =
+              chosenSubject !== "ALL" && availableTopics.includes(rawTopic) ? rawTopic : "ALL";
+
+            const params = new URLSearchParams();
+            if (chosenSubject !== "ALL") params.set("subject", chosenSubject);
+            if (chosenTopic !== "ALL") params.set("topic", chosenTopic);
+            if (chosenSubject !== "ALL" || chosenTopic !== "ALL") params.set("fresh", "1");
+
+            const startQuery = params.toString() ? `?${params.toString()}` : "";
+            const freshParams = new URLSearchParams(params);
+            freshParams.set("fresh", "1");
+            const freshQuery = `?${freshParams.toString()}`;
 
             return (
               <Card key={m.id}>
@@ -160,40 +157,78 @@ export function MockTestBrowser({
                     <span>Max Marks: {m.totalMarks}</span>
                   </div>
 
-                  <div className="space-y-1.5">
-                    <label
-                      htmlFor={`topic-${m.id}`}
-                      className="block text-xs font-medium text-muted-foreground"
-                    >
-                      Choose Topic / Focus
-                    </label>
-                    <select
-                      id={`topic-${m.id}`}
-                      value={chosenTopic}
-                      onChange={(e) =>
-                        setSelectedTopicByMock((prev) => ({
-                          ...prev,
-                          [m.id]: e.target.value,
-                        }))
-                      }
-                      className="h-9 w-full rounded-md border bg-background px-3 text-sm"
-                    >
-                      {TOPIC_OPTIONS.map((t) => (
-                        <option key={t} value={t}>
-                          {t}
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <div className="space-y-1.5">
+                      <label
+                        htmlFor={`subject-${m.id}`}
+                        className="block text-xs font-medium text-muted-foreground"
+                      >
+                        1. Subject
+                      </label>
+                      <select
+                        id={`subject-${m.id}`}
+                        value={chosenSubject}
+                        onChange={(e) => {
+                          const nextSub = e.target.value;
+                          setSelectedSubjectByMock((prev) => ({
+                            ...prev,
+                            [m.id]: nextSub,
+                          }));
+                          setSelectedTopicByMock((prev) => ({
+                            ...prev,
+                            [m.id]: "ALL",
+                          }));
+                        }}
+                        className="h-9 w-full rounded-md border bg-background px-3 text-sm"
+                      >
+                        <option value="ALL">All Subjects</option>
+                        {m.subjects.map((sub) => (
+                          <option key={sub} value={sub}>
+                            {sub}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label
+                        htmlFor={`topic-${m.id}`}
+                        className="block text-xs font-medium text-muted-foreground"
+                      >
+                        2. Topic ({chosenSubject === "ALL" ? "Select subject first" : chosenSubject})
+                      </label>
+                      <select
+                        id={`topic-${m.id}`}
+                        value={chosenTopic}
+                        disabled={chosenSubject === "ALL"}
+                        onChange={(e) =>
+                          setSelectedTopicByMock((prev) => ({
+                            ...prev,
+                            [m.id]: e.target.value,
+                          }))
+                        }
+                        className="h-9 w-full rounded-md border bg-background px-3 text-sm disabled:cursor-not-allowed disabled:opacity-50"
+                      >
+                        <option value="ALL">
+                          {chosenSubject === "ALL" ? "All Topics" : `All ${chosenSubject} Topics`}
                         </option>
-                      ))}
-                    </select>
+                        {availableTopics.map((t) => (
+                          <option key={t} value={t}>
+                            {t}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
                   </div>
 
                   <div className="flex gap-2">
                     <Button asChild className="flex-1">
-                      <Link href={`/mock-tests/${m.id}${topicParam}${freshParam}`}>
+                      <Link href={`/mock-tests/${m.id}${startQuery}`}>
                         <Play className="mr-1.5 size-4" /> Start Test
                       </Link>
                     </Button>
                     <Button asChild variant="outline" size="icon" title="Start fresh attempt">
-                      <Link href={`/mock-tests/${m.id}${topicParam}${topicParam ? "&" : "?"}fresh=1`}>
+                      <Link href={`/mock-tests/${m.id}${freshQuery}`}>
                         <RotateCcw className="size-4" />
                       </Link>
                     </Button>
