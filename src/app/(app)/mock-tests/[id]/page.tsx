@@ -64,6 +64,15 @@ export default async function TakeMockTestPage({
         ...(normSubject
           ? { subject: { name: { equals: subject!.trim(), mode: "insensitive" } } }
           : {}),
+        ...(normTopic
+          ? {
+              OR: [
+                { topic: { title: { equals: topic!.trim(), mode: "insensitive" } } },
+                { topic: { title: { contains: topic!.trim(), mode: "insensitive" } } },
+                { chapter: { title: { contains: topic!.trim(), mode: "insensitive" } } },
+              ],
+            }
+          : {}),
       },
       include: {
         subject: { select: { name: true } },
@@ -71,7 +80,8 @@ export default async function TakeMockTestPage({
         chapter: { select: { title: true } },
         options: { orderBy: { position: "asc" } },
       },
-      take: 250,
+      orderBy: { createdAt: "asc" },
+      take: 100,
     });
 
     const seen = new Set(questionsList.map((q) => q.id));
@@ -104,10 +114,15 @@ export default async function TakeMockTestPage({
 
   if (normTopic) {
     questionsList = questionsList.filter((q) => {
-      const combined = `${q.topicTitle} ${q.chapterTitle} ${q.sectionName ?? ""}`.toLowerCase();
+      const tTitle = q.topicTitle.toLowerCase().trim();
+      const cTitle = q.chapterTitle.toLowerCase().trim();
+      const sName = (q.sectionName ?? "").toLowerCase().trim();
       return (
-        combined.includes(normTopic) ||
-        normTopic.includes(q.topicTitle.toLowerCase().trim() || "__none__")
+        tTitle === normTopic ||
+        tTitle.includes(normTopic) ||
+        normTopic.includes(tTitle || "__none__") ||
+        cTitle.includes(normTopic) ||
+        sName.includes(normTopic)
       );
     });
   }
