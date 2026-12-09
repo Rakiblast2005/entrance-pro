@@ -14,7 +14,7 @@ const EXAM_MOCK_CONFIGS: ExamMockConfig[] = [
     codesOrSlugs: ["VITEEE", "viteee"],
     durationMinutes: 150,
     maxQuestions: 125,
-    marksPerQuestion: 1,
+    marksPerQuestion: 4,
     isSample: true,
   },
   {
