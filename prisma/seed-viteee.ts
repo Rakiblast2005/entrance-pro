@@ -3,7 +3,6 @@ import crypto from "crypto";
 import { db } from "../src/lib/db";
 
 type TopicSeed = {
-  title: string;
   question: {
     statement: string;
     options: [string, string, string, string];
@@ -30,7 +29,6 @@ const VITEEE_SYLLABUS_AND_QUESTIONS: UnitSeed[] = [
     chapterTitle: "Units, Dimensions & Error Analysis",
     topics: [
       {
-        title: "Units and Measurements",
         question: {
           statement: "If force F, velocity v, and time T are taken as fundamental units, the dimensional formula of mass is:",
           options: ["[F v^-1 T]", "[F v T^-1]", "[F v^-1 T^-1]", "[F^2 v^-1 T]"],
@@ -40,7 +38,6 @@ const VITEEE_SYLLABUS_AND_QUESTIONS: UnitSeed[] = [
         },
       },
       {
-        title: "Significant Figures, Least Count & Error Analysis",
         question: {
           statement: "If percentage error in measuring radius r of a sphere is 2%, the percentage error in its volume (4/3 * pi * r^3) is:",
           options: ["2%", "4%", "6%", "8%"],
@@ -58,7 +55,6 @@ const VITEEE_SYLLABUS_AND_QUESTIONS: UnitSeed[] = [
     chapterTitle: "Kinematics, Laws of Motion & Friction",
     topics: [
       {
-        title: "Kinematics and Newtonian Dynamics",
         question: {
           statement: "A projectile is launched at speed u at angle theta with the horizontal. Its horizontal range is maximum when theta equals:",
           options: ["30 deg", "45 deg", "60 deg", "90 deg"],
@@ -68,7 +64,6 @@ const VITEEE_SYLLABUS_AND_QUESTIONS: UnitSeed[] = [
         },
       },
       {
-        title: "Friction, Inclined Planes & Connected Bodies",
         question: {
           statement: "A block rests on an inclined plane at angle theta just about to slide. The coefficient of static friction mu_s equals:",
           options: ["sin theta", "cos theta", "tan theta", "cot theta"],
@@ -86,7 +81,6 @@ const VITEEE_SYLLABUS_AND_QUESTIONS: UnitSeed[] = [
     chapterTitle: "Work, Energy, Centre of Mass & Collisions",
     topics: [
       {
-        title: "Work, Energy, and Momentum",
         question: {
           statement: "A body of mass m moving with velocity v collides elastically head-on with an identical stationary mass m. After collision, their velocities are:",
           options: ["0 and v", "v and 0", "v/2 and v/2", "-v and v"],
@@ -96,7 +90,6 @@ const VITEEE_SYLLABUS_AND_QUESTIONS: UnitSeed[] = [
         },
       },
       {
-        title: "Centre of Mass & Elastic/Inelastic Collisions",
         question: {
           statement: "For a perfectly inelastic collision (coefficient of restitution e = 0), the two colliding bodies:",
           options: ["Separate with double speed", "Move together with a common velocity", "Conserve kinetic energy", "Reverse directions with equal speed"],
@@ -114,7 +107,6 @@ const VITEEE_SYLLABUS_AND_QUESTIONS: UnitSeed[] = [
     chapterTitle: "Rotational Motion & Gravitation",
     topics: [
       {
-        title: "Rotational Dynamics and Gravitation",
         question: {
           statement: "Moment of inertia of a uniform solid sphere of mass M and radius R about a diameter is:",
           options: ["(1/2) M R^2", "(2/5) M R^2", "(2/3) M R^2", "M R^2"],
@@ -124,7 +116,6 @@ const VITEEE_SYLLABUS_AND_QUESTIONS: UnitSeed[] = [
         },
       },
       {
-        title: "Torque, Angular Momentum & Kepler's Laws",
         question: {
           statement: "According to Kepler's second law (law of areas), the line joining a planet to the Sun sweeps out equal areas in equal times due to conservation of:",
           options: ["Linear momentum", "Angular momentum", "Mechanical energy alone", "Centripetal force"],
@@ -142,7 +133,6 @@ const VITEEE_SYLLABUS_AND_QUESTIONS: UnitSeed[] = [
     chapterTitle: "Elasticity, Fluid Mechanics & Surface Tension",
     topics: [
       {
-        title: "Mechanical Properties of Matter",
         question: {
           statement: "According to Bernoulli's theorem for steady incompressible non-viscous flow, an increase in fluid speed is accompanied by:",
           options: ["Increase in pressure", "Decrease in pressure", "No change in pressure", "Increase in density"],
@@ -152,7 +142,6 @@ const VITEEE_SYLLABUS_AND_QUESTIONS: UnitSeed[] = [
         },
       },
       {
-        title: "Elasticity, Viscosity & Surface Tension",
         question: {
           statement: "Excess pressure inside a spherical soap bubble of radius r and surface tension T is:",
           options: ["T / r", "2T / r", "4T / r", "8T / r"],
@@ -170,7 +159,6 @@ const VITEEE_SYLLABUS_AND_QUESTIONS: UnitSeed[] = [
     chapterTitle: "Simple Harmonic Motion & Mechanical Waves",
     topics: [
       {
-        title: "Oscillations and Mechanical Waves",
         question: {
           statement: "If the length of a simple pendulum is quadrupled (4L), its time period T becomes:",
           options: ["T / 2", "2T", "4T", "sqrt(2) * T"],
@@ -180,7 +168,6 @@ const VITEEE_SYLLABUS_AND_QUESTIONS: UnitSeed[] = [
         },
       },
       {
-        title: "Standing Waves, Beats & Doppler Effect",
         question: {
           statement: "Two tuning forks sounded together produce 4 beats per second. If one has frequency 256 Hz, the possible frequency of the other is:",
           options: ["250 Hz or 262 Hz", "252 Hz or 260 Hz", "248 Hz or 264 Hz", "256 Hz only"],
@@ -198,7 +185,6 @@ const VITEEE_SYLLABUS_AND_QUESTIONS: UnitSeed[] = [
     chapterTitle: "Thermometry, Kinetic Theory & Thermodynamics",
     topics: [
       {
-        title: "Thermal Physics",
         question: {
           statement: "Efficiency of a Carnot engine operating between source at 600 K and sink at 300 K is:",
           options: ["25%", "50%", "66.7%", "75%"],
@@ -208,7 +194,6 @@ const VITEEE_SYLLABUS_AND_QUESTIONS: UnitSeed[] = [
         },
       },
       {
-        title: "Kinetic Theory of Gases & Laws of Thermodynamics",
         question: {
           statement: "Root-mean-square (rms) speed of gas molecules of molar mass M at absolute temperature T is proportional to:",
           options: ["T / M", "sqrt(T / M)", "sqrt(M / T)", "T^2 / M"],
@@ -226,7 +211,6 @@ const VITEEE_SYLLABUS_AND_QUESTIONS: UnitSeed[] = [
     chapterTitle: "Electric Charges, Gauss Law & Capacitors",
     topics: [
       {
-        title: "Electrostatics",
         question: {
           statement: "By Gauss's law, total electric flux through a closed surface enclosing net charge q in vacuum is:",
           options: ["q * epsilon_0", "q / epsilon_0", "epsilon_0 / q", "4 * pi * q / epsilon_0"],
@@ -236,7 +220,6 @@ const VITEEE_SYLLABUS_AND_QUESTIONS: UnitSeed[] = [
         },
       },
       {
-        title: "Capacitors, Dielectrics & Electrostatic Energy",
         question: {
           statement: "When a dielectric slab of dielectric constant K completely fills the space between plates of a charged isolated capacitor, the stored energy:",
           options: ["Increases by factor K", "Decreases by factor K", "Remains unchanged", "Increases by factor K^2"],
@@ -254,7 +237,6 @@ const VITEEE_SYLLABUS_AND_QUESTIONS: UnitSeed[] = [
     chapterTitle: "Current, Kirchhoff's Laws & Measuring Bridges",
     topics: [
       {
-        title: "Current Electricity",
         question: {
           statement: "In a balanced Wheatstone bridge with arms P, Q, R, and S in cyclic order, the balance condition is:",
           options: ["P + Q = R + S", "P / Q = R / S", "P * Q = R * S", "P - R = Q - S"],
@@ -264,7 +246,6 @@ const VITEEE_SYLLABUS_AND_QUESTIONS: UnitSeed[] = [
         },
       },
       {
-        title: "Drift Velocity, Cells & Potentiometer",
         question: {
           statement: "A potentiometer is preferred over a voltmeter to measure EMF of a cell because at null deflection it draws:",
           options: ["Maximum current", "Zero current from the cell", "Constant high voltage", "Alternating current"],
@@ -282,7 +263,6 @@ const VITEEE_SYLLABUS_AND_QUESTIONS: UnitSeed[] = [
     chapterTitle: "Magnetic Fields, Forces & Magnetic Materials",
     topics: [
       {
-        title: "Magnetism",
         question: {
           statement: "A charge q enters a uniform magnetic field B with velocity v perpendicular to B. The path of the charge is:",
           options: ["Straight line", "Parabola", "Circle", "Helix with increasing pitch"],
@@ -292,7 +272,6 @@ const VITEEE_SYLLABUS_AND_QUESTIONS: UnitSeed[] = [
         },
       },
       {
-        title: "Biot-Savart Law, Ampere's Law & Magnetic Materials",
         question: {
           statement: "For a diamagnetic material, magnetic susceptibility chi is:",
           options: ["Large and positive", "Small and positive", "Small and negative", "Zero"],
@@ -310,7 +289,6 @@ const VITEEE_SYLLABUS_AND_QUESTIONS: UnitSeed[] = [
     chapterTitle: "EMI, Alternating Current & EM Waves",
     topics: [
       {
-        title: "Electromagnetic Induction and Electromagnetic Waves",
         question: {
           statement: "In a series LCR circuit at resonance, capacitive reactance X_C and inductive reactance X_L satisfy:",
           options: ["X_L = 0", "X_C = 0", "X_L = X_C", "X_L + X_C = R"],
@@ -320,7 +298,6 @@ const VITEEE_SYLLABUS_AND_QUESTIONS: UnitSeed[] = [
         },
       },
       {
-        title: "Faraday's Law, Transformers & EM Spectrum",
         question: {
           statement: "An ideal step-up transformer has more turns in the secondary coil than the primary coil, resulting in:",
           options: ["Higher secondary voltage and lower secondary current", "Lower secondary voltage and higher secondary current", "Equal voltage and current", "DC output"],
@@ -338,7 +315,6 @@ const VITEEE_SYLLABUS_AND_QUESTIONS: UnitSeed[] = [
     chapterTitle: "Ray Optics & Wave Optics",
     topics: [
       {
-        title: "Optics",
         question: {
           statement: "In Young's double-slit experiment, if the wavelength of light is doubled and slit separation is halved, fringe width beta becomes:",
           options: ["Unchanged", "2 * beta", "4 * beta", "beta / 4"],
@@ -348,7 +324,6 @@ const VITEEE_SYLLABUS_AND_QUESTIONS: UnitSeed[] = [
         },
       },
       {
-        title: "Lenses, Prisms, Interference, Diffraction & Polarization",
         question: {
           statement: "Critical angle i_c for total internal reflection from a medium of refractive index n into air is given by:",
           options: ["sin(i_c) = n", "sin(i_c) = 1 / n", "tan(i_c) = 1 / n", "cos(i_c) = 1 / n"],
@@ -366,7 +341,6 @@ const VITEEE_SYLLABUS_AND_QUESTIONS: UnitSeed[] = [
     chapterTitle: "Dual Nature, Atomic Models & Nuclear Physics",
     topics: [
       {
-        title: "Modern Physics",
         question: {
           statement: "The de Broglie wavelength lambda associated with a particle of momentum p is:",
           options: ["p / h", "h / p", "h * p", "h / p^2"],
@@ -376,7 +350,6 @@ const VITEEE_SYLLABUS_AND_QUESTIONS: UnitSeed[] = [
         },
       },
       {
-        title: "Photoelectric Effect, Bohr Atom & Radioactivity",
         question: {
           statement: "If the half-life of a radioactive sample is T_1/2, the fraction of undecayed nuclei remaining after 3 half-lives is:",
           options: ["1 / 3", "1 / 6", "1 / 8", "3 / 8"],
@@ -394,7 +367,6 @@ const VITEEE_SYLLABUS_AND_QUESTIONS: UnitSeed[] = [
     chapterTitle: "Semiconductors, Diodes & Logic Gates",
     topics: [
       {
-        title: "Electronics",
         question: {
           statement: "A two-input NAND gate produces a LOW (0) output only when:",
           options: ["Both inputs are 0", "Both inputs are 1", "Any one input is 0", "Inputs are unequal"],
@@ -404,7 +376,6 @@ const VITEEE_SYLLABUS_AND_QUESTIONS: UnitSeed[] = [
         },
       },
       {
-        title: "Semiconductor Diodes, Zener & Logic Gates",
         question: {
           statement: "A Zener diode is primarily operated in the reverse-breakdown region to serve as a:",
           options: ["Half-wave rectifier", "Voltage regulator", "Power amplifier", "Photodetector"],
@@ -424,7 +395,6 @@ const VITEEE_SYLLABUS_AND_QUESTIONS: UnitSeed[] = [
     chapterTitle: "Atomic Structure, Thermodynamics & Kinetics",
     topics: [
       {
-        title: "Atomic Structure",
         question: {
           statement: "Maximum number of electrons in a subshell with azimuthal quantum number l is given by:",
           options: ["2l + 1", "2(2l + 1)", "2n^2", "l(l + 1)"],
@@ -434,7 +404,6 @@ const VITEEE_SYLLABUS_AND_QUESTIONS: UnitSeed[] = [
         },
       },
       {
-        title: "Thermodynamics",
         question: {
           statement: "A process is spontaneous at constant temperature and pressure when Gibbs free energy change satisfies:",
           options: ["Delta G > 0", "Delta G < 0", "Delta G = 0", "Delta H > 0"],
@@ -444,7 +413,6 @@ const VITEEE_SYLLABUS_AND_QUESTIONS: UnitSeed[] = [
         },
       },
       {
-        title: "Chemical Kinetics",
         question: {
           statement: "For a first-order reaction, a plot of ln[A] versus time t is a straight line with slope equal to:",
           options: ["+k", "-k", "-k / 2.303", "+1 / k"],
@@ -462,7 +430,6 @@ const VITEEE_SYLLABUS_AND_QUESTIONS: UnitSeed[] = [
     chapterTitle: "Electrochemistry, Equilibrium & Solutions",
     topics: [
       {
-        title: "Electrochemistry",
         question: {
           statement: "According to Kohlrausch's law of independent migration of ions, limiting molar conductivity of an electrolyte at infinite dilution is:",
           options: ["Product of ionic conductivities", "Sum of limiting molar conductivities of its constituent ions", "Independent of temperature", "Equal to specific conductance"],
@@ -472,7 +439,6 @@ const VITEEE_SYLLABUS_AND_QUESTIONS: UnitSeed[] = [
         },
       },
       {
-        title: "Chemical Equilibrium",
         question: {
           statement: "According to Le Chatelier's principle, increasing pressure on a gaseous equilibrium N2(g) + 3H2(g) <=> 2NH3(g) shifts equilibrium:",
           options: ["Toward reactants", "Toward products (fewer gas moles)", "No shift occurs", "Stops the forward reaction"],
@@ -482,7 +448,6 @@ const VITEEE_SYLLABUS_AND_QUESTIONS: UnitSeed[] = [
         },
       },
       {
-        title: "Solutions",
         question: {
           statement: "Which colligative property is commonly preferred for determining molar mass of polymers and biomolecules?",
           options: ["Elevation in boiling point", "Depression in freezing point", "Osmotic pressure", "Relative lowering of vapor pressure"],
@@ -500,7 +465,6 @@ const VITEEE_SYLLABUS_AND_QUESTIONS: UnitSeed[] = [
     chapterTitle: "Periodic Table, s-, p-, d- & f-Block Elements",
     topics: [
       {
-        title: "Periodic Table & s-Block Elements",
         question: {
           statement: "Across a period from left to right in the modern periodic table, atomic radius generally:",
           options: ["Increases", "Decreases", "Remains constant", "Doubles every group"],
@@ -510,7 +474,6 @@ const VITEEE_SYLLABUS_AND_QUESTIONS: UnitSeed[] = [
         },
       },
       {
-        title: "The p-Block Elements",
         question: {
           statement: "Inert pair effect becomes more prominent down Group 13 to Group 15 because:",
           options: ["ns^2 electrons become reluctant to participate in bonding", "Electronegativity increases downward", "Atomic mass decreases downward", "Ionization energy increases downward"],
@@ -520,7 +483,6 @@ const VITEEE_SYLLABUS_AND_QUESTIONS: UnitSeed[] = [
         },
       },
       {
-        title: "d-Block Elements & Lanthanides",
         question: {
           statement: "Gradual decrease in atomic and ionic radii across the lanthanide series (La3+ to Lu3+) is known as:",
           options: ["Inert pair effect", "Lanthanide contraction", "Schottky defect", "Peptization"],
@@ -538,7 +500,6 @@ const VITEEE_SYLLABUS_AND_QUESTIONS: UnitSeed[] = [
     chapterTitle: "Coordination Compounds, Solid State & Surface Chemistry",
     topics: [
       {
-        title: "Coordination Compounds",
         question: {
           statement: "A ligand that binds to a central metal ion through two donor atoms is called a:",
           options: ["Monodentate ligand", "Bidentate (chelating) ligand", "Ambidentate anion", "Counter ion"],
@@ -548,7 +509,6 @@ const VITEEE_SYLLABUS_AND_QUESTIONS: UnitSeed[] = [
         },
       },
       {
-        title: "Solid-State Chemistry and Surface Chemistry",
         question: {
           statement: "Number of atoms per unit cell in a face-centered cubic (FCC) lattice is:",
           options: ["1", "2", "4", "6"],
@@ -566,7 +526,6 @@ const VITEEE_SYLLABUS_AND_QUESTIONS: UnitSeed[] = [
     chapterTitle: "GOC, Hydrocarbons, Isomerism, Alcohols & Carbonyls",
     topics: [
       {
-        title: "General Organic Chemistry & Isomerism",
         question: {
           statement: "Which intermediate species has an incomplete octet with six valence electrons and acts as an electrophile?",
           options: ["Carbanion", "Carbocation", "Free radical with paired electrons", "Alkane"],
@@ -576,7 +535,6 @@ const VITEEE_SYLLABUS_AND_QUESTIONS: UnitSeed[] = [
         },
       },
       {
-        title: "Alcohols, Ethers, Aldehydes and Ketones",
         question: {
           statement: "Which reaction converts an aldehyde or ketone (with a carbonyl group) into a CH2 group using zinc amalgam and concentrated HCl?",
           options: ["Aldol condensation", "Clemmensen reduction", "Cannizzaro reaction", "Esterification"],
@@ -594,7 +552,6 @@ const VITEEE_SYLLABUS_AND_QUESTIONS: UnitSeed[] = [
     chapterTitle: "Carboxylic Acids, Amines, Biomolecules & Polymers",
     topics: [
       {
-        title: "Carboxylic Acids and Organic Nitrogen Compounds",
         question: {
           statement: "Hofmann bromamide degradation of an amide (R-CONH2) with Br2 and aqueous/ethanolic NaOH yields an amine with:",
           options: ["One carbon atom more", "One carbon atom fewer", "Same number of carbon atoms", "Two carbon atoms fewer"],
@@ -604,7 +561,6 @@ const VITEEE_SYLLABUS_AND_QUESTIONS: UnitSeed[] = [
         },
       },
       {
-        title: "Biomolecules and Polymers",
         question: {
           statement: "Nylon-6,6 is a condensation copolymer formed from hexamethylenediamine and:",
           options: ["Adipic acid", "Phenol", "Ethylene glycol", "Styrene"],
@@ -624,7 +580,6 @@ const VITEEE_SYLLABUS_AND_QUESTIONS: UnitSeed[] = [
     chapterTitle: "Matrices, Determinants & Linear Equations",
     topics: [
       {
-        title: "Matrices and Applications",
         question: {
           statement: "For an invertible square matrix A of order n, (adj A) is related to A^-1 by:",
           options: ["A^-1 = |A| * adj(A)", "A^-1 = (1 / |A|) * adj(A)", "A^-1 = adj(A)^2", "A^-1 = |A|^2 * adj(A)"],
@@ -642,7 +597,6 @@ const VITEEE_SYLLABUS_AND_QUESTIONS: UnitSeed[] = [
     chapterTitle: "Trigonometry, Inverse Trig & Complex Numbers",
     topics: [
       {
-        title: "Trigonometry and Complex Numbers",
         question: {
           statement: "If z = x + iy is a complex number, |z|^2 is equal to:",
           options: ["x^2 - y^2", "x^2 + y^2", "2xy", "x + y"],
@@ -660,7 +614,6 @@ const VITEEE_SYLLABUS_AND_QUESTIONS: UnitSeed[] = [
     chapterTitle: "Straight Lines & Conic Sections",
     topics: [
       {
-        title: "Analytical Geometry of two dimensions",
         question: {
           statement: "For the standard ellipse x^2/a^2 + y^2/b^2 = 1 with a > b, eccentricity e satisfies:",
           options: ["b^2 = a^2(1 - e^2)", "b^2 = a^2(1 + e^2)", "a^2 = b^2(1 - e^2)", "e > 1"],
@@ -678,7 +631,6 @@ const VITEEE_SYLLABUS_AND_QUESTIONS: UnitSeed[] = [
     chapterTitle: "Dot, Cross & Triple Products",
     topics: [
       {
-        title: "Vector Algebra",
         question: {
           statement: "Two non-zero vectors a and b are perpendicular to each other if and only if:",
           options: ["a x b = 0", "a . b = 0", "|a| = |b|", "a + b = 0"],
@@ -696,7 +648,6 @@ const VITEEE_SYLLABUS_AND_QUESTIONS: UnitSeed[] = [
     chapterTitle: "Lines and Planes in 3D",
     topics: [
       {
-        title: "Analytical Geometry of Three Dimensions",
         question: {
           statement: "If a line makes angles alpha, beta, and gamma with the positive x, y, and z axes respectively, then cos^2(alpha) + cos^2(beta) + cos^2(gamma) equals:",
           options: ["0", "1", "2", "3"],
@@ -714,7 +665,6 @@ const VITEEE_SYLLABUS_AND_QUESTIONS: UnitSeed[] = [
     chapterTitle: "Limits, Continuity, Derivatives & Maxima/Minima",
     topics: [
       {
-        title: "Differential Calculus",
         question: {
           statement: "If f''(c) > 0 at a critical point x = c where f'(c) = 0, then f has a:",
           options: ["Local maximum at x = c", "Local minimum at x = c", "Point of inflection only", "Discontinuity at x = c"],
@@ -732,7 +682,6 @@ const VITEEE_SYLLABUS_AND_QUESTIONS: UnitSeed[] = [
     chapterTitle: "Indefinite/Definite Integrals & Area Under Curves",
     topics: [
       {
-        title: "Integral Calculus and its Applications",
         question: {
           statement: "If f(x) is an odd function on [-a, a], the definite integral from -a to a of f(x) dx equals:",
           options: ["2 * integral(0 to a) f(x) dx", "0", "a * f(a)", "f(a) - f(-a)"],
@@ -750,7 +699,6 @@ const VITEEE_SYLLABUS_AND_QUESTIONS: UnitSeed[] = [
     chapterTitle: "Order, Degree & First-Order ODEs",
     topics: [
       {
-        title: "Ordinary Differential Equations",
         question: {
           statement: "The integrating factor (IF) of the first-order linear differential equation dy/dx + P(x)y = Q(x) is:",
           options: ["e^(integral P(x) dx)", "e^(-integral P(x) dx)", "integral P(x) dx", "ln|P(x)|"],
@@ -768,7 +716,6 @@ const VITEEE_SYLLABUS_AND_QUESTIONS: UnitSeed[] = [
     chapterTitle: "Probability Theorems & Random Variables",
     topics: [
       {
-        title: "Probability and Statistics",
         question: {
           statement: "For any two events A and B, P(A union B) is given by:",
           options: ["P(A) + P(B) + P(A intersection B)", "P(A) + P(B) - P(A intersection B)", "P(A) * P(B)", "P(A) - P(B)"],
@@ -786,7 +733,6 @@ const VITEEE_SYLLABUS_AND_QUESTIONS: UnitSeed[] = [
     chapterTitle: "Sets, Relations, Functions, Series, Permutations & Logic",
     topics: [
       {
-        title: "Discrete Mathematics",
         question: {
           statement: "In the binomial expansion of (x + y)^n, the total number of terms is:",
           options: ["n", "n - 1", "n + 1", "2n"],
@@ -806,7 +752,6 @@ const VITEEE_SYLLABUS_AND_QUESTIONS: UnitSeed[] = [
     chapterTitle: "Classification Systems, Morphology & Anatomy",
     topics: [
       {
-        title: "Taxonomy",
         question: {
           statement: "R.H. Whittaker proposed the five-kingdom classification based on cell structure, thallus organization, mode of nutrition, reproduction, and:",
           options: ["Phylogenetic relationships", "Flower color", "Chromosome count only", "Habitat altitude"],
@@ -824,7 +769,6 @@ const VITEEE_SYLLABUS_AND_QUESTIONS: UnitSeed[] = [
     chapterTitle: "Cell Structure, Cell Cycle & Molecular Genetics",
     topics: [
       {
-        title: "Cell and Molecular Biology",
         question: {
           statement: "In DNA double helix, complementary base pairing joins adenine with thymine via:",
           options: ["One hydrogen bond", "Two hydrogen bonds", "Three hydrogen bonds", "Peptide bonds"],
@@ -842,7 +786,6 @@ const VITEEE_SYLLABUS_AND_QUESTIONS: UnitSeed[] = [
     chapterTitle: "Plant & Human Reproduction",
     topics: [
       {
-        title: "Reproduction",
         question: {
           statement: "In flowering plants (angiosperms), double fertilization involves syngamy and:",
           options: ["Triple fusion", "Binary fission", "Parthenogenesis", "Sporulation"],
@@ -860,7 +803,6 @@ const VITEEE_SYLLABUS_AND_QUESTIONS: UnitSeed[] = [
     chapterTitle: "Mendelian/Chromosomal Genetics & Evolution",
     topics: [
       {
-        title: "Genetics and evolution",
         question: {
           statement: "Hardy-Weinberg equilibrium states that allele frequencies in a population remain constant in the absence of evolutionary forces such as:",
           options: ["Mutation, selection, genetic drift, migration, and non-random mating", "Mitosis alone", "Transpiration", "Osmosis"],
@@ -878,7 +820,6 @@ const VITEEE_SYLLABUS_AND_QUESTIONS: UnitSeed[] = [
     chapterTitle: "Pathogens, Immunity & Public Health",
     topics: [
       {
-        title: "Human health and diseases",
         question: {
           statement: "Malaria in humans is caused by protozoan parasites of the genus:",
           options: ["Plasmodium", "Salmonella", "Entamoeba", "Wuchereria"],
@@ -896,7 +837,6 @@ const VITEEE_SYLLABUS_AND_QUESTIONS: UnitSeed[] = [
     chapterTitle: "Biomolecules, Enzymes & Cellular Metabolism",
     topics: [
       {
-        title: "Biochemistry",
         question: {
           statement: "Enzymes accelerate biochemical reactions primarily by:",
           options: ["Increasing activation energy", "Lowering activation energy", "Changing equilibrium constant K_eq", "Consuming themselves permanently"],
@@ -914,7 +854,6 @@ const VITEEE_SYLLABUS_AND_QUESTIONS: UnitSeed[] = [
     chapterTitle: "Transport, Photosynthesis, Respiration & Growth",
     topics: [
       {
-        title: "Plant physiology",
         question: {
           statement: "In higher plants, the light-dependent reactions of photosynthesis take place in the:",
           options: ["Stroma", "Thylakoid membrane", "Mitochondrial matrix", "Nucleolus"],
@@ -932,7 +871,6 @@ const VITEEE_SYLLABUS_AND_QUESTIONS: UnitSeed[] = [
     chapterTitle: "Organ Systems & Hormonal Regulation",
     topics: [
       {
-        title: "Human physiology",
         question: {
           statement: "The functional filtration unit of the human kidney is the:",
           options: ["Alveolus", "Nephron", "Neuron", "Sarcomere"],
@@ -950,7 +888,6 @@ const VITEEE_SYLLABUS_AND_QUESTIONS: UnitSeed[] = [
     chapterTitle: "rDNA Technology, GMOs & Genomics",
     topics: [
       {
-        title: "Biotechnology and its applications",
         question: {
           statement: "Restriction endonucleases are widely used in recombinant DNA technology because they cleave DNA at:",
           options: ["Random non-specific sites", "Specific palindromic recognition sequences", "RNA primers only", "Protein peptide bonds"],
@@ -968,7 +905,6 @@ const VITEEE_SYLLABUS_AND_QUESTIONS: UnitSeed[] = [
     chapterTitle: "Ecosystems, Nutrient Cycles & Conservation",
     topics: [
       {
-        title: "Biodiversity, ecology and environment",
         question: {
           statement: "According to Lindeman's 10% law, approximately what percentage of energy is transferred from one trophic level to the next?",
           options: ["1%", "10%", "50%", "90%"],
@@ -1033,7 +969,6 @@ async function main() {
         data: {
           syllabusId: syllabus.id,
           subjectId: subject.id,
-          title: uSeed.unitTitle,
           position: unitPos,
         },
       });
@@ -1046,7 +981,6 @@ async function main() {
       chapter = await db.chapter.create({
         data: {
           unitId: unit.id,
-          title: uSeed.chapterTitle,
           position: 1,
         },
       });
@@ -1061,7 +995,6 @@ async function main() {
         topic = await db.topic.create({
           data: {
             chapterId: chapter.id,
-            title: tSeed.title,
             position: topicPos,
             difficulty: tSeed.question.difficulty,
           },

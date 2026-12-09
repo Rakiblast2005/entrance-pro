@@ -3,7 +3,6 @@ import crypto from "crypto";
 import { db } from "../src/lib/db";
 
 type TopicSeed = {
-  title: string;
   questions: Array<{
     statement: string;
     options: [string, string, string, string];
@@ -16,9 +15,7 @@ type TopicSeed = {
 type SubjectSeed = {
   name: string;
   units: Array<{
-    title: string;
     chapters: Array<{
-      title: string;
       topics: TopicSeed[];
     }>;
   }>;
@@ -29,13 +26,10 @@ const AEEE_SYLLABUS: SubjectSeed[] = [
     name: "Mathematics",
     units: [
       {
-        title: "Unit 1: Algebra, Trigonometry & Coordinate Geometry",
         chapters: [
           {
-            title: "1. Complex Numbers, Matrices, Quadratic Equations & Sequences",
             topics: [
               {
-                title: "Complex Conjugates, De Moivre's Theorem & Quadratic Discriminant",
                 questions: [
                   {
                     statement: "If z = x + iy is a complex number, then z * z_bar equals:",
@@ -54,7 +48,6 @@ const AEEE_SYLLABUS: SubjectSeed[] = [
                 ],
               },
               {
-                title: "Arithmetic/Geometric Series, Permutations & Binomial Theorem",
                 questions: [
                   {
                     statement: "The n-th term of a geometric progression with first term a and common ratio r is:",
@@ -70,13 +63,10 @@ const AEEE_SYLLABUS: SubjectSeed[] = [
         ],
       },
       {
-        title: "Unit 2: Calculus, Vectors, 3D & Probability",
         chapters: [
           {
-            title: "2. Continuity, Differentiation, Integration, ODEs & Vectors",
             topics: [
               {
-                title: "Chain Rule, Definite Integrals, Area & Vector Dot/Cross Product",
                 questions: [
                   {
                     statement: "Derivative of e^(3x) with respect to x is:",
@@ -104,13 +94,10 @@ const AEEE_SYLLABUS: SubjectSeed[] = [
     name: "Physics",
     units: [
       {
-        title: "Unit 1: Mechanics, Thermodynamics & Electromagnetism",
         chapters: [
           {
-            title: "1. Units, Kinematics, Newton's Laws, Work-Power-Energy & Gravitation",
             topics: [
               {
-                title: "Equations of Motion, Work-Energy Theorem & Gravitational Potential",
                 questions: [
                   {
                     statement: "Work done by a constant force F producing displacement d at angle theta to F is:",
@@ -122,7 +109,6 @@ const AEEE_SYLLABUS: SubjectSeed[] = [
                 ],
               },
               {
-                title: "Electrostatics, Ohm's Law, Magnetic Field & Electromagnetic Waves",
                 questions: [
                   {
                     statement: "According to Ohm's law at constant temperature, current I through a conductor is directly proportional to:",
@@ -138,13 +124,10 @@ const AEEE_SYLLABUS: SubjectSeed[] = [
         ],
       },
       {
-        title: "Unit 2: Optics, Modern Physics & Semiconductor Devices",
         chapters: [
           {
-            title: "2. Reflection/Refraction, Wave Optics, Dual Nature & Logic Gates",
             topics: [
               {
-                title: "Snell's Law, Photoelectric Threshold & Semiconductor p-n Junction",
                 questions: [
                   {
                     statement: "Snell's law of refraction states that for a given pair of media and monochromatic light:",
@@ -165,13 +148,10 @@ const AEEE_SYLLABUS: SubjectSeed[] = [
     name: "Chemistry",
     units: [
       {
-        title: "Unit 1: Physical, Inorganic & Organic Chemistry",
         chapters: [
           {
-            title: "1. Mole Concept, Atomic Structure, Bonding, Equilibrium & Kinetics",
             topics: [
               {
-                title: "Stoichiometry, VSEPR/Hybridization, Ionic Equilibrium & Rate Laws",
                 questions: [
                   {
                     statement: "Number of moles in 36 g of water (H2O, molar mass = 18 g/mol) is:",
@@ -183,7 +163,6 @@ const AEEE_SYLLABUS: SubjectSeed[] = [
                 ],
               },
               {
-                title: "Periodic Table, Coordination Compounds, Haloalkanes & Aldehydes/Ketones",
                 questions: [
                   {
                     statement: "Which functional group is present in ketones?",
@@ -204,13 +183,10 @@ const AEEE_SYLLABUS: SubjectSeed[] = [
     name: "English",
     units: [
       {
-        title: "Unit 1: English Language & Comprehension",
         chapters: [
           {
-            title: "1. Grammar, Vocabulary & Reading Passages",
             topics: [
               {
-                title: "Parts of Speech, Active/Passive Voice & Sentence Correction",
                 questions: [
                   {
                     statement: "Choose the correct passive voice of: 'The committee approved the proposal.'",
@@ -316,8 +292,6 @@ async function main() {
           code: "AEEE",
           name: "Amrita Engineering Entrance Examination (AEEE)",
           slug: "aeee",
-          conductingBody: "Amrita Vishwa Vidyapeetham",
-          level: "UG",
           description: "B.Tech entrance examination for Amrita Vishwa Vidyapeetham campuses.",
         },
       })
@@ -335,8 +309,6 @@ async function main() {
       db.syllabus.create({
         data: {
           examinationId: exam!.id,
-          year: 2026,
-          title: "AEEE 2026 Official Syllabus",
         },
       })
     );
@@ -396,7 +368,6 @@ async function main() {
           where: {
             syllabusId: syllabus!.id,
             subjectId: subject!.id,
-            title: unitSeed.title,
           },
         })
       );
@@ -406,7 +377,6 @@ async function main() {
             data: {
               syllabusId: syllabus!.id,
               subjectId: subject!.id,
-              title: unitSeed.title,
               position: uIdx + 1,
             },
           })
@@ -419,7 +389,6 @@ async function main() {
           db.chapter.findFirst({
             where: {
               unitId: unit!.id,
-              title: chapSeed.title,
             },
           })
         );
@@ -428,7 +397,6 @@ async function main() {
             db.chapter.create({
               data: {
                 unitId: unit!.id,
-                title: chapSeed.title,
                 position: cIdx + 1,
               },
             })
@@ -441,7 +409,6 @@ async function main() {
             db.topic.findFirst({
               where: {
                 chapterId: chapter!.id,
-                title: topicSeed.title,
               },
             })
           );
@@ -450,7 +417,6 @@ async function main() {
               db.topic.create({
                 data: {
                   chapterId: chapter!.id,
-                  title: topicSeed.title,
                   position: tIdx + 1,
                 },
               })
@@ -541,7 +507,6 @@ async function main() {
       db.mockTest.create({
         data: {
           examinationId: exam!.id,
-          title: "AEEE - Topic-Wise Drill",
           category: "TOPIC",
           durationMinutes: 38,
           totalMarks: 75,

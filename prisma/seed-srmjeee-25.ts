@@ -3,7 +3,6 @@ import crypto from "crypto";
 import { db } from "../src/lib/db";
 
 type TopicSeed = {
-  title: string;
   questions: Array<{
     statement: string;
     options: [string, string, string, string];
@@ -16,9 +15,7 @@ type TopicSeed = {
 type SubjectSeed = {
   name: string;
   units: Array<{
-    title: string;
     chapters: Array<{
-      title: string;
       topics: TopicSeed[];
     }>;
   }>;
@@ -29,13 +26,10 @@ const SRMJEEE_SYLLABUS: SubjectSeed[] = [
     name: "Mathematics",
     units: [
       {
-        title: "Unit 1: Sets, Relations, Functions & Algebra",
         chapters: [
           {
-            title: "1. Sets, Relations, Complex Numbers, Matrices & Quadratic Theory",
             topics: [
               {
-                title: "Set Operations, De Morgan's Laws, Functions & Complex Roots",
                 questions: [
                   {
                     statement: "By De Morgan's law, (A union B)' is equal to:",
@@ -54,7 +48,6 @@ const SRMJEEE_SYLLABUS: SubjectSeed[] = [
                 ],
               },
               {
-                title: "Determinants, System of Equations, Permutations & Binomial Theorem",
                 questions: [
                   {
                     statement: "Number of terms in the binomial expansion of (x + y)^8 is:",
@@ -70,13 +63,10 @@ const SRMJEEE_SYLLABUS: SubjectSeed[] = [
         ],
       },
       {
-        title: "Unit 2: Calculus, Coordinate Geometry, Vectors & Statistics",
         chapters: [
           {
-            title: "2. Differential & Integral Calculus, Conics & Probability",
             topics: [
               {
-                title: "Limits, Derivatives, Definite Integrals & First-Order ODEs",
                 questions: [
                   {
                     statement: "Evaluate integral from 0 to pi/2 of cos^2(x) dx:",
@@ -88,7 +78,6 @@ const SRMJEEE_SYLLABUS: SubjectSeed[] = [
                 ],
               },
               {
-                title: "Straight Lines, Circles, Vectors, 3D & Mean/Variance",
                 questions: [
                   {
                     statement: "Distance between two parallel lines 3x + 4y + 5 = 0 and 3x + 4y - 10 = 0 is:",
@@ -109,13 +98,10 @@ const SRMJEEE_SYLLABUS: SubjectSeed[] = [
     name: "Physics",
     units: [
       {
-        title: "Unit 1: Mechanics, Heat & Electromagnetism",
         chapters: [
           {
-            title: "1. Units, Kinematics, Laws of Motion, Work-Energy & Gravitation",
             topics: [
               {
-                title: "Kinematics Equations, Impulse-Momentum & Kepler's Laws",
                 questions: [
                   {
                     statement: "According to Kepler's third law of planetary motion, square of orbital period T is proportional to:",
@@ -127,7 +113,6 @@ const SRMJEEE_SYLLABUS: SubjectSeed[] = [
                 ],
               },
               {
-                title: "Electrostatics, Current Electricity, Magnetic Effects & EMI",
                 questions: [
                   {
                     statement: "Magnetic force acting on a charge q moving with velocity v in a magnetic field B is:",
@@ -143,13 +128,10 @@ const SRMJEEE_SYLLABUS: SubjectSeed[] = [
         ],
       },
       {
-        title: "Unit 2: Optics, Modern Physics & Semiconductor Devices",
         chapters: [
           {
-            title: "2. Ray/Wave Optics, Atoms, Nuclei & Electronics",
             topics: [
               {
-                title: "Refraction, Diffraction, De Broglie Wavelength & Semiconductor Junctions",
                 questions: [
                   {
                     statement: "De Broglie wavelength associated with a particle of momentum p is:",
@@ -170,13 +152,10 @@ const SRMJEEE_SYLLABUS: SubjectSeed[] = [
     name: "Chemistry",
     units: [
       {
-        title: "Unit 1: Physical, Inorganic & Organic Chemistry",
         chapters: [
           {
-            title: "1. Atomic Structure, Bonding, Equilibrium, Electrochemistry & Kinetics",
             topics: [
               {
-                title: "Chemical Bonding, Solutions, Electrolysis & Reaction Order",
                 questions: [
                   {
                     statement: "According to Faraday's first law of electrolysis, mass m of substance deposited is proportional to:",
@@ -188,7 +167,6 @@ const SRMJEEE_SYLLABUS: SubjectSeed[] = [
                 ],
               },
               {
-                title: "Periodic Properties, Coordination Compounds & Functional Group Reactions",
                 questions: [
                   {
                     statement: "Which reagent converts a primary alcohol directly into an aldehyde without over-oxidation when controlled (or mild oxidation)?",
@@ -209,13 +187,10 @@ const SRMJEEE_SYLLABUS: SubjectSeed[] = [
     name: "English & Aptitude",
     units: [
       {
-        title: "Unit 1: Comprehension & Quantitative/Logical Aptitude",
         chapters: [
           {
-            title: "1. Reading Comprehension, Grammar & Analytical Reasoning",
             topics: [
               {
-                title: "Grammar Usage, Synonyms/Antonyms & Ratio/Percentage Reasoning",
                 questions: [
                   {
                     statement: "If a price increases by 20% and then decreases by 20%, the net percentage change is:",
@@ -316,8 +291,6 @@ async function main() {
           code: "SRMJEEE",
           name: "SRM Joint Engineering Entrance Examination (SRMJEEE)",
           slug: "srmjeee",
-          conductingBody: "SRM Institute of Science and Technology (SRMIST)",
-          level: "UG",
           description: "Computer-based B.Tech admission examination for SRMIST campuses.",
         },
       })
@@ -335,8 +308,6 @@ async function main() {
       db.syllabus.create({
         data: {
           examinationId: exam!.id,
-          year: 2026,
-          title: "SRMJEEE 2026 Official Syllabus",
         },
       })
     );
@@ -396,7 +367,6 @@ async function main() {
           where: {
             syllabusId: syllabus!.id,
             subjectId: subject!.id,
-            title: unitSeed.title,
           },
         })
       );
@@ -406,7 +376,6 @@ async function main() {
             data: {
               syllabusId: syllabus!.id,
               subjectId: subject!.id,
-              title: unitSeed.title,
               position: uIdx + 1,
             },
           })
@@ -419,7 +388,6 @@ async function main() {
           db.chapter.findFirst({
             where: {
               unitId: unit!.id,
-              title: chapSeed.title,
             },
           })
         );
@@ -428,7 +396,6 @@ async function main() {
             db.chapter.create({
               data: {
                 unitId: unit!.id,
-                title: chapSeed.title,
                 position: cIdx + 1,
               },
             })
@@ -441,7 +408,6 @@ async function main() {
             db.topic.findFirst({
               where: {
                 chapterId: chapter!.id,
-                title: topicSeed.title,
               },
             })
           );
@@ -450,7 +416,6 @@ async function main() {
               db.topic.create({
                 data: {
                   chapterId: chapter!.id,
-                  title: topicSeed.title,
                   position: tIdx + 1,
                 },
               })
@@ -541,7 +506,6 @@ async function main() {
       db.mockTest.create({
         data: {
           examinationId: exam!.id,
-          title: "SRMJEEE - Topic-Wise Drill",
           category: "TOPIC",
           durationMinutes: 38,
           totalMarks: 25,

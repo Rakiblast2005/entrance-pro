@@ -3,7 +3,6 @@ import crypto from "crypto";
 import { db } from "../src/lib/db";
 
 type TopicSeed = {
-  title: string;
   questions: Array<{
     statement: string;
     options: [string, string, string, string];
@@ -16,9 +15,7 @@ type TopicSeed = {
 type SubjectSeed = {
   name: string;
   units: Array<{
-    title: string;
     chapters: Array<{
-      title: string;
       topics: TopicSeed[];
     }>;
   }>;
@@ -29,13 +26,10 @@ const COMEDK_SYLLABUS: SubjectSeed[] = [
     name: "Mathematics",
     units: [
       {
-        title: "Unit 1: Algebra, Matrices & Trigonometry",
         chapters: [
           {
-            title: "1. Sets, Relations, Functions, Matrices & Determinants",
             topics: [
               {
-                title: "Invertible Functions, Composition & Matrix Operations",
                 questions: [
                   {
                     statement: "If A is an m x n matrix and B is an n x p matrix, the order of the product matrix AB is:",
@@ -54,7 +48,6 @@ const COMEDK_SYLLABUS: SubjectSeed[] = [
                 ],
               },
               {
-                title: "Inverse Trigonometric Functions, Complex Numbers & Permutations",
                 questions: [
                   {
                     statement: "Principal value of sin^(-1)(-1/2) is:",
@@ -70,13 +63,10 @@ const COMEDK_SYLLABUS: SubjectSeed[] = [
         ],
       },
       {
-        title: "Unit 2: Calculus, Coordinate Geometry, Vectors & Probability",
         chapters: [
           {
-            title: "2. Differential & Integral Calculus, Conic Sections & 3D Vectors",
             topics: [
               {
-                title: "Continuity, Chain/Implicit Differentiation & Tangents/Normals",
                 questions: [
                   {
                     statement: "Slope of the tangent to the curve y = x^3 - 3x + 2 at x = 2 is:",
@@ -88,7 +78,6 @@ const COMEDK_SYLLABUS: SubjectSeed[] = [
                 ],
               },
               {
-                title: "Definite Integrals, Differential Equations, Lines/Planes & Probability",
                 questions: [
                   {
                     statement: "Direction cosines l, m, n of a line in 3D space always satisfy:",
@@ -109,13 +98,10 @@ const COMEDK_SYLLABUS: SubjectSeed[] = [
     name: "Physics",
     units: [
       {
-        title: "Unit 1: Mechanics, Oscillations & Thermodynamics",
         chapters: [
           {
-            title: "1. Units, Motion in 1D/2D, Laws of Motion, Rotational Motion & Gravitation",
             topics: [
               {
-                title: "Kinematics, Conservation of Momentum & Rotational Kinetic Energy",
                 questions: [
                   {
                     statement: "Rotational kinetic energy of a rigid body of moment of inertia I rotating with angular speed omega is:",
@@ -127,7 +113,6 @@ const COMEDK_SYLLABUS: SubjectSeed[] = [
                 ],
               },
               {
-                title: "Elasticity, Fluid Mechanics, Heat Transfer & Kinetic Theory of Gases",
                 questions: [
                   {
                     statement: "According to Bernoulli's theorem for steady, incompressible, non-viscous fluid flow, which quantity remains constant along a streamline?",
@@ -143,13 +128,10 @@ const COMEDK_SYLLABUS: SubjectSeed[] = [
         ],
       },
       {
-        title: "Unit 2: Electromagnetism, Optics & Modern Physics",
         chapters: [
           {
-            title: "2. Electrostatics, Current Electricity, Magnetism, Optics & Semiconductors",
             topics: [
               {
-                title: "Kirchhoff's Laws, Potentiometer, Moving Coil Galvanometer & AC",
                 questions: [
                   {
                     statement: "Kirchhoff's junction rule (first law) is a direct consequence of conservation of:",
@@ -161,7 +143,6 @@ const COMEDK_SYLLABUS: SubjectSeed[] = [
                 ],
               },
               {
-                title: "Total Internal Reflection, Interference, Bohr Model & Logic Gates",
                 questions: [
                   {
                     statement: "Total internal reflection occurs when light travels from:",
@@ -187,13 +168,10 @@ const COMEDK_SYLLABUS: SubjectSeed[] = [
     name: "Chemistry",
     units: [
       {
-        title: "Unit 1: Physical & Inorganic Chemistry",
         chapters: [
           {
-            title: "1. Atomic Structure, Chemical Bonding, Solutions, Electrochemistry & Kinetics",
             topics: [
               {
-                title: "Quantum Numbers, Hybridization, Raoult's Law & Conductance",
                 questions: [
                   {
                     statement: "Maximum number of electrons that can be accommodated in a shell with principal quantum number n is:",
@@ -205,7 +183,6 @@ const COMEDK_SYLLABUS: SubjectSeed[] = [
                 ],
               },
               {
-                title: "d- and f-Block Elements, Coordination Isomerism & Metallurgy",
                 questions: [
                   {
                     statement: "Coordination number of cobalt in [Co(en)3]Cl3 (where en = ethane-1,2-diamine) is:",
@@ -221,13 +198,10 @@ const COMEDK_SYLLABUS: SubjectSeed[] = [
         ],
       },
       {
-        title: "Unit 2: Organic Chemistry & Biomolecules",
         chapters: [
           {
-            title: "2. Hydrocarbons, Haloalkanes, Alcohols, Carbonyls, Amines & Biomolecules",
             topics: [
               {
-                title: "Markovnikov Addition, Williamson Ether Synthesis & Haloform Test",
                 questions: [
                   {
                     statement: "Which compound gives a positive iodoform test (yellow precipitate of CHI3 with I2/NaOH)?",
@@ -239,7 +213,6 @@ const COMEDK_SYLLABUS: SubjectSeed[] = [
                 ],
               },
               {
-                title: "Carbylamine Reaction, Peptides, Vitamins & Nucleic Acids",
                 questions: [
                   {
                     statement: "In DNA double helix, adenine (A) pairs with thymine (T) via:",
@@ -341,8 +314,6 @@ async function main() {
           code: "COMEDK",
           name: "COMEDK UGET",
           slug: "comedk-uget",
-          conductingBody: "Consortium of Medical, Engineering and Dental Colleges of Karnataka",
-          level: "UG",
           description: "Undergraduate engineering entrance test for private engineering colleges in Karnataka.",
         },
       })
@@ -360,8 +331,6 @@ async function main() {
       db.syllabus.create({
         data: {
           examinationId: exam!.id,
-          year: 2026,
-          title: "COMEDK UGET 2026 Official Syllabus",
         },
       })
     );
@@ -421,7 +390,6 @@ async function main() {
           where: {
             syllabusId: syllabus!.id,
             subjectId: subject!.id,
-            title: unitSeed.title,
           },
         })
       );
@@ -431,7 +399,6 @@ async function main() {
             data: {
               syllabusId: syllabus!.id,
               subjectId: subject!.id,
-              title: unitSeed.title,
               position: uIdx + 1,
             },
           })
@@ -444,7 +411,6 @@ async function main() {
           db.chapter.findFirst({
             where: {
               unitId: unit!.id,
-              title: chapSeed.title,
             },
           })
         );
@@ -453,7 +419,6 @@ async function main() {
             db.chapter.create({
               data: {
                 unitId: unit!.id,
-                title: chapSeed.title,
                 position: cIdx + 1,
               },
             })
@@ -466,7 +431,6 @@ async function main() {
             db.topic.findFirst({
               where: {
                 chapterId: chapter!.id,
-                title: topicSeed.title,
               },
             })
           );
@@ -475,7 +439,6 @@ async function main() {
               db.topic.create({
                 data: {
                   chapterId: chapter!.id,
-                  title: topicSeed.title,
                   position: tIdx + 1,
                 },
               })
@@ -566,7 +529,6 @@ async function main() {
       db.mockTest.create({
         data: {
           examinationId: exam!.id,
-          title: "COMEDK UGET - Topic-Wise Drill",
           category: "TOPIC",
           durationMinutes: 38,
           totalMarks: 25,

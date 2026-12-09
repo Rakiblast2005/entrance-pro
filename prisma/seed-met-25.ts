@@ -3,7 +3,6 @@ import crypto from "crypto";
 import { db } from "../src/lib/db";
 
 type TopicSeed = {
-  title: string;
   questions: Array<{
     statement: string;
     options: [string, string, string, string];
@@ -16,9 +15,7 @@ type TopicSeed = {
 type SubjectSeed = {
   name: string;
   units: Array<{
-    title: string;
     chapters: Array<{
-      title: string;
       topics: TopicSeed[];
     }>;
   }>;
@@ -29,13 +26,10 @@ const MET_SYLLABUS: SubjectSeed[] = [
     name: "Mathematics",
     units: [
       {
-        title: "Unit 1: Sets, Relations, Functions & Algebra",
         chapters: [
           {
-            title: "1. Sets, Relations, Complex Numbers & Quadratic Equations",
             topics: [
               {
-                title: "Types of Relations, Domain/Range & Inverse Functions",
                 questions: [
                   {
                     statement: "If f: R -> R is defined by f(x) = 3x - 5, then f^(-1)(x) is:",
@@ -61,7 +55,6 @@ const MET_SYLLABUS: SubjectSeed[] = [
                 ],
               },
               {
-                title: "Argand Plane, Modulus-Argument Form & Quadratic Roots",
                 questions: [
                   {
                     statement: "The modulus of the complex number z = (3 + 4i) / (1 - 2i) is:",
@@ -89,10 +82,8 @@ const MET_SYLLABUS: SubjectSeed[] = [
             ],
           },
           {
-            title: "2. Permutations, Combinations, Binomial Theorem & Sequences",
             topics: [
               {
-                title: "Counting Principles, nPr/nCr & Binomial Coefficients",
                 questions: [
                   {
                     statement: "Sum of all binomial coefficients in the expansion of (1 + x)^n is:",
@@ -111,7 +102,6 @@ const MET_SYLLABUS: SubjectSeed[] = [
                 ],
               },
               {
-                title: "Arithmetic, Geometric & Harmonic Progressions",
                 questions: [
                   {
                     statement: "For two positive distinct numbers a and b, their AM, GM, and HM satisfy:",
@@ -127,13 +117,10 @@ const MET_SYLLABUS: SubjectSeed[] = [
         ],
       },
       {
-        title: "Unit 2: Calculus, Coordinate Geometry & Probability",
         chapters: [
           {
-            title: "3. Limits, Derivatives, Integrals & Differential Equations",
             topics: [
               {
-                title: "L'Hopital's Rule, Continuity & Maxima/Minima",
                 questions: [
                   {
                     statement: "Evaluate lim (x -> 0) (sin 5x) / (tan 3x):",
@@ -145,7 +132,6 @@ const MET_SYLLABUS: SubjectSeed[] = [
                 ],
               },
               {
-                title: "Definite Integrals, Area Bounded & Order/Degree of ODEs",
                 questions: [
                   {
                     statement: "Order and degree of the differential equation (d^2y/dx^2)^3 + (dy/dx)^4 + y = 0 are:",
@@ -159,10 +145,8 @@ const MET_SYLLABUS: SubjectSeed[] = [
             ],
           },
           {
-            title: "4. Straight Lines, Conic Sections, Vectors & Probability",
             topics: [
               {
-                title: "Circle, Parabola, Ellipse & Hyperbola Standard Equations",
                 questions: [
                   {
                     statement: "Eccentricity of the ellipse x^2 / 25 + y^2 / 9 = 1 is:",
@@ -174,7 +158,6 @@ const MET_SYLLABUS: SubjectSeed[] = [
                 ],
               },
               {
-                title: "Conditional Probability, Bayes' Theorem & Binomial Distribution",
                 questions: [
                   {
                     statement: "For a Binomial distribution B(n, p), the mean and variance are respectively:",
@@ -195,13 +178,10 @@ const MET_SYLLABUS: SubjectSeed[] = [
     name: "Physics",
     units: [
       {
-        title: "Unit 1: Mechanics, Properties of Matter & Thermodynamics",
         chapters: [
           {
-            title: "1. Kinematics, Laws of Motion & Rotational Dynamics",
             topics: [
               {
-                title: "Projectile Motion, Relative Velocity & Newton's Laws",
                 questions: [
                   {
                     statement: "Horizontal range of a projectile is maximum when the angle of projection with horizontal is:",
@@ -213,7 +193,6 @@ const MET_SYLLABUS: SubjectSeed[] = [
                 ],
               },
               {
-                title: "Moment of Inertia, Torque & Conservation of Angular Momentum",
                 questions: [
                   {
                     statement: "Moment of inertia of a solid sphere of mass M and radius R about its diameter is:",
@@ -227,10 +206,8 @@ const MET_SYLLABUS: SubjectSeed[] = [
             ],
           },
           {
-            title: "2. Gravitation, Oscillations, Waves & Thermal Physics",
             topics: [
               {
-                title: "Orbital Velocity, Escape Speed & Simple Harmonic Motion",
                 questions: [
                   {
                     statement: "Time period of a simple pendulum of length L in a gravitational field g (small oscillations) is:",
@@ -242,7 +219,6 @@ const MET_SYLLABUS: SubjectSeed[] = [
                 ],
               },
               {
-                title: "First & Second Laws of Thermodynamics and Carnot Efficiency",
                 questions: [
                   {
                     statement: "Efficiency of an ideal Carnot engine operating between source T1 and sink T2 (in Kelvin) is:",
@@ -258,13 +234,10 @@ const MET_SYLLABUS: SubjectSeed[] = [
         ],
       },
       {
-        title: "Unit 2: Electromagnetism, Optics & Modern Physics",
         chapters: [
           {
-            title: "3. Electrostatics, Current Electricity & Magnetism",
             topics: [
               {
-                title: "Gauss's Law, Capacitors & Wheatstone Bridge",
                 questions: [
                   {
                     statement: "In a balanced Wheatstone bridge with resistors P, Q, R, S, the balance condition is:",
@@ -276,7 +249,6 @@ const MET_SYLLABUS: SubjectSeed[] = [
                 ],
               },
               {
-                title: "Biot-Savart Law, Ampere's Law & Faraday's Electromagnetic Induction",
                 questions: [
                   {
                     statement: "Lenz's law of electromagnetic induction is a consequence of conservation of:",
@@ -290,10 +262,8 @@ const MET_SYLLABUS: SubjectSeed[] = [
             ],
           },
           {
-            title: "4. Ray/Wave Optics, Dual Nature & Semiconductors",
             topics: [
               {
-                title: "Lens Maker's Formula, Interference & Photoelectric Effect",
                 questions: [
                   {
                     statement: "In Young's double-slit experiment, fringe width beta is directly proportional to:",
@@ -305,7 +275,6 @@ const MET_SYLLABUS: SubjectSeed[] = [
                 ],
               },
               {
-                title: "Bohr's Hydrogen Model, Radioactivity & p-n Junction Diodes",
                 questions: [
                   {
                     statement: "Radius of the n-th Bohr orbit in a hydrogen atom is proportional to:",
@@ -326,13 +295,10 @@ const MET_SYLLABUS: SubjectSeed[] = [
     name: "Chemistry",
     units: [
       {
-        title: "Unit 1: Physical & Inorganic Chemistry",
         chapters: [
           {
-            title: "1. Atomic Structure, Chemical Bonding & Thermodynamics",
             topics: [
               {
-                title: "Quantum Numbers, VSEPR Shapes & Hybridization",
                 questions: [
                   {
                     statement: "Hybridization and molecular geometry of SF6 are:",
@@ -344,7 +310,6 @@ const MET_SYLLABUS: SubjectSeed[] = [
                 ],
               },
               {
-                title: "Enthalpy, Gibbs Free Energy & Chemical/Ionic Equilibrium",
                 questions: [
                   {
                     statement: "A chemical reaction is spontaneous at constant T and P when:",
@@ -358,10 +323,8 @@ const MET_SYLLABUS: SubjectSeed[] = [
             ],
           },
           {
-            title: "2. Solutions, Electrochemistry, Kinetics & Coordination Compounds",
             topics: [
               {
-                title: "Colligative Properties, Nernst Equation & Rate Laws",
                 questions: [
                   {
                     statement: "Which colligative property is preferred for determining molar mass of macromolecules like proteins?",
@@ -373,7 +336,6 @@ const MET_SYLLABUS: SubjectSeed[] = [
                 ],
               },
               {
-                title: "d- and f-Block Elements, IUPAC Naming & Crystal Field Splitting",
                 questions: [
                   {
                     statement: "IUPAC name of K4[Fe(CN)6] is:",
@@ -394,13 +356,10 @@ const MET_SYLLABUS: SubjectSeed[] = [
         ],
       },
       {
-        title: "Unit 2: Organic Chemistry & Biomolecules",
         chapters: [
           {
-            title: "3. Hydrocarbons, Haloalkanes, Alcohols & Carbonyls",
             topics: [
               {
-                title: "SN1/SN2 Mechanisms, Aldol Condensation & Cannizzaro Reaction",
                 questions: [
                   {
                     statement: "Which aldehyde undergoes Cannizzaro reaction on treatment with concentrated NaOH?",
@@ -412,7 +371,6 @@ const MET_SYLLABUS: SubjectSeed[] = [
                 ],
               },
               {
-                title: "Amines, Diazonium Salts, Carbohydrates & Amino Acids",
                 questions: [
                   {
                     statement: "Hinsberg's reagent used to distinguish primary, secondary, and tertiary amines is:",
@@ -433,13 +391,10 @@ const MET_SYLLABUS: SubjectSeed[] = [
     name: "English",
     units: [
       {
-        title: "Unit 1: English & Aptitude for MET",
         chapters: [
           {
-            title: "1. Grammar, Vocabulary & Reading Comprehension",
             topics: [
               {
-                title: "Tense, Subject-Verb Agreement, Prepositions & Synonyms",
                 questions: [
                   {
                     statement: "Choose the correct verb form: Neither the instructor nor the students ___ present in the lab today.",
@@ -540,8 +495,6 @@ async function main() {
           code: "MET",
           name: "Manipal Entrance Test (MET)",
           slug: "met",
-          conductingBody: "Manipal Academy of Higher Education (MAHE)",
-          level: "UG",
           description: "Computer-based B.Tech entrance examination for Manipal Institute of Technology.",
         },
       })
@@ -559,8 +512,6 @@ async function main() {
       db.syllabus.create({
         data: {
           examinationId: exam!.id,
-          year: 2026,
-          title: "MET 2026 Official Syllabus",
         },
       })
     );
@@ -620,7 +571,6 @@ async function main() {
           where: {
             syllabusId: syllabus!.id,
             subjectId: subject!.id,
-            title: unitSeed.title,
           },
         })
       );
@@ -630,7 +580,6 @@ async function main() {
             data: {
               syllabusId: syllabus!.id,
               subjectId: subject!.id,
-              title: unitSeed.title,
               position: uIdx + 1,
             },
           })
@@ -643,7 +592,6 @@ async function main() {
           db.chapter.findFirst({
             where: {
               unitId: unit!.id,
-              title: chapSeed.title,
             },
           })
         );
@@ -652,7 +600,6 @@ async function main() {
             db.chapter.create({
               data: {
                 unitId: unit!.id,
-                title: chapSeed.title,
                 position: cIdx + 1,
               },
             })
@@ -665,7 +612,6 @@ async function main() {
             db.topic.findFirst({
               where: {
                 chapterId: chapter!.id,
-                title: topicSeed.title,
               },
             })
           );
@@ -674,7 +620,6 @@ async function main() {
               db.topic.create({
                 data: {
                   chapterId: chapter!.id,
-                  title: topicSeed.title,
                   position: tIdx + 1,
                 },
               })
@@ -766,7 +711,6 @@ async function main() {
       db.mockTest.create({
         data: {
           examinationId: exam!.id,
-          title: "MET - Topic-Wise Drill",
           category: "TOPIC",
           durationMinutes: 38,
           totalMarks: 100,

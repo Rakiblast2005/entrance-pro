@@ -3,7 +3,6 @@ import crypto from "crypto";
 import { db } from "../src/lib/db";
 
 type TopicSeed = {
-  title: string;
   questions: Array<{
     statement: string;
     options: [string, string, string, string];
@@ -16,9 +15,7 @@ type TopicSeed = {
 type SubjectSeed = {
   name: string;
   units: Array<{
-    title: string;
     chapters: Array<{
-      title: string;
       topics: TopicSeed[];
     }>;
   }>;
@@ -29,13 +26,10 @@ const APEAPCET_SYLLABUS: SubjectSeed[] = [
     name: "Mathematics",
     units: [
       {
-        title: "Unit 1: Algebra, Trigonometry & Vector Algebra",
         chapters: [
           {
-            title: "1. Functions, Mathematical Induction, Matrices & Complex Numbers",
             topics: [
               {
-                title: "Bijective Functions, Matrices, Rank & De Moivre's Theorem",
                 questions: [
                   {
                     statement: "If omega is a complex cube root of unity (omega != 1), then 1 + omega + omega^2 equals:",
@@ -59,7 +53,6 @@ const APEAPCET_SYLLABUS: SubjectSeed[] = [
                 ],
               },
               {
-                title: "Quadratic Expressions, Theory of Equations, Permutations & Partial Fractions",
                 questions: [
                   {
                     statement: "For a cubic equation x^3 - p*x^2 + q*x - r = 0 with roots alpha, beta, gamma, the sum alpha + beta + gamma is:",
@@ -73,10 +66,8 @@ const APEAPCET_SYLLABUS: SubjectSeed[] = [
             ],
           },
           {
-            title: "2. Trigonometric Ratios, Hyperbolic Functions, Vectors & Probability",
             topics: [
               {
-                title: "Trigonometric Equations, Properties of Triangles & Scalar/Vector Triple Products",
                 questions: [
                   {
                     statement: "Three non-zero vectors a, b, and c are coplanar if and only if their scalar triple product [a b c] equals:",
@@ -88,7 +79,6 @@ const APEAPCET_SYLLABUS: SubjectSeed[] = [
                 ],
               },
               {
-                title: "Measures of Dispersion, Random Variables & Binomial/Poisson Distributions",
                 questions: [
                   {
                     statement: "In a Poisson distribution with parameter lambda > 0, the mean and variance are:",
@@ -104,13 +94,10 @@ const APEAPCET_SYLLABUS: SubjectSeed[] = [
         ],
       },
       {
-        title: "Unit 2: Coordinate Geometry & Calculus",
         chapters: [
           {
-            title: "3. Straight Lines, Pair of Straight Lines, Circles, Conics & 3D Geometry",
             topics: [
               {
-                title: "Locus, Homogeneous Pair of Lines, Radical Axis & Conic Tangents",
                 questions: [
                   {
                     statement: "The homogeneous second-degree equation ax^2 + 2hxy + by^2 = 0 represents a pair of perpendicular lines if:",
@@ -124,10 +111,8 @@ const APEAPCET_SYLLABUS: SubjectSeed[] = [
             ],
           },
           {
-            title: "4. Limits, Continuity, Differentiation, Integration & Differential Equations",
             topics: [
               {
-                title: "Partial Derivatives, Maxima/Minima, Reduction Formulas & Homogeneous ODEs",
                 questions: [
                   {
                     statement: "Evaluate lim (x -> 0) (e^x - 1) / x:",
@@ -148,13 +133,10 @@ const APEAPCET_SYLLABUS: SubjectSeed[] = [
     name: "Physics",
     units: [
       {
-        title: "Unit 1: Mechanics, Properties of Matter & Thermal Physics",
         chapters: [
           {
-            title: "1. Physical World, Motion in a Plane, Laws of Motion & System of Particles",
             topics: [
               {
-                title: "Projectile Trajectory, Friction, Center of Mass & Rolling Motion",
                 questions: [
                   {
                     statement: "Trajectory of a projectile launched near Earth's surface (neglecting air resistance) is a:",
@@ -166,7 +148,6 @@ const APEAPCET_SYLLABUS: SubjectSeed[] = [
                 ],
               },
               {
-                title: "Gravitation, Mechanical Properties of Solids/Fluids & Thermodynamics",
                 questions: [
                   {
                     statement: "Within the elastic limit, Young's modulus Y is defined as the ratio of:",
@@ -187,13 +168,10 @@ const APEAPCET_SYLLABUS: SubjectSeed[] = [
         ],
       },
       {
-        title: "Unit 2: Waves, Electromagnetism, Optics & Modern Physics",
         chapters: [
           {
-            title: "2. SHM, Waves, Electrostatics, Current Electricity, Magnetism & Modern Physics",
             topics: [
               {
-                title: "Doppler Effect, Capacitors, Meter Bridge & Biot-Savart Applications",
                 questions: [
                   {
                     statement: "The principle of operation of a meter bridge is based on:",
@@ -205,7 +183,6 @@ const APEAPCET_SYLLABUS: SubjectSeed[] = [
                 ],
               },
               {
-                title: "Wave Optics, Dual Nature, Nuclear Binding Energy & Communication Systems",
                 questions: [
                   {
                     statement: "Phenomenon of polarization establishes that light waves are:",
@@ -226,13 +203,10 @@ const APEAPCET_SYLLABUS: SubjectSeed[] = [
     name: "Chemistry",
     units: [
       {
-        title: "Unit 1: Physical & Inorganic Chemistry",
         chapters: [
           {
-            title: "1. Atomic Structure, Periodic Classification, Bonding, States of Matter & Equilibrium",
             topics: [
               {
-                title: "Bohr Radius, VSEPR Theory, Ideal Gas Law & pH/Buffer Solutions",
                 questions: [
                   {
                     statement: "At 298 K, the pH of a neutral aqueous solution (where [H+] = 10^(-7) M) is:",
@@ -244,7 +218,6 @@ const APEAPCET_SYLLABUS: SubjectSeed[] = [
                 ],
               },
               {
-                title: "Solid State, Solutions, Electrochemistry, Surface Chemistry & p/d-Block",
                 questions: [
                   {
                     statement: "Number of atoms per unit cell in a face-centered cubic (FCC) crystal lattice is:",
@@ -346,8 +319,6 @@ async function main() {
           code: "AP EAPCET",
           name: "AP EAPCET (Engineering)",
           slug: "ap-eapcet",
-          conductingBody: "JNTU Kakinada on behalf of APSCHE",
-          level: "UG",
           description: "Andhra Pradesh Engineering, Agriculture and Pharmacy Common Entrance Test (Engineering MPC stream).",
         },
       })
@@ -365,8 +336,6 @@ async function main() {
       db.syllabus.create({
         data: {
           examinationId: exam!.id,
-          year: 2026,
-          title: "AP EAPCET 2026 Official MPC Syllabus",
         },
       })
     );
@@ -426,7 +395,6 @@ async function main() {
           where: {
             syllabusId: syllabus!.id,
             subjectId: subject!.id,
-            title: unitSeed.title,
           },
         })
       );
@@ -436,7 +404,6 @@ async function main() {
             data: {
               syllabusId: syllabus!.id,
               subjectId: subject!.id,
-              title: unitSeed.title,
               position: uIdx + 1,
             },
           })
@@ -449,7 +416,6 @@ async function main() {
           db.chapter.findFirst({
             where: {
               unitId: unit!.id,
-              title: chapSeed.title,
             },
           })
         );
@@ -458,7 +424,6 @@ async function main() {
             db.chapter.create({
               data: {
                 unitId: unit!.id,
-                title: chapSeed.title,
                 position: cIdx + 1,
               },
             })
@@ -471,7 +436,6 @@ async function main() {
             db.topic.findFirst({
               where: {
                 chapterId: chapter!.id,
-                title: topicSeed.title,
               },
             })
           );
@@ -480,7 +444,6 @@ async function main() {
               db.topic.create({
                 data: {
                   chapterId: chapter!.id,
-                  title: topicSeed.title,
                   position: tIdx + 1,
                 },
               })
@@ -571,7 +534,6 @@ async function main() {
       db.mockTest.create({
         data: {
           examinationId: exam!.id,
-          title: "AP EAPCET - Topic-Wise Drill",
           category: "TOPIC",
           durationMinutes: 38,
           totalMarks: 25,

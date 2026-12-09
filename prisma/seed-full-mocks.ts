@@ -3,7 +3,6 @@ import { db } from "../src/lib/db";
 
 type ExamMockConfig = {
   codesOrSlugs: string[];
-  title: string;
   durationMinutes: number;
   maxQuestions: number;
   marksPerQuestion: number;
@@ -13,7 +12,6 @@ type ExamMockConfig = {
 const EXAM_MOCK_CONFIGS: ExamMockConfig[] = [
   {
     codesOrSlugs: ["VITEEE", "viteee"],
-    title: "VITEEE 2026 - Full-Length Mock Test 01",
     durationMinutes: 150,
     maxQuestions: 125,
     marksPerQuestion: 1,
@@ -21,7 +19,6 @@ const EXAM_MOCK_CONFIGS: ExamMockConfig[] = [
   },
   {
     codesOrSlugs: ["MET", "met"],
-    title: "MET 2026 - Full-Length Mock Test 01",
     durationMinutes: 120,
     maxQuestions: 60,
     marksPerQuestion: 4,
@@ -29,7 +26,6 @@ const EXAM_MOCK_CONFIGS: ExamMockConfig[] = [
   },
   {
     codesOrSlugs: ["BITSAT", "bitsat"],
-    title: "BITSAT 2026 - Full-Length Mock Test 01",
     durationMinutes: 180,
     maxQuestions: 130,
     marksPerQuestion: 3,
@@ -37,7 +33,6 @@ const EXAM_MOCK_CONFIGS: ExamMockConfig[] = [
   },
   {
     codesOrSlugs: ["SRMJEEE", "srmjeee"],
-    title: "SRMJEEE 2026 - Full-Length Mock Test 01",
     durationMinutes: 150,
     maxQuestions: 125,
     marksPerQuestion: 1,
@@ -45,7 +40,6 @@ const EXAM_MOCK_CONFIGS: ExamMockConfig[] = [
   },
   {
     codesOrSlugs: ["AEEE", "aeee"],
-    title: "AEEE 2026 - Full-Length Mock Test 01",
     durationMinutes: 150,
     maxQuestions: 100,
     marksPerQuestion: 3,
@@ -53,7 +47,6 @@ const EXAM_MOCK_CONFIGS: ExamMockConfig[] = [
   },
   {
     codesOrSlugs: ["COMEDK", "COMEDK UGET", "comedk"],
-    title: "COMEDK UGET 2026 - Full-Length Mock Test 01",
     durationMinutes: 180,
     maxQuestions: 180,
     marksPerQuestion: 1,
@@ -61,7 +54,6 @@ const EXAM_MOCK_CONFIGS: ExamMockConfig[] = [
   },
   {
     codesOrSlugs: ["AP EAPCET", "APEAPCET", "eapcet"],
-    title: "AP EAPCET 2026 - Full-Length Mock Test 01",
     durationMinutes: 180,
     maxQuestions: 160,
     marksPerQuestion: 1,
@@ -159,7 +151,6 @@ async function main() {
         where: {
           examinationId: exam.id,
           category: "FULL_LENGTH",
-          title: cfg.title,
         },
       })
     );
@@ -170,7 +161,6 @@ async function main() {
           data: {
             examinationId: exam.id,
             patternId: pattern?.id ?? null,
-            title: cfg.title,
             category: "FULL_LENGTH",
             durationMinutes: cfg.durationMinutes,
             totalMarks,

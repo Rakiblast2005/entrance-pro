@@ -3,7 +3,6 @@ import crypto from "crypto";
 import { db } from "../src/lib/db";
 
 type TopicSeed = {
-  title: string;
   questions: Array<{
     statement: string;
     options: [string, string, string, string];
@@ -16,9 +15,7 @@ type TopicSeed = {
 type SubjectSeed = {
   name: string;
   units: Array<{
-    title: string;
     chapters: Array<{
-      title: string;
       topics: TopicSeed[];
     }>;
   }>;
@@ -29,13 +26,10 @@ const BITSAT_SYLLABUS: SubjectSeed[] = [
     name: "Mathematics",
     units: [
       {
-        title: "Unit 1: Algebra, Trigonometry & Coordinate Geometry",
         chapters: [
           {
-            title: "1. Quadratic Equations, Progressions, Binomial Theorem & Matrices",
             topics: [
               {
-                title: "Nature of Roots, Sum/Product of Roots & AP/GP/HP",
                 questions: [
                   {
                     statement: "If the roots of ax^2 + bx + c = 0 (a != 0) are real and equal, then its discriminant satisfies:",
@@ -54,7 +48,6 @@ const BITSAT_SYLLABUS: SubjectSeed[] = [
                 ],
               },
               {
-                title: "Determinants, Adjoint, Inverse & Complex Numbers",
                 questions: [
                   {
                     statement: "For complex number z with |z| = 1 (z != -1), (z - 1) / (z + 1) is:",
@@ -68,10 +61,8 @@ const BITSAT_SYLLABUS: SubjectSeed[] = [
             ],
           },
           {
-            title: "2. Trigonometric Identities, Straight Lines, Circles & Conics",
             topics: [
               {
-                title: "General Trigonometric Solutions, Circles & Tangents/Normals",
                 questions: [
                   {
                     statement: "Length of the tangent drawn from an external point (x1, y1) to the circle x^2 + y^2 + 2gx + 2fy + c = 0 is:",
@@ -92,13 +83,10 @@ const BITSAT_SYLLABUS: SubjectSeed[] = [
         ],
       },
       {
-        title: "Unit 2: Calculus, Vectors, 3D Geometry & Probability",
         chapters: [
           {
-            title: "3. Differential & Integral Calculus and Differential Equations",
             topics: [
               {
-                title: "Continuity, Differentiability, Definite Integrals & ODEs",
                 questions: [
                   {
                     statement: "Derivative of sin^(-1)(2x * sqrt(1 - x^2)) with respect to x for |x| < 1/sqrt(2) is:",
@@ -110,7 +98,6 @@ const BITSAT_SYLLABUS: SubjectSeed[] = [
                 ],
               },
               {
-                title: "Dot/Cross Products, Direction Cosines & Bayes' Theorem",
                 questions: [
                   {
                     statement: "For two vectors a and b, |a x b|^2 + (a . b)^2 equals:",
@@ -131,13 +118,10 @@ const BITSAT_SYLLABUS: SubjectSeed[] = [
     name: "Physics",
     units: [
       {
-        title: "Unit 1: Mechanics, Heat & Electrodynamics",
         chapters: [
           {
-            title: "1. Units, Kinematics, Newton's Laws, Work-Energy & Gravitation",
             topics: [
               {
-                title: "Dimensional Analysis, Work-Energy Theorem & Escape Velocity",
                 questions: [
                   {
                     statement: "Escape velocity from the surface of Earth of radius R and surface gravity g is:",
@@ -149,7 +133,6 @@ const BITSAT_SYLLABUS: SubjectSeed[] = [
                 ],
               },
               {
-                title: "Electrostatics, Gauss's Law, Current Electricity & AC Circuits",
                 questions: [
                   {
                     statement: "In a series LCR circuit at resonance, the phase difference between applied voltage and current is:",
@@ -165,13 +148,10 @@ const BITSAT_SYLLABUS: SubjectSeed[] = [
         ],
       },
       {
-        title: "Unit 2: Optics, Modern Physics & Electronics",
         chapters: [
           {
-            title: "2. Ray/Wave Optics, Atomic/Nuclear Physics & Logic Gates",
             topics: [
               {
-                title: "Optical Instruments, Photoelectric Work Function & Boolean Gates",
                 questions: [
                   {
                     statement: "In Einstein's photoelectric equation K_max = h*nu - phi_0, the slope of K_max versus frequency nu graph is:",
@@ -192,13 +172,10 @@ const BITSAT_SYLLABUS: SubjectSeed[] = [
     name: "Chemistry",
     units: [
       {
-        title: "Unit 1: Physical, Inorganic & Organic Chemistry",
         chapters: [
           {
-            title: "1. States of Matter, Chemical Kinetics, Equilibrium & Periodic Trends",
             topics: [
               {
-                title: "Ideal/Real Gases, Le Chatelier's Principle & Ionization Enthalpy",
                 questions: [
                   {
                     statement: "According to Le Chatelier's principle, increasing pressure on a gaseous equilibrium shifts it toward:",
@@ -215,7 +192,6 @@ const BITSAT_SYLLABUS: SubjectSeed[] = [
                 ],
               },
               {
-                title: "Organic Reaction Mechanisms, Aldehydes/Ketones & Polymers",
                 questions: [
                   {
                     statement: "Tollens' reagent (ammoniacal silver nitrate) produces a silver mirror with:",
@@ -236,13 +212,10 @@ const BITSAT_SYLLABUS: SubjectSeed[] = [
     name: "English & Logical Reasoning",
     units: [
       {
-        title: "Unit 1: English Proficiency & Logical Reasoning",
         chapters: [
           {
-            title: "1. Grammar, Vocabulary, Paragraph Jumbles & Pattern/Series Logic",
             topics: [
               {
-                title: "Sentence Completion, Idioms, Number/Letter Series & Syllogisms",
                 questions: [
                   {
                     statement: "Find the next number in the series: 2, 6, 12, 20, 30, ?",
@@ -352,8 +325,6 @@ async function main() {
           code: "BITSAT",
           name: "Birla Institute of Technology & Science Admission Test (BITSAT)",
           slug: "bitsat",
-          conductingBody: "BITS Pilani",
-          level: "UG",
           description: "Computer-based B.E. / B.Tech admission test for BITS Pilani campuses.",
         },
       })
@@ -371,8 +342,6 @@ async function main() {
       db.syllabus.create({
         data: {
           examinationId: exam!.id,
-          year: 2026,
-          title: "BITSAT 2026 Official Syllabus",
         },
       })
     );
@@ -432,7 +401,6 @@ async function main() {
           where: {
             syllabusId: syllabus!.id,
             subjectId: subject!.id,
-            title: unitSeed.title,
           },
         })
       );
@@ -442,7 +410,6 @@ async function main() {
             data: {
               syllabusId: syllabus!.id,
               subjectId: subject!.id,
-              title: unitSeed.title,
               position: uIdx + 1,
             },
           })
@@ -455,7 +422,6 @@ async function main() {
           db.chapter.findFirst({
             where: {
               unitId: unit!.id,
-              title: chapSeed.title,
             },
           })
         );
@@ -464,7 +430,6 @@ async function main() {
             db.chapter.create({
               data: {
                 unitId: unit!.id,
-                title: chapSeed.title,
                 position: cIdx + 1,
               },
             })
@@ -477,7 +442,6 @@ async function main() {
             db.topic.findFirst({
               where: {
                 chapterId: chapter!.id,
-                title: topicSeed.title,
               },
             })
           );
@@ -486,7 +450,6 @@ async function main() {
               db.topic.create({
                 data: {
                   chapterId: chapter!.id,
-                  title: topicSeed.title,
                   position: tIdx + 1,
                 },
               })
@@ -577,7 +540,6 @@ async function main() {
       db.mockTest.create({
         data: {
           examinationId: exam!.id,
-          title: "BITSAT - Topic-Wise Drill",
           category: "TOPIC",
           durationMinutes: 38,
           totalMarks: 75,
