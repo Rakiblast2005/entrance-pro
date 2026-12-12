@@ -56,6 +56,18 @@ export function LoginForm() {
       <Field label="Password" name="password" type="password" autoComplete="current-password" errors={f.fields.password} />
       <div className="text-right text-sm"><Link href="/forgot-password" className="text-primary hover:underline">Forgot password?</Link></div>
       <Submit pending={f.pending}>Sign in</Submit>
+      <a
+        href="/api/auth/google"
+        className="flex w-full items-center justify-center gap-2 rounded-md border bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-muted"
+      >
+        <svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4285F4" d="M23.49 12.275c0-.85-.075-1.675-.215-2.475H12v4.685h6.445c-.28 1.495-1.125 2.765-2.395 3.615v3.005h3.875c2.265-2.085 3.565-5.155 3.565-8.83z" />
+          <path fill="#34A853" d="M12 24c3.24 0 5.955-1.075 7.94-2.905l-3.875-3.005c-1.075.72-2.45 1.15-4.065 1.15-3.125 0-5.77-2.11-6.715-4.945H1.28v3.1C3.255 21.315 7.31 24 12 24z" />
+          <path fill="#FBBC05" d="M5.285 14.295c-.24-.72-.38-1.49-.38-2.295s.14-1.575.38-2.295v-3.1H1.28C.465 8.23 0 10.065 0 12s.465 3.77 1.28 5.395l4.005-3.1z" />
+          <path fill="#EA4335" d="M12 4.75c1.76 0 3.34.605 4.585 1.79l3.435-3.435C17.95 1.19 15.235 0 12 0 7.31 0 3.255 2.685 1.28 6.605l4.005 3.1C6.23 6.86 8.875 4.75 12 4.75z" />
+        </svg>
+        Continue with Google
+      </a>
       <p className="text-center text-sm text-muted-foreground">New here? <Link href="/register" className="text-primary hover:underline">Create an account</Link></p>
     </form>
   );
@@ -71,6 +83,10 @@ export function RegisterForm() {
       <Field label="Email" name="email" type="email" autoComplete="email" errors={f.fields.email} />
       <Field label="Password" name="password" type="password" autoComplete="new-password" hint="At least 8 characters." errors={f.fields.password} />
       <Submit pending={f.pending}>Create account</Submit>
+      <a href="/api/auth/google" className="flex w-full items-center justify-center gap-2 rounded-md border bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-muted">
+        <svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.275c0-.85-.075-1.675-.215-2.475H12v4.685h6.445c-.28 1.495-1.125 2.765-2.395 3.615v3.005h3.875c2.265-2.085 3.565-5.155 3.565-8.83z" /><path fill="#34A853" d="M12 24c3.24 0 5.955-1.075 7.94-2.905l-3.875-3.005c-1.075.72-2.45 1.15-4.065 1.15-3.125 0-5.77-2.11-6.715-4.945H1.28v3.1C3.255 21.315 7.31 24 12 24z" /><path fill="#FBBC05" d="M5.285 14.295c-.24-.72-.38-1.49-.38-2.295s.14-1.575.38-2.295v-3.1H1.28C.465 8.23 0 10.065 0 12s.465 3.77 1.28 5.395l4.005-3.1z" /><path fill="#EA4335" d="M12 4.75c1.76 0 3.34.605 4.585 1.79l3.435-3.435C17.95 1.19 15.235 0 12 0 7.31 0 3.255 2.685 1.28 6.605l4.005 3.1C6.23 6.86 8.875 4.75 12 4.75z" /></svg>
+        Continue with Google
+      </a>
       <p className="text-center text-sm text-muted-foreground">Already registered? <Link href="/login" className="text-primary hover:underline">Sign in</Link></p>
     </form>
   );
