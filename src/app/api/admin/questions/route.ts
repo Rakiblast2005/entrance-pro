@@ -1,3 +1,4 @@
+import { checkSameOrigin } from "@/lib/origin";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { createHash } from "crypto";
@@ -31,6 +32,8 @@ async function resolveExamId(item: z.infer<typeof QuestionItemSchema>, examMap: 
 }
 
 export async function POST(req: Request) {
+  const originErr = checkSameOrigin(req);
+  if (originErr) return originErr;
   const user = await getCurrentUser();
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   if (user.role !== "ADMIN") return NextResponse.json({ error: "Forbidden" }, { status: 403 });

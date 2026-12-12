@@ -9,6 +9,7 @@ function renderSegment(segment: string, displayMode: boolean): string {
       displayMode,
       throwOnError: false,
       strict: false,
+      trust: false,
     });
   } catch {
     return segment;

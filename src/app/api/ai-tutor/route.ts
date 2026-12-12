@@ -1,3 +1,4 @@
+import { checkSameOrigin } from "@/lib/origin";
 ﻿import { NextResponse } from "next/server";
 import { z } from "zod";
 import { db } from "@/lib/db";
@@ -9,6 +10,8 @@ const TutorSchema = z.object({
 });
 
 export async function POST(req: Request) {
+  const originErr = checkSameOrigin(req);
+  if (originErr) return originErr;
   const user = await getCurrentUser();
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 

@@ -117,12 +117,13 @@ export async function POST(req: Request) {
     }
 
     const submittedAt = new Date();
+    const isExpired = submittedAt > attempt.deadlineAt;
     await tx.studentAttempt.update({
       where: { id: attempt.id },
       data: {
-        status: submittedAt > attempt.deadlineAt ? "EXPIRED" : "SUBMITTED",
+        status: isExpired ? "EXPIRED" : "SUBMITTED",
         submittedAt,
-        score: totalScore,
+        score: isExpired ? 0 : totalScore,
       },
     });
 
