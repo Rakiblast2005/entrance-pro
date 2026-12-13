@@ -1,3 +1,4 @@
+import { sendPasswordResetEmail } from "@/lib/mailer";
 import bcrypt from "bcryptjs";
 import crypto from "node:crypto";
 import { db } from "@/lib/db";
@@ -49,7 +50,11 @@ export const localAuthProvider: AuthProvider = {
       console.log(`[dev-email] Password reset link for ${user.email}: ${link}`);
       return { devLink: link };
     }
-    // Production: send `link` through your email provider here (Resend / SES / SMTP).
+    try {
+      await sendPasswordResetEmail({ to: user.email, name: user.name, resetLink: link });
+    } catch (err) {
+      console.error("[mailer] Failed to send password reset email:", err);
+    }
     return {};
   },
 
