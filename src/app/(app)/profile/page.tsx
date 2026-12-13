@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ProfileForm } from "@/components/profile/profile-form";
+import { AccountPrivacyActions } from "@/components/profile/account-privacy-actions";
 import { UnenrollButton } from "@/components/exam/enroll-form";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -8,6 +9,7 @@ import { requireUser } from "@/lib/auth/session";
 import { db } from "@/lib/db";
 import { getEnrollments, ownerName } from "@/lib/exam-config/service";
 import { formatDate } from "@/lib/utils";
+import { RevokeSessionsButton } from "./RevokeSessionsButton";
 
 export const metadata: Metadata = { title: "Profile" };
 
@@ -50,6 +52,28 @@ export default async function ProfilePage() {
               <UnenrollButton examinationId={e.examinationId} />
             </div>
           ))}
+        </CardContent>
+      </Card>
+      <Card>
+        <CardHeader>
+          <CardTitle>Active sessions</CardTitle>
+          <CardDescription>Sign out of your active session and clear any admin step-up MFA verification.</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <RevokeSessionsButton />
+        </CardContent>
+      </Card>
+      <Card>
+        <CardHeader>
+          <CardTitle>Data &amp; privacy (DPDP Act)</CardTitle>
+          <CardDescription>
+            Download a JSON export of your account profile or permanently delete your account. See our{" "}
+            <Link href="/privacy" className="underline hover:text-foreground">Privacy Policy</Link> and{" "}
+            <Link href="/terms" className="underline hover:text-foreground">Terms</Link>.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <AccountPrivacyActions />
         </CardContent>
       </Card>
     </div>

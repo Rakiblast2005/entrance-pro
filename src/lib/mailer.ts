@@ -33,3 +33,16 @@ export async function sendPasswordResetEmail(params: { to: string; name: string;
   const html = card(wrap("h2", "style=margin:0 0 12px;font-size:20px", "Reset your password") + wrap("p", "style=margin:0 0 12px;color:#334155", "Hi " + escapeHtml(params.name) + ", we received a password reset request for your Entrance Pro account. This link expires in 30 minutes.") + btn(escapeHtml(params.resetLink), "Reset Password") + wrap("p", "style=margin:16px 0 0;font-size:12px;color:#64748b", "If you did not request this, you can safely ignore this email. Link: " + escapeHtml(params.resetLink)));
   await transporter.sendMail({ from: "Entrance Pro " + String.fromCharCode(60) + process.env.SMTP_USER + String.fromCharCode(62), to: params.to, subject, text, html });
 }
+export async function sendEmailVerificationEmail(params: { to: string; name: string; verifyLink: string }) {
+  const transporter = getTransporter();
+  if (!transporter) { console.warn("[mailer] SMTP_USER / SMTP_PASS not set; skipping verification email to", escapeHtml(params.to)); return; }
+  const subject = "Verify Your Entrance Pro Email Address (Expires in 24 Hours)";
+  const text = "Hi " + params.name + ", verify your Entrance Pro email address (expires in 24 hours): " + params.verifyLink;
+  const html = card(
+    wrap("h2", "style=margin:0 0 12px;font-size:20px", "Verify your email address") +
+    wrap("p", "style=margin:0 0 12px;color:#334155", "Hi " + escapeHtml(params.name) + ", please verify your email address to complete your Entrance Pro account setup. This link expires in 24 hours.") +
+    btn(escapeHtml(params.verifyLink), "Verify Email") +
+    wrap("p", "style=margin:16px 0 0;font-size:12px;color:#64748b", "If you did not create this account, you can safely ignore this email. Link: " + escapeHtml(params.verifyLink))
+  );
+  await transporter.sendMail({ from: "Entrance Pro " + String.fromCharCode(60) + process.env.SMTP_USER + String.fromCharCode(62), to: params.to, subject, text, html });
+}

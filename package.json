@@ -25,7 +25,7 @@
     "@neon/config": "^1.14.17",
     "@neon/env": "^2.1.20",
     "@prisma/adapter-pg": "^6.19.3",
-    "@prisma/client": "^6.19.3",
+    "@prisma/client": "^7.10.1",
     "@radix-ui/react-dropdown-menu": "^2.2.1",
     "@radix-ui/react-label": "^2.1.17",
     "@radix-ui/react-progress": "^1.2.1",
@@ -40,7 +40,7 @@
     "jose": "^6.2.18",
     "katex": "^0.19.1",
     "lucide-react": "^1.84.0",
-    "next": "^15.5.29",
+    "next": "^16.5.1",
     "next-themes": "^0.4.6",
     "nodemailer": "^10.6.5",
     "pdf-lib": "^1.17.1",
@@ -52,7 +52,8 @@
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.7",
-    "@prisma/internals": "^6.19.3",
+    "@playwright/test": "^1.66.0",
+    "@prisma/internals": "^7.10.1",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/bcryptjs": "^2.4.6",
     "@types/node": "^22.20.7",
@@ -64,12 +65,18 @@
     "eslint-config-next": "^15.5.29",
     "pg": "^8.23.1",
     "postcss": "^8.5.34",
-    "prisma": "^6.19.3",
+    "prisma": "^7.10.1",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.15",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
   },
   "engines": {
     "node": ">=20.9"
+  },
+  "overrides": {
+    "@prisma/config": {
+      "effect": "^3.22.1"
+    }
   }
 }
