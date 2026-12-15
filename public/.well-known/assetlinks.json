@@ -7,7 +7,8 @@
       "namespace": "android_app",
       "package_name": "app.vercel.entrance_pro.twa",
       "sha256_cert_fingerprints": [
-        "F2:AB:32:F0:D5:DA:B4:D8:2F:70:CD:02:CB:43:8F:7F:A8:A3:EE:58:76:E3:85:00:F0:98:10:A3:87:55:1D:B4"
+        "F2:AB:32:F0:D5:DA:B4:D8:2F:70:CD:02:CB:43:8F:7F:A8:A3:EE:58:76:E3:85:00:F0:98:10:A3:87:55:1D:B4",
+        "<PLAY_APP_SIGNING_SHA256>"
       ]
     }
   }
