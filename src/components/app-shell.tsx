@@ -51,6 +51,7 @@ const ADMIN_NAV = [
   { href: "/admin/mocks", label: "CBT Mock Builder", icon: ClipboardCheck },
   { href: "/admin/announcements", label: "Announcements & Alerts", icon: Megaphone },
   { href: "/admin/users", label: "User & Role Management", icon: Users },
+  { href: "/admin/students", label: "Students", icon: Users },
   { href: "/practice", label: "Preview Question Bank", icon: HelpCircle },
   { href: "/explore", label: "Exam Catalogue", icon: Compass },
   { href: "/updates", label: "Live 2026 Updates", icon: Bell },
