@@ -1,511 +1,127 @@
-﻿import { Difficulty, QuestionType, QuestionSource, ReviewStatus, MockCategory, VerificationStatus } from '@prisma/client';
-import { createHash } from 'crypto';
-import { createPrisma } from '../../src/lib/prisma-client';
-
-const prisma = createPrisma();
-
-function hashContent(text: string): string {
-  return createHash('sha256').update(text.trim().toLowerCase()).digest('hex');
-}
-
-const CORE_SUBJECTS = [
-  { slug: 'physics', name: 'Physics' },
-  { slug: 'chemistry', name: 'Chemistry' },
-  { slug: 'mathematics', name: 'Mathematics' },
-  { slug: 'english', name: 'English' },
-  { slug: 'aptitude', name: 'Aptitude & Logical Reasoning' },
-];
-
-const TARGET_EXAM_CODES = ['AEEE', 'VITEEE', 'SRMJEEE', 'SNUCEE', 'JEE-MAIN', 'JEEMAIN', 'BITSAT', 'MET', 'COMEDK'];
-
-const SYLLABUS_DATA = [
+﻿// --- BATCH 3 (Topics 11-18) ---
+export const BATCH_3_TOPICS = [
   {
-    subjectSlug: 'physics',
-    unitTitle: 'Unit 1: Mechanics & Properties of Matter',
-    chapters: [
-      {
-        title: 'Kinematics & Laws of Motion',
-        topics: [
-          {
-            title: 'Projectile Motion & Relative Velocity',
-            difficulty: Difficulty.MEDIUM,
-            estimatedMinutes: 60,
-            theory: `1. Two-Dimensional Independence (Superposition of Motions):\nProjectile motion under uniform gravity g acts along two independent perpendicular axes: horizontal (x) with zero acceleration (a_x = 0) and vertical (y) with constant downward acceleration (a_y = -g). Horizontal velocity component u_x = u cos(theta) stays constant throughout flight, while vertical velocity varies as v_y(t) = u sin(theta) - g t.\n\n2. Trajectory, Time of Flight, Maximum Height & Range:\nEliminating time t between x = (u cos theta)t and y = (u sin theta)t - 0.5 g t^2 gives the parabolic path y = x tan(theta) - g x^2 / (2 u^2 cos^2 theta). For launch and landing on the same horizontal level: T = 2u sin(theta)/g, H = u^2 sin^2(theta)/(2g), and R = u^2 sin(2theta)/g. Maximum range R_max = u^2/g occurs at theta = 45 deg, and complementary angles theta and (90 deg - theta) give equal ranges.\n\n3. Relative Velocity & River/Rain Problems:\nVelocity of A relative to B is v_AB = v_A - v_B. For crossing a river of width w with boat speed v_br (relative to water) and stream speed v_s: shortest time requires heading perpendicular to bank (t_min = w / v_br, with downstream drift x = v_s * w / v_br); shortest path (zero drift) requires heading upstream at sin(alpha) = v_s / v_br (when v_br >= v_s).`,
-            formulas: `Components: u_x = u cos(theta), u_y = u sin(theta)  |  v_x(t) = u cos(theta), v_y(t) = u sin(theta) - gt\nPositions:  x(t) = u cos(theta) * t  |  y(t) = u sin(theta) * t - (1/2) g t^2\nFlight & Extremes (same level): T = (2u sin theta)/g  |  H = (u^2 sin^2 theta)/(2g)  |  R = (u^2 sin 2theta)/g\nTrajectory: y = x tan(theta) - (g x^2) / (2 u^2 cos^2 theta)\nRelative Velocity: v_AB = v_A - v_B  |  t_min_cross = w / v_br  |  sin(alpha_no_drift) = v_s / v_br`,
-            shortNotes: `=== Worked Problem 1: Level-Ground Projectile Range, Height & Flight Time ===\nPrinciple Used: Independence of orthogonal horizontal and vertical motions under uniform gravity.\nGiven: Launch speed u = 40 m/s, angle theta = 30 deg above horizontal, g = 10 m/s^2, level ground.\nSolution:\n  Step 1: Resolve initial velocity: u_x = 40 cos(30 deg) = 20*sqrt(3) m/s, u_y = 40 sin(30 deg) = 20 m/s.\n  Step 2: Time of flight from vertical return to y = 0: T = 2 u_y / g = 2(20)/10 = 4.0 s.\n  Step 3: Maximum height where v_y = 0: H = u_y^2 / (2g) = 20^2 / (2 * 10) = 20.0 m.\n  Step 4: Horizontal range: R = u_x * T = 20*sqrt(3) * 4 = 80*sqrt(3) m (~138.56 m).\nAnswer: T = 4.0 s, H = 20.0 m, R = 80*sqrt(3) m (~138.56 m).\n\n=== Worked Problem 2: Relative Velocity & Shortest-Time River Crossing ===\nPrinciple Used: Vector subtraction v_AB = v_A - v_B and axis-wise crossing time t = w / v_perp.\nGiven: River width w = 600 m, boat speed relative to water v_br = 5 m/s, river flow v_s = 3 m/s.\nSolution:\n  Step 1: To cross in minimum time, steer perpendicular to the bank so v_perp = v_br = 5 m/s.\n  Step 2: Minimum crossing time: t_min = w / v_perp = 600 / 5 = 120 s (2.0 minutes).\n  Step 3: Downstream drift caused by stream: drift = v_s * t_min = 3 * 120 = 360 m.\nAnswer: Minimum time = 120 s; downstream drift = 360 m.`,
-          },
-          {
-            title: 'Newton’s Laws, Friction & Circular Dynamics',
-            difficulty: Difficulty.MEDIUM,
-            estimatedMinutes: 75,
-            theory: `1. Newton Laws of Motion & Reference Frames:\nFirst Law (inertia) defines inertial frames; Second Law states F_net = dp/dt, reducing to F_net = m a for constant mass in an inertial frame. In a frame accelerating with a_frame, apply a pseudo force F_pseudo = -m a_frame alongside real forces. Third Law states action-reaction pairs act on different bodies, are equal in magnitude, opposite in direction, and of the same nature.\n\n2. Static vs. Kinetic Friction & Banking of Roads:\nStatic friction f_s opposes impending relative motion and satisfies 0 <= f_s <= mu_s N. Once sliding occurs, kinetic friction has constant magnitude f_k = mu_k N opposing relative slip. On a banked road of angle theta and radius R, normal force and friction supply centripetal force mv^2/R; without friction, ideal speed is tan(theta) = v^2/(Rg), and with friction, maximum safe speed is v_max = sqrt[Rg(mu_s + tan theta)/(1 - mu_s tan theta)].\n\n3. Uniform & Non-Uniform Circular Motion:\nIn circular motion of radius r, radial (centripetal) acceleration a_c = v^2/r = omega^2 r changes direction toward the center, while tangential acceleration a_t = dv/dt = r alpha changes speed. Total acceleration magnitude is a = sqrt(a_c^2 + a_t^2).`,
-            formulas: `Newton Second Law: F_net = dp/dt  |  F_net = m a (const m, inertial)  |  F_pseudo = -m a_frame\nFriction: f_s <= mu_s N  |  f_s(max) = mu_s N  |  f_k = mu_k N  |  tan(angle_repose) = mu_s\nCircular Dynamics: a_c = v^2/r = omega^2 r  |  a_t = dv/dt = r alpha  |  F_c = m v^2/r\nBanked Road: tan(theta_ideal) = v^2/(Rg)  |  v_max = sqrt[Rg(mu_s + tan theta)/(1 - mu_s tan theta)]`,
-            shortNotes: `=== Worked Problem 1: Block on Rough Incline With Impending Slip ===\nPrinciple Used: Static equilibrium (F_net = 0) along and perpendicular to an inclined plane with limiting friction.\nGiven: Block mass m = 10 kg on incline at theta = 37 deg (sin 37 deg = 0.6, cos 37 deg = 0.8), mu_s = 0.5, g = 10 m/s^2.\nSolution:\n  Step 1: Resolve gravity: parallel downhill component mg sin(37 deg) = 10(10)(0.6) = 60 N; normal force N = mg cos(37 deg) = 10(10)(0.8) = 80 N.\n  Step 2: Maximum static friction: f_max = mu_s * N = 0.5 * 80 = 40 N (directed uphill if block tends to slide down).\n  Step 3: Since 60 N > 40 N, block tends to slip down; net downhill force if held by friction alone would be 60 - 40 = 20 N (so an upward applied force >= 20 N is needed to prevent sliding down).\nAnswer: Normal reaction = 80 N, max static friction = 40 N, minimum upward holding force = 20 N.\n\n=== Worked Problem 2: Speed & Acceleration in Non-Uniform Circular Motion ===\nPrinciple Used: Decomposition of total acceleration into perpendicular radial (centripetal) and tangential components.\nGiven: Particle moves in circle of radius r = 2.0 m with speed v(t) = 3t m/s; find total acceleration at t = 2.0 s.\nSolution:\n  Step 1: At t = 2.0 s, speed is v = 3(2.0) = 6.0 m/s.\n  Step 2: Centripetal acceleration: a_c = v^2 / r = 6.0^2 / 2.0 = 36 / 2 = 18.0 m/s^2 toward center.\n  Step 3: Tangential acceleration: a_t = dv/dt = 3.0 m/s^2 along tangent.\n  Step 4: Total acceleration magnitude: |a| = sqrt(a_c^2 + a_t^2) = sqrt(18^2 + 3^2) = sqrt(333) ~ 18.25 m/s^2.\nAnswer: |a| = sqrt(333) m/s^2 (~18.25 m/s^2).`,
-          },
-        ],
-      },
-      {
-        title: 'Work, Energy, Power & Rotational Motion',
-        topics: [
-          {
-            title: 'Work-Energy Theorem & Conservation of Momentum',
-            difficulty: Difficulty.MEDIUM,
-            estimatedMinutes: 60,
-            theory: `W_all=Delta K always; mechanical energy conserved if W_nc=0. Linear momentum conserved when F_ext=0.`,
-            formulas: `W_all=Delta K | E=K+U (W_nc=0) | p_i=p_f (F_ext=0)`,
-            shortNotes: `P1\nPrinciple: 1D momentum conservation\nGiven: m1=2kg at 6m/s + m2=4kg at rest, stick\nSteps: 6v=12 => v=2 m/s -> loss=24 J\nAnswer: v=2 m/s, loss=24 J`,
-          },
-          {
-            title: 'Moment of Inertia & Rolling Motion',
-            difficulty: Difficulty.HARD,
-            estimatedMinutes: 90,
-            theory: `Parallel axis I=I_cm+Md^2; pure rolling v_cm=omega R; K_tot=0.5 M v_cm^2 + 0.5 I_cm omega^2.`,
-            formulas: `I=I_cm+Md^2 | v_cm=omega R | a_cm=g sin(th)/(1+I_cm/(MR^2))`,
-            shortNotes: `P1\nPrinciple: Rolling incline accel\nGiven: Cylinder I_cm=0.5MR^2, th=30 deg, g=10\nSteps: a=5/(1+0.5)=3.33 m/s^2\nAnswer: 3.33 m/s^2`,
-          },
-        ],
-      },
-    ],
+    title: 'Electrostatics, Gauss Law & Capacitors',
+    difficulty: Difficulty.MEDIUM,
+    estimatedMinutes: 70,
+    theory: `1. Coulomb Law & Electric Field:\nTwo point charges q1 and q2 separated by distance r exert force F = (1 / (4*pi*eps0)) * |q1*q2| / r^2 along the line joining them. Electric field E = F / q0 is a vector field pointing away from positive charges and toward negative charges.\n\n2. Electric Flux & Gauss Law:\nElectric flux through a surface is Phi_E = integral(E . dA). Gauss Law states that net outward electric flux through any closed Gaussian surface equals q_enclosed / eps0. For symmetric distributions: infinite line charge E = lambda / (2*pi*eps0*r), infinite sheet E = sigma / (2*eps0), and spherical shell E = kQ/r^2 outside (r >= R) and 0 inside (r < R).\n\n3. Electric Potential & Parallel-Plate Capacitors:\nPotential V is scalar with E = -dV/dr. A parallel-plate capacitor of plate area A, separation d, and dielectric constant k has capacitance C = k * eps0 * A / d, storing energy U = 0.5 * C * V^2 = 0.5 * Q^2 / C = 0.5 * Q * V.`,
+    formulas: `Coulomb & Field: F = k |q1 q2| / r^2  |  E = k |q| / r^2  |  k = 1/(4*pi*eps0)\nGauss Law: Phi_E =oint E.dA = q_enc / eps0  |  Line: E = lambda/(2*pi*eps0*r)  |  Sheet: E = sigma/(2*eps0)\nCapacitors: C_par = k*eps0*A/d  |  Series: 1/C_eq = sum(1/C_i)  |  Parallel: C_eq = sum(C_i)  |  U = 0.5*C*V^2`,
+    shortNotes: `=== Worked Problem 1: Spherical Shell Electric Field ===\nPrinciple Used: Gauss Law symmetry for a uniformly charged spherical shell.\nGiven: Shell radius R = 0.20 m, total charge Q = +4.0 uC; find E at r = 0.10 m and r = 0.40 m.\nSolution:\n  Step 1: Inside (r = 0.10 m < R), q_enc = 0 => E = 0 N/C.\n  Step 2: Outside (r = 0.40 m >= R), E = (9e9 * 4e-6) / (0.40)^2 = 36000 / 0.16 = 2.25e5 N/C.\nAnswer: E(0.10 m) = 0 N/C; E(0.40 m) = 2.25e5 N/C radially outward.\n\n=== Worked Problem 2: Dielectric Slab Between Capacitor Plates ===\nPrinciple Used: Capacitance scaling with dielectric constant k.\nGiven: Air capacitor C0 = 6 uF charged to V = 100 V, then disconnected; slab of k = 3 inserted completely.\nSolution:\n  Step 1: Charge stays constant on isolated plates: Q = C0 * V = 6e-6 * 100 = 6e-4 C.\n  Step 2: New capacitance C = k * C0 = 3 * 6 = 18 uF; new voltage V' = Q / C = 100 / 3 = 33.33 V.\nAnswer: C' = 18 uF, V' = 33.33 V.`,
   },
   {
-    subjectSlug: 'physics',
-    unitTitle: 'Unit 2: Electrodynamics & Modern Physics',
-    chapters: [
-      {
-        title: 'Electrostatics & Current Electricity',
-        topics: [
-          {
-            title: 'Gauss’s Law, Electric Potential & Capacitors',
-            difficulty: Difficulty.MEDIUM,
-            estimatedMinutes: 75,
-            theory: `Gauss oint E.dA=q_enc/eps0; E=-grad V. Parallel cap C0=eps0 A/d, dielectric C=kappa C0, U=0.5 CV^2.`,
-            formulas: `oint E.dA=q_enc/eps0 | C0=eps0 A/d | C=kappa C0 | U=0.5 CV^2`,
-            shortNotes: `P1\nPrinciple: Isolated dielectric cap\nGiven: C0=6uF, V0=100V, kappa=3, open\nSteps: Q=600uC -> C=18uF -> V=33.33V -> U=0.01J\nAnswer: C=18uF, V=33.33V, U=0.01J`,
-          },
-        ],
-      },
-      {
-        title: 'Modern Physics (Dual Nature, Atoms & Nuclei)',
-        topics: [
-          {
-            title: 'Photoelectric Effect & Bohr’s Atomic Model',
-            difficulty: Difficulty.EASY,
-            estimatedMinutes: 50,
-            theory: `Photoelectric K_max=h(nu-nu_0)=e V_stop, work function phi_0=h nu_0. Line spectra 1/lam=R_H(1/n1^2-1/n2^2).`,
-            formulas: `K_max=h(nu-nu_0)=e V_stop | phi_0=h nu_0 | 1/lam=R_H(1/n1^2-1/n2^2)`,
-            shortNotes: `P1\nPrinciple: Stopping potential\nGiven: phi_0=2.0 eV, E=3.2 eV\nSteps: K_max=1.2 eV => V_stop=1.2 V\nAnswer: 1.2 V`,
-          },
-        ],
-      },
-    ],
+    title: 'Current Electricity, Kirchhoff Laws & Circuits',
+    difficulty: Difficulty.MEDIUM,
+    estimatedMinutes: 65,
+    theory: `1. Drift Velocity, Current Density & Ohm Law:\nElectric current I = dq/dt; for steady drift speed v_d, I = n * e * A * v_d where n is free-carrier density. Current density J = I/A = sigma * E, and Ohm Law in vector form is J = sigma * E (or V = I * R with R = rho * L / A).\n\n2. Series, Parallel Resistors & Internal Resistance:\nSeries resistors share current (R_eq = R1 + R2 + ...); parallel resistors share potential difference (1/R_eq = 1/R1 + 1/R2 + ...). A real cell of EMF eps and internal resistance r delivers terminal voltage V = eps - I*r when discharging.\n\n3. Kirchhoff Laws & Wheatstone Bridge:\nJunction rule: sum(I_in) = sum(I_out) (charge conservation). Loop rule: sum(Delta V) = 0 around any closed loop (energy conservation). A balanced Wheatstone bridge satisfies P/Q = R/S with zero galvanometer current.`,
+    formulas: `Drift & Resistance: I = n e A v_d  |  R = rho * L / A  |  V = I * R  |  P = I^2 R = V^2 / R\nCell Terminal Voltage: V = eps - I r  |  Max power transfer when R_load = r\nWheatstone Balance: P / Q = R / S  =>  I_g = 0`,
+    shortNotes: `=== Worked Problem 1: Balanced Bridge Equivalent Resistance ===\nPrinciple Used: Symmetry and zero current through the bridge arm when P/Q = R/S.\nGiven: Four arms of 4 ohm each around a loop with a 10 ohm resistor across the balance diagonal.\nSolution:\n  Step 1: Since 4/4 = 4/4, bridge is balanced and no current flows through the 10 ohm branch.\n  Step 2: Top branch = 4 + 4 = 8 ohm; bottom branch = 4 + 4 = 8 ohm in parallel.\n  Step 3: R_eq = (8 * 8) / (8 + 8) = 4.0 ohm.\nAnswer: R_eq = 4.0 ohm.`,
   },
   {
-    subjectSlug: 'chemistry',
-    unitTitle: 'Unit 1: Physical, Organic & Inorganic Chemistry',
-    chapters: [
-      {
-        title: 'Chemical Thermodynamics & Equilibrium',
-        topics: [
-          {
-            title: 'First & Second Laws, Gibbs Free Energy & Kp/Kc',
-            difficulty: Difficulty.MEDIUM,
-            estimatedMinutes: 65,
-            theory: `Entropy dS_rev=dq_rev/T; Delta G=Delta H-T Delta S (<0 spontaneous at const T,P); Kp=Kc(RT)^(Delta n_g).`,
-            formulas: `Delta G=Delta H-T Delta S | Kp=Kc(RT)^(Delta n_g) | Delta G_0=-RT ln K`,
-            shortNotes: `P1\nPrinciple: Gibbs free energy\nGiven: dH=-100kJ, dS=-200J/K, T=300K\nSteps: dG=-100-300(-0.2)=-40kJ < 0 (spontaneous)\nAnswer: Spontaneous (-40 kJ)`,
-          },
-        ],
-      },
-      {
-        title: 'Chemical Bonding & Coordination Compounds',
-        topics: [
-          {
-            title: 'VSEPR, Hybridization & Crystal Field Theory (CFT)',
-            difficulty: Difficulty.EASY,
-            estimatedMinutes: 55,
-            theory: `Steric no. (sigma+lp) gives sp(2), sp2(3), sp3(4), sp3d(5), sp3d2(6); lp-lp>lp-bp>bp-bp; CFT splits d into t2g and eg.`,
-            formulas: `SN=sigma+lp | Delta_t~(4/9)Delta_o`,
-            shortNotes: `P1\nPrinciple: Hybridization of NH3\nGiven: 3 sigma + 1 lp on N\nSteps: SN=4 => sp3, trigonal pyramidal\nAnswer: sp3, pyramidal`,
-          },
-        ],
-      },
-      {
-        title: 'Aldehydes, Ketones & Reaction Mechanisms',
-        topics: [
-          {
-            title: 'Nucleophilic Addition, Aldol & Cannizzaro Reactions',
-            difficulty: Difficulty.HARD,
-            estimatedMinutes: 70,
-            theory: `Nucleophilic addition to C=O: aldehydes > ketones; alpha-H gives aldol; non-enolizable aldehydes give Cannizzaro.`,
-            formulas: `Reactivity: HCHO>RCHO>R2CO | Aldol (alpha-H) | Cannizzaro (no alpha-H)`,
-            shortNotes: `P1\nPrinciple: Aldol vs Cannizzaro\nGiven: CH3CHO vs HCHO in conc. OH-\nSteps: CH3CHO has alpha-H -> aldol; HCHO has none -> Cannizzaro\nAnswer: CH3CHO: Aldol, HCHO: Cannizzaro`,
-          },
-        ],
-      },
-    ],
+    title: 'Dual Nature of Matter, Photoelectric Effect & Bohr Model',
+    difficulty: Difficulty.MEDIUM,
+    estimatedMinutes: 60,
+    theory: `1. Photoelectric Effect & Einstein Equation:\nLight consists of photons of energy E = h * nu = h * c / lambda. Emission occurs only if incident frequency nu >= threshold frequency nu_0 (wavelength lambda <= lambda_0 = h*c / phi_0). Maximum kinetic energy is K_max = h * nu - phi_0 = e * V_0, where V_0 is stopping potential.\n\n2. de Broglie Wavelength:\nEvery moving particle has wavelength lambda_dB = h / p = h / (m * v). For an electron accelerated through potential difference V, lambda_dB ~ 12.27 / sqrt(V) Angstrom.\n\n3. Bohr Hydrogen Model:\nQuantized angular momentum L = n * h / (2*pi). For hydrogen-like ions (atomic number Z): r_n = 0.529 * n^2 / Z Angstrom and E_n = -13.6 * Z^2 / n^2 eV.`,
+    formulas: `Photoelectric: K_max = h*nu - phi_0 = e*V_0  |  phi_0 = h*nu_0 = h*c / lambda_0\nde Broglie: lambda = h / p = h / sqrt(2 m K)  |  Electron: lambda(A) ~ 12.27 / sqrt(V)\nBohr Atom: E_n = -13.6 * Z^2 / n^2 eV  |  1/lambda = R_H * Z^2 * (1/n1^2 - 1/n2^2)`,
+    shortNotes: `=== Worked Problem 1: Stopping Potential & Work Function ===\nPrinciple Used: Einstein photoelectric relation K_max = h*c/lambda - phi_0 = e*V_0.\nGiven: Incident wavelength lambda = 310 nm (h*c ~ 1240 eV*nm), stopping potential V_0 = 1.5 V.\nSolution:\n  Step 1: Photon energy E = 1240 / 310 = 4.0 eV.\n  Step 2: K_max = e * V_0 = 1.5 eV.\n  Step 3: Work function phi_0 = E - K_max = 4.0 - 1.5 = 2.5 eV.\nAnswer: Work function = 2.5 eV; threshold wavelength = 1240 / 2.5 = 496 nm.`,
   },
   {
-    subjectSlug: 'mathematics',
-    unitTitle: 'Unit 1: Calculus, Algebra & Coordinate Geometry',
-    chapters: [
-      {
-        title: 'Differential & Integral Calculus',
-        topics: [
-          {
-            title: 'Limits, Continuity & Applications of Derivatives',
-            difficulty: Difficulty.MEDIUM,
-            estimatedMinutes: 75,
-            theory: `Continuous at a if LHL=RHL=f(a). f_prime>0 increasing, f_prime<0 decreasing, f_double_prime>0 local min.`,
-            formulas: `f_prime(c)=0 | f_double_prime(c)>0 => local min`,
-            shortNotes: `P1\nPrinciple: Local extremum\nGiven: f(x)=x^2-6x+5\nSteps: f_prime=2x-6=0 => x=3; f_double_prime=2>0 => min -4\nAnswer: Min -4 at x=3`,
-          },
-          {
-            title: 'Definite Integrals & Differential Equations',
-            difficulty: Difficulty.HARD,
-            estimatedMinutes: 85,
-            theory: `int_a^b f(x)dx=F(b)-F(a); even f: int_{-a}^a = 2 int_0^a, odd f: 0. Separable dy/dx=g(x)h(y).`,
-            formulas: `int_{-a}^a even = 2 int_0^a | ln|y|=x+C`,
-            shortNotes: `P1\nPrinciple: Odd integral & separable ODE\nGiven: int_{-2}^2 x^3 dx and dy/dx=2x\nSteps: x^3 odd -> 0; y=x^2+C\nAnswer: 0 and y=x^2+C`,
-          },
-        ],
-      },
-      {
-        title: 'Matrices, Determinants & Vectors',
-        topics: [
-          {
-            title: 'Inverse of a Matrix, Cramer’s Rule & 3D Lines',
-            difficulty: Difficulty.MEDIUM,
-            estimatedMinutes: 65,
-            theory: `Cramer x_i=det(A_i)/det(A) when det(A)!=0. Line r=a+lam d.`,
-            formulas: `x_i=det(A_i)/det(A) | r=a+lam d`,
-            shortNotes: `P1\nPrinciple: 2x2 linear system\nGiven: x+y=5, 2x-y=1\nSteps: det(A)=-3, det(Ax)=-6 => x=2, y=3\nAnswer: x=2, y=3`,
-          },
-        ],
-      },
-    ],
+    title: 'Chemical Thermodynamics, Entropy & Gibbs Energy',
+    difficulty: Difficulty.MEDIUM,
+    estimatedMinutes: 65,
+    theory: `1. First Law & Enthalpy:\nInternal energy change Delta U = q + w (IUPAC sign convention: work done on system is w > 0, work done by system is w < 0). At constant pressure, q_p = Delta H = Delta U + Delta n_g * R * T.\n\n2. Second Law, Entropy & Spontaneity:\nEntropy S is a state function measuring molecular disorder; for a reversible isothermal process, Delta S = q_rev / T. For an isolated system, Delta S_total = Delta S_sys + Delta S_surr >= 0.\n\n3. Gibbs Free Energy & Equilibrium:\nDelta G = Delta H - T * Delta S determines spontaneity at constant T and P: Delta G < 0 is spontaneous, Delta G = 0 is at equilibrium, and Delta G^0 = -R * T * ln(K_eq).`,
+    formulas: `First Law: Delta U = q + w  |  Delta H = Delta U + Delta n_g R T\nGibbs Energy: Delta G = Delta H - T Delta S  |  Delta G = Delta G^0 + R T ln Q\nEquilibrium Link: Delta G^0 = -2.303 R T log10(K_eq)`,
+    shortNotes: `=== Worked Problem 1: Spontaneity Crossover Temperature ===\nPrinciple Used: Equilibrium condition Delta G = 0 => T = Delta H / Delta S.\nGiven: Endothermic process with Delta H = +60 kJ/mol and Delta S = +150 J/(mol*K).\nSolution:\n  Step 1: Convert Delta H to J/mol: +60,000 J/mol.\n  Step 2: Solve Delta H - T * Delta S = 0 => T = 60,000 / 150 = 400 K.\nAnswer: Non-spontaneous below 400 K; spontaneous above 400 K.`,
   },
   {
-    subjectSlug: 'aptitude',
-    unitTitle: 'Unit 1: Quantitative & Logical Reasoning',
-    chapters: [
-      {
-        title: 'Series, Syllogisms & Data Interpretation',
-        topics: [
-          {
-            title: 'Number Series, Coding-Decoding & Percentages',
-            difficulty: Difficulty.EASY,
-            estimatedMinutes: 40,
-            theory: `Check differences/ratios/squares/letter shifts; successive changes multiply by (1+-r/100).`,
-            formulas: `Net factor=(1+r1/100)(1+r2/100)`,
-            shortNotes: `P1\nPrinciple: Successive change\nGiven: +20% then -20% on 100\nSteps: 100*1.2*0.8=96 => net -4%\nAnswer: 96 (-4%)`,
-          },
-        ],
-      },
-    ],
+    title: 'Chemical Equilibrium, Ionic Equilibria & Buffers',
+    difficulty: Difficulty.MEDIUM,
+    estimatedMinutes: 60,
+    theory: `1. Law of Mass Action & Kp vs. Kc:\nFor aA + bB <=> cC + dD, equilibrium constant Kc = ([C]^c [D]^d) / ([A]^a [B]^b). For ideal gases, Kp = Kc * (R * T)^(Delta n_g), where Delta n_g = (c + d) - (a + b) for gaseous species.\n\n2. Le Chatelier Principle:\nA system at equilibrium shifts to oppose imposed changes in concentration, pressure/volume (shifts toward fewer gas moles on increasing pressure), or temperature (endothermic shifts forward on heating; exothermic shifts backward).\n\n3. pH, Weak Acids/Bases & Buffer Solutions:\npH = -log10[H3O+]; in water at 25 deg C, pH + pOH = 14. For an acidic buffer (weak acid HA + conjugate salt A-), Henderson-Hasselbalch gives pH = pKa + log10([A-] / [HA]).`,
+    formulas: `Kp / Kc: Kp = Kc * (R T)^(Delta n_g)\npH & Kw: pH = -log10[H+]  |  pH + pOH = 14 (298 K)\nHenderson-Hasselbalch: pH = pKa + log10([Salt] / [Acid])`,
+    shortNotes: `=== Worked Problem 1: Acidic Buffer pH ===\nPrinciple Used: Henderson-Hasselbalch equation for weak acid and conjugate base.\nGiven: [CH3COOH] = 0.20 M, [CH3COONa] = 0.20 M, pKa = 4.76.\nSolution:\n  Step 1: Ratio [Salt]/[Acid] = 0.20 / 0.20 = 1.0, so log10(1.0) = 0.\n  Step 2: pH = 4.76 + 0 = 4.76.\nAnswer: pH = 4.76.`,
   },
   {
-    subjectSlug: 'english',
-    unitTitle: 'Unit 1: Reading Comprehension & Grammar',
-    chapters: [
-      {
-        title: 'Error Spotting, Vocabulary & Passages',
-        topics: [
-          {
-            title: 'Subject-Verb Agreement, Prepositions & Synonyms',
-            difficulty: Difficulty.EASY,
-            estimatedMinutes: 35,
-            theory: `Verb agrees with head noun (ignore along with/as well as); either/neither...or/nor agrees with nearer subject.`,
-            formulas: `Head noun -> verb | Either/Neither A or/nor B -> B`,
-            shortNotes: `P1\nPrinciple: Agreement rule\nGiven: Neither teacher nor students ___ absent\nSteps: Students plural -> were\nAnswer: were`,
-          },
-        ],
-      },
-    ],
+    title: 'Chemical Bonding, VSEPR, MO Theory & Coordination',
+    difficulty: Difficulty.MEDIUM,
+    estimatedMinutes: 65,
+    theory: `1. VSEPR Geometry & Hybridization:\nElectron pairs around a central atom arrange to minimize repulsion (lone pair-lone pair > lone pair-bp > bp-bp). Steric number = sigma bonds + lone pairs: 2 -> sp (linear), 3 -> sp2 (trigonal planar), 4 -> sp3 (tetrahedral), 5 -> sp3d (trigonal bipyramidal), 6 -> sp3d2 (octahedral).\n\n2. Molecular Orbital (MO) Theory:\nBond order = 0.5 * (N_b - N_a). Positive bond order indicates stability; unpaired electrons in pi*/sigma* orbitals imply paramagnetism (e.g., O2 has bond order 2 and is paramagnetic).\n\n3. Coordination Compounds & CFT:\nCoordination number = number of ligand donor atoms attached to the central metal. Strong-field ligands (e.g., CN-, CO) cause larger crystal field splitting (Delta_o) and pairing in d4-d7 octahedral complexes compared to weak-field ligands (e.g., F-, Cl-, H2O).`,
+    formulas: `Bond Order: BO = 0.5 * (Number of bonding e- - Number of antibonding e-)\nSpin-Only Magnetic Moment: mu = sqrt(n * (n + 2)) BM (n = unpaired electrons)`,
+    shortNotes: `=== Worked Problem 1: Spin-Only Magnetic Moment ===\nPrinciple Used: Spin-only formula mu = sqrt(n(n+2)) BM.\nGiven: Ion with n = 3 unpaired d-electrons.\nSolution:\n  Step 1: Substitute n = 3: mu = sqrt(3 * (3 + 2)) = sqrt(15) ~ 3.87 BM.\nAnswer: ~3.87 Bohr Magnetons.`,
+  },
+  {
+    title: 'Limits, Continuity, Differentiability & Maxima-Minima',
+    difficulty: Difficulty.MEDIUM,
+    estimatedMinutes: 75,
+    theory: `1. Limits & Indeterminate Forms:\nStandard limits include lim(x->0) sin(x)/x = 1, lim(x->0) (e^x - 1)/x = 1, lim(x->0) ln(1+x)/x = 1, and lim(x->a) (x^n - a^n)/(x - a) = n * a^(n-1). Indeterminate forms 0/0 or inf/inf can be evaluated by algebraic/trigonometric simplification or L'Hopital Rule.\n\n2. Continuity & Differentiability:\nf(x) is continuous at x = a if lim(x->a-) f(x) = lim(x->a+) f(x) = f(a). Differentiability at x = a requires finite equal left and right derivatives and implies continuity (converse is false).\n\n3. Monotonicity & Extrema:\nf'(x) > 0 implies strictly increasing; f'(x) < 0 implies strictly decreasing. At a critical point where f'(c) = 0, f''(c) > 0 gives a local minimum and f''(c) < 0 gives a local maximum.`,
+    formulas: `Key Limits: lim(x->0) sin(x)/x = 1  |  lim(x->0) (a^x - 1)/x = ln(a)\nSecond Derivative Test: f'(c) = 0; f''(c) > 0 => Local Min, f''(c) < 0 => Local Max`,
+    shortNotes: `=== Worked Problem 1: Local Extrema of a Cubic ===\nPrinciple Used: First and second derivative tests.\nGiven: f(x) = x^3 - 6x^2 + 9x + 2.\nSolution:\n  Step 1: f'(x) = 3x^2 - 12x + 9 = 3(x - 1)(x - 3) = 0 => x = 1, 3.\n  Step 2: f''(x) = 6x - 12; at x = 1, f''(1) = -6 < 0 (local max = 6); at x = 3, f''(3) = +6 > 0 (local min = 2).\nAnswer: Local max = 6 at x = 1; local min = 2 at x = 3.`,
+  },
+  {
+    title: 'Number Series, Coding-Decoding, Ratio & Percentages',
+    difficulty: Difficulty.EASY,
+    estimatedMinutes: 50,
+    theory: `1. Series & Pattern Recognition:\nCheck first/second differences, alternating series, prime/square/cube offsets, and multiplicative/divisive ratios before assuming complex rules.\n\n2. Coding-Decoding & Syllogisms:\nCompare letter shifts (A=1..Z=26), reverse pairs (sum = 27), and positional mappings. In syllogisms, evaluate conclusions strictly from given premises using Venn/deductive validity rather than outside knowledge.\n\n3. Percentages, Profit-Loss & Ratio-Proportion:\nSuccessive percentage changes a% and b% yield net change (a + b + a*b/100)%. Cost price CP, selling price SP, and marked price MP relate via SP = CP*(1 + P%/100) and SP = MP*(1 - D%/100).`,
+    formulas: `Net Successive %: net = a + b + (a * b) / 100\nProfit %: ((SP - CP) / CP) * 100  |  Discounted SP: MP * (1 - D / 100)`,
+    shortNotes: `=== Worked Problem 1: Successive Price Change ===\nPrinciple Used: Compounding percentage changes.\nGiven: Price increases by 20% then decreases by 20%.\nSolution:\n  Step 1: Net % = +20 + (-20) + (20 * -20)/100 = -4%.\n  Step 2: A 100 unit item becomes 120 then 96 (4% net drop).\nAnswer: 4% net decrease.`,
   },
 ];
 
-const SAMPLE_QUESTIONS = [
+// --- BATCH 4 (Topics 19-25) ---
+export const BATCH_4_TOPICS = [
   {
-    subjectSlug: 'physics',
-    statement:
-      'A projectile is launched with an initial speed of 20 m/s at an angle of 30° above the horizontal. Taking g = 10 m/s², what is the maximum height reached by the projectile?',
-    options: [
-      { label: 'A', text: '5 m' },
-      { label: 'B', text: '10 m' },
-      { label: 'C', text: '15 m' },
-      { label: 'D', text: '20 m' },
-    ],
-    correctAnswer: 'A',
-    explanation: 'Using H = (u² sin²θ)/(2g) = (400 × 0.25)/(20) = 5 m.',
-    difficulty: Difficulty.EASY,
-    marks: 3,
-    negativeMarks: 1,
+    title: 'Definite Integrals, Area Under Curves & Differential Equations',
+    difficulty: Difficulty.HARD,
+    estimatedMinutes: 80,
+    theory: `1. Properties of Definite Integrals:\nKey identities include integral_a^b f(x) dx = integral_a^b f(a + b - x) dx, integral_0^(2a) f(x) dx = integral_0^a [f(x) + f(2a - x)] dx, and for even/odd functions on [-a, a]: even gives 2 * integral_0^a f(x) dx, odd gives 0.\n\n2. Area Between Curves:\nArea bounded by y = f(x) and y = g(x) between x = a and x = b is A = integral_a^b |f(x) - g(x)| dx, splitting at intersection points where f(x) = g(x).\n\n3. First-Order Differential Equations:\nSeparable form g(y) dy = f(x) dx integrates directly. Linear first-order ODE dy/dx + P(x)y = Q(x) uses integrating factor IF = exp(integral P(x) dx) and general solution y * IF = integral(Q(x) * IF) dx + C.`,
+    formulas: `King Property: int_a^b f(x) dx = int_a^b f(a + b - x) dx\nLinear ODE IF: IF = exp(int P(x) dx)  |  Solution: y * (IF) = int Q(x)*(IF) dx + C`,
+    shortNotes: `=== Worked Problem 1: Symmetric Definite Integral ===\nPrinciple Used: Symmetry and King property.\nGiven: I = integral_0^(pi/2) (sin x / (sin x + cos x)) dx.\nSolution:\n  Step 1: By King property (x -> pi/2 - x), I = integral_0^(pi/2) (cos x / (cos x + sin x)) dx.\n  Step 2: Add both: 2I = integral_0^(pi/2) 1 dx = pi/2 => I = pi/4.\nAnswer: I = pi/4.`,
   },
   {
-    subjectSlug: 'physics',
-    statement:
-      'A solid sphere, a uniform circular disc, and a thin circular ring of the same mass and radius are released simultaneously from rest at the top of an inclined plane. Which body reaches the bottom first?',
-    options: [
-      { label: 'A', text: 'Thin circular ring' },
-      { label: 'B', text: 'Uniform circular disc' },
-      { label: 'C', text: 'Solid sphere' },
-      { label: 'D', text: 'All reach at the same time' },
-    ],
-    correctAnswer: 'C',
-    explanation:
-      'Acceleration down an incline is a = g sinθ / (1 + I/(MR²)). The solid sphere has the lowest moment of inertia factor (2/5 = 0.4), giving it the largest acceleration.',
+    title: 'Matrices, Determinants, Vectors & 3D Geometry',
     difficulty: Difficulty.MEDIUM,
-    marks: 3,
-    negativeMarks: 1,
+    estimatedMinutes: 75,
+    theory: `1. Matrices & Determinants:\nFor a square matrix A, A^(-1) = adj(A) / det(A) exists iff det(A) != 0 (non-singular). System AX = B has a unique solution X = A^(-1)B when det(A) != 0.\n\n2. Dot & Cross Products:\nDot product a . b = |a||b| cos(theta) gives projection of a on b as (a . b)/|b|. Cross product a x b = |a||b| sin(theta) n_hat gives area of parallelogram |a x b| and area of triangle 0.5 * |a x b|.\n\n3. Lines & Planes in 3D:\nLine r = a + lambda*b passes through position vector a in direction b. Shortest distance between skew lines r1 = a1 + lambda*b1 and r2 = a2 + mu*b2 is |(a2 - a1) . (b1 x b2)| / |b1 x b2|.`,
+    formulas: `Inverse: A^-1 = adj(A) / det(A) (det(A) != 0)\nDot & Cross: a . b = |a||b|cos(theta)  |  |a x b| = |a||b|sin(theta)\nSkew Distance: d = |(a2 - a1) . (b1 x b2)| / |b1 x b2|`,
+    shortNotes: `=== Worked Problem 1: Projection of Vector ===\nPrinciple Used: Scalar projection of u along v is (u . v) / |v|.\nGiven: u = 2i + 3j + k, v = i + 2j + 2k.\nSolution:\n  Step 1: u . v = 2(1) + 3(2) + 1(2) = 10.\n  Step 2: |v| = sqrt(1 + 4 + 4) = 3; projection = 10 / 3.\nAnswer: 10/3.`,
   },
   {
-    subjectSlug: 'physics',
-    statement:
-      'In a photoelectric experiment, if the intensity of incident monochromatic light is doubled while keeping its frequency constant above the threshold frequency, what happens to the stopping potential V₀?',
-    options: [
-      { label: 'A', text: 'It doubles' },
-      { label: 'B', text: 'It becomes half' },
-      { label: 'C', text: 'It remains unchanged' },
-      { label: 'D', text: 'It increases by √2' },
-    ],
-    correctAnswer: 'C',
-    explanation: 'By eV₀ = hν - φ₀, stopping potential depends only on frequency ν and work function φ₀, not on intensity.',
+    title: 'Time-Speed-Distance, Time-Work, SI/CI & Data Interpretation',
     difficulty: Difficulty.EASY,
-    marks: 3,
-    negativeMarks: 1,
+    estimatedMinutes: 55,
+    theory: `1. Time, Speed, Distance & Boats/Trains:\nDistance = Speed * Time. Average speed for equal distances at v1 and v2 is harmonic mean 2*v1*v2 / (v1 + v2). Relative speed is (v1 + v2) for opposite directions and |v1 - v2| for same direction.\n\n2. Time & Work:\nIf A completes a job in a days and B in b days, together they finish in (a*b)/(a+b) days (1 day combined work = 1/a + 1/b).\n\n3. Simple vs. Compound Interest & DI:\nSI = P * R * T / 100; CI amount A = P * (1 + R/100)^T (CI = A - P). In tables, bar charts, and pie charts, read units and percentages carefully before computing ratios or growth.`,
+    formulas: `Avg Speed (equal dist): v_avg = 2 v1 v2 / (v1 + v2)\nCombined Work Time: T = (a * b) / (a + b)\nCompound Interest: A = P (1 + R/100)^T  |  SI = P R T / 100`,
+    shortNotes: `=== Worked Problem 1: Average Speed Over Equal Distances ===\nPrinciple Used: Harmonic mean for equal distance legs.\nGiven: Travel A to B at 60 km/h and return B to A at 40 km/h.\nSolution:\n  Step 1: v_avg = (2 * 60 * 40) / (60 + 40) = 4800 / 100 = 48 km/h.\nAnswer: 48 km/h.`,
   },
   {
-    subjectSlug: 'chemistry',
-    statement: 'Which of the following aldehydes undergoes the Cannizzaro reaction when treated with concentrated NaOH?',
-    options: [
-      { label: 'A', text: 'Acetaldehyde (CH₃CHO)' },
-      { label: 'B', text: 'Benzaldehyde (C₆H₅CHO)' },
-      { label: 'C', text: 'Propanal (CH₃CH₂CHO)' },
-      { label: 'D', text: 'Phenylacetaldehyde (C₆H₅CH₂CHO)' },
-    ],
-    correctAnswer: 'B',
-    explanation: 'Cannizzaro reaction occurs in aldehydes lacking an α-hydrogen atom. Benzaldehyde has no α-hydrogen.',
-    difficulty: Difficulty.MEDIUM,
-    marks: 3,
-    negativeMarks: 1,
-  },
-  {
-    subjectSlug: 'chemistry',
-    statement: 'What is the spin-only magnetic moment (in Bohr Magnetons) of [Fe(CN)₆]⁴⁻?',
-    options: [
-      { label: 'A', text: '0 BM' },
-      { label: 'B', text: '1.73 BM' },
-      { label: 'C', text: '4.90 BM' },
-      { label: 'D', text: '5.92 BM' },
-    ],
-    correctAnswer: 'A',
-    explanation: 'Fe²⁺ (3d⁶) with strong-field ligand CN⁻ pairs all 6 electrons in t₂g⁶, leaving n = 0 unpaired electrons (μ = 0 BM).',
-    difficulty: Difficulty.MEDIUM,
-    marks: 3,
-    negativeMarks: 1,
-  },
-  {
-    subjectSlug: 'mathematics',
-    statement: 'Evaluate the definite integral I = ∫₀^(π/2) [sin³x / (sin³x + cos³x)] dx.',
-    options: [
-      { label: 'A', text: 'π' },
-      { label: 'B', text: 'π / 2' },
-      { label: 'C', text: 'π / 4' },
-      { label: 'D', text: '0' },
-    ],
-    correctAnswer: 'C',
-    explanation: 'Using King’s property f(x) → f(π/2 - x) gives 2I = ∫₀^(π/2) 1 dx = π/2 ⇒ I = π/4.',
+    title: 'Grammar, Sentence Correction & Reading Comprehension',
     difficulty: Difficulty.EASY,
-    marks: 3,
-    negativeMarks: 1,
+    estimatedMinutes: 45,
+    theory: `1. Subject-Verb Agreement & Tenses:\nA singular subject takes a singular verb and a plural subject takes a plural verb, ignoring intervening prepositional phrases. Watch collective nouns, correlative pairs (either...or / neither...nor — verb agrees with nearer subject), and conditional/time clauses.\n\n2. Modifiers, Parallelism & Idiomatic Usage:\nPlace modifiers adjacent to the intended noun to avoid dangling/misplaced modifiers, and keep list or paired structures parallel in grammatical form.\n\n3. Reading Comprehension & Inference:\nIdentify the author's main claim, tone, and evidence. Separate direct facts from supported inferences and avoid extreme generalizations not backed by the passage.`,
+    formulas: `Verb Agreement: Singular subject -> singular verb  |  Neither A nor B -> verb matches B\nParallelism: Match parts of speech/clauses across correlatives & lists`,
+    shortNotes: `=== Worked Problem 1: Subject-Verb Agreement Trap ===\nPrinciple Used: Head noun governs verb number, not objects of prepositions.\nGiven: "The quality of these sample questions (are / is) improving steadily."\nSolution:\n  Step 1: Head noun is "The quality" (singular), not "questions".\n  Step 2: Select singular verb "is".\nAnswer: "is".`,
   },
   {
-    subjectSlug: 'mathematics',
-    statement: 'If A is a 3 × 3 non-singular matrix such that |A| = 5, what is the value of |adj(A)|?',
-    options: [
-      { label: 'A', text: '5' },
-      { label: 'B', text: '15' },
-      { label: 'C', text: '25' },
-      { label: 'D', text: '125' },
-    ],
-    correctAnswer: 'C',
-    explanation: 'For an n × n matrix, |adj(A)| = |A|^(n-1) = 5^(3-1) = 25.',
+    title: 'Vocabulary, Synonyms, Antonyms, Idioms & Para-Jumbles',
     difficulty: Difficulty.EASY,
-    marks: 3,
-    negativeMarks: 1,
+    estimatedMinutes: 40,
+    theory: `1. Context Clues, Roots & Word Relationships:\nInfer meaning from contrast markers ("although", "whereas"), restatement, or Latin/Greek roots/prefixes/suffixes. Match exact connotation and part of speech for synonyms and antonyms.\n\n2. Idioms & Phrasal Verbs:\nTreat idioms and phrasal verbs as fixed units whose figurative meaning differs from literal word-by-word translation.\n\n3. Para-Jumbles (Sentence Ordering):\nAnchor with an independent opening statement (introducing the subject), link pronoun/demonstrative references ("this", "they", "such") and transition words ("however", "therefore") to build logical pairs.`,
+    formulas: `Para-Jumble Anchors: Independent topic opener -> Pronoun/transition link -> Concluding/result sentence`,
+    shortNotes: `=== Worked Problem 1: Para-Jumble Sequencing ===\nPrinciple Used: Noun introduction before pronoun reference.\nGiven: P: "It reduces manual grading time significantly."  Q: "Automated item banks are widely used in entrance prep."\nSolution:\n  Step 1: Q introduces the subject ("Automated item banks"); P uses "It" referring back to it.\n  Step 2: Order is Q followed by P.\nAnswer: Q -> P.`,
   },
   {
-    subjectSlug: 'aptitude',
-    statement: 'Find the next number in the series: 2, 6, 12, 20, 30, ?',
-    options: [
-      { label: 'A', text: '38' },
-      { label: 'B', text: '40' },
-      { label: 'C', text: '42' },
-      { label: 'D', text: '44' },
-    ],
-    correctAnswer: 'C',
-    explanation: 'Differences are +4, +6, +8, +10, so next is 30 + 12 = 42 (formula n(n+1) for n = 6).',
-    difficulty: Difficulty.EASY,
-    marks: 3,
-    negativeMarks: 1,
+    title: 'Organic Reaction Mechanisms, Biomolecules & Electrochemistry',
+    difficulty: Difficulty.HARD,
+    estimatedMinutes: 75,
+    theory: `1. SN1 vs. SN2 & Elimination (E1/E2):\nSN2 is concerted (backside attack, inversion of configuration, favored by primary substrates and polar aprotic solvents). SN1 proceeds via carbocation intermediate (racemization, favored by tertiary substrates and polar protic solvents).\n\n2. Aldehydes, Ketones & Carbonyl Additions:\nNucleophilic addition reactivity toward HCN/NaHSO3/Grignard is higher for less sterically hindered and more electrophilic carbonyls (aldehydes > ketones; electron-withdrawing groups increase reactivity). Aldol condensation requires an alpha-hydrogen; Cannizzaro occurs in aldehydes lacking alpha-hydrogens.\n\n3. Electrochemistry & Nernst Equation:\nCell potential under non-standard conditions is E_cell = E^0_cell - (0.0591 / n) * log10(Q) at 298 K, where Delta G^0 = -n * F * E^0_cell. Faraday first law: m = Z * I * t = (M / (n * F)) * I * t.`,
+    formulas: `Nernst (298 K): E = E^0 - (0.0591 / n) log10(Q)\nFree Energy: Delta G^0 = -n F E^0_cell  |  Faraday Mass: m = (M * I * t) / (n * F)`,
+    shortNotes: `=== Worked Problem 1: Nernst Potential Shift ===\nPrinciple Used: Nernst equation at 298 K.\nGiven: E^0_cell = 1.10 V, n = 2, reaction quotient Q = 100.\nSolution:\n  Step 1: E = 1.10 - (0.0591 / 2) * log10(100).\n  Step 2: log10(100) = 2 => E = 1.10 - 0.0591 = 1.0409 V.\nAnswer: E_cell = 1.0409 V (~1.04 V).`,
   },
   {
-    subjectSlug: 'english',
-    statement: 'Choose the grammatically correct sentence:',
-    options: [
-      { label: 'A', text: 'Neither the professor nor the students was present in the lab.' },
-      { label: 'B', text: 'Neither the professor nor the students were present in the lab.' },
-      { label: 'C', text: 'Neither the professor or the students were present in the lab.' },
-      { label: 'D', text: 'Neither the professor nor the students has been present in the lab.' },
-    ],
-    correctAnswer: 'B',
-    explanation: 'With “Neither...nor”, the verb agrees with the closer subject (“students”, plural), requiring “were”.',
-    difficulty: Difficulty.EASY,
-    marks: 3,
-    negativeMarks: 1,
+    title: 'Electromagnetic Induction, AC Circuits & Ray/Wave Optics',
+    difficulty: Difficulty.HARD,
+    estimatedMinutes: 80,
+    theory: `1. Faraday & Lenz Laws:\nInduced EMF eps = -d(Phi_B)/dt; Lenz law gives the minus sign (induced current opposes the change in magnetic flux that produces it). Self-inductance L has energy U_L = 0.5 * L * I^2.\n\n2. Alternating Current & LCR Resonance:\nFor V = V0 sin(omega t), RMS values are V_rms = V0 / sqrt(2) and I_rms = I0 / sqrt(2). Impedance Z = sqrt(R^2 + (X_L - X_C)^2) with X_L = omega*L and X_C = 1/(omega*C). Resonance occurs when X_L = X_C at omega_0 = 1 / sqrt(L*C), minimizing Z = R and maximizing current.\n\n3. Optics — Lenses, Mirrors & Interference:\nLens formula: 1/f = 1/v - 1/u; magnification m = v/u = h_i/h_o. In Young Double-Slit Experiment (YDSE), fringe width beta = lambda * D / d, constructive path difference is n*lambda, and destructive path difference is (n + 0.5)*lambda.`,
+    formulas: `AC Impedance: Z = sqrt(R^2 + (omega L - 1/(omega C))^2)  |  Resonance: omega_0 = 1 / sqrt(L C)\nLens & YDSE: 1/f = 1/v - 1/u  |  Fringe Width beta = lambda * D / d`,
+    shortNotes: `=== Worked Problem 1: LCR Resonance Frequency ===\nPrinciple Used: Inductive and capacitive reactance equality at resonance.\nGiven: L = 0.5 H, C = 8 uF (8e-6 F).\nSolution:\n  Step 1: omega_0 = 1 / sqrt(0.5 * 8e-6) = 1 / sqrt(4e-6) = 1 / (2e-3) = 500 rad/s.\n  Step 2: f_0 = omega_0 / (2 * pi) = 500 / (2 * pi) ~ 79.58 Hz.\nAnswer: omega_0 = 500 rad/s (f_0 ~ 79.58 Hz).`,
   },
 ];
-
-async function main() {
-  const subjectMap = new Map<string, string>();
-  for (const s of CORE_SUBJECTS) {
-    const sub = await prisma.subject.upsert({
-      where: { slug: s.slug },
-      update: { name: s.name },
-      create: { slug: s.slug, name: s.name },
-    });
-    subjectMap.set(s.slug, sub.id);
-  }
-
-  const exams = await prisma.examination.findMany({
-    where: {
-      OR: [
-        { code: { in: TARGET_EXAM_CODES } },
-        { slug: { in: ['aeee', 'viteee', 'srmjeee', 'snucee', 'jee-main', 'bitsat', 'met', 'comedk-uget'] } },
-      ],
-    },
-  });
-
-  for (const exam of exams) {
-    const existingSyllabus = await prisma.syllabus.findUnique({
-      where: { examinationId_version: { examinationId: exam.id, version: 1 } },
-    });
-
-    const firstTopicBySubject = new Map<string, { chapterId: string; topicId: string }>();
-
-    if (!existingSyllabus) {
-      const syllabus = await prisma.syllabus.create({
-        data: {
-          examinationId: exam.id,
-          version: 1,
-          status: VerificationStatus.SAMPLE,
-          sourceUrl: exam.officialWebsite ?? exam.sourceUrl,
-        },
-      });
-
-      let unitPos = 1;
-      for (const unitSpec of SYLLABUS_DATA) {
-        const subjectId = subjectMap.get(unitSpec.subjectSlug);
-        if (!subjectId) continue;
-
-        const unit = await prisma.unit.create({
-          data: { syllabusId: syllabus.id, subjectId, title: unitSpec.unitTitle, position: unitPos++ },
-        });
-
-        let chapPos = 1;
-        for (const chapSpec of unitSpec.chapters) {
-          const chapter = await prisma.chapter.create({
-            data: { unitId: unit.id, title: chapSpec.title, position: chapPos++ },
-          });
-
-          let topicPos = 1;
-          for (const topicSpec of chapSpec.topics) {
-            const topic = await prisma.topic.create({
-              data: {
-                chapterId: chapter.id,
-                title: topicSpec.title,
-                position: topicPos++,
-                theory: topicSpec.theory,
-                formulas: topicSpec.formulas,
-                shortNotes: topicSpec.shortNotes,
-                difficulty: topicSpec.difficulty,
-                estimatedMinutes: topicSpec.estimatedMinutes,
-              },
-            });
-
-            if (!firstTopicBySubject.has(unitSpec.subjectSlug)) {
-              firstTopicBySubject.set(unitSpec.subjectSlug, { chapterId: chapter.id, topicId: topic.id });
-            }
-          }
-        }
-      }
-      console.log(`Seeded syllabus for ${exam.code}`);
-    }
-
-    const createdQuestionIds: string[] = [];
-    for (const q of SAMPLE_QUESTIONS) {
-      const subjectId = subjectMap.get(q.subjectSlug);
-      if (!subjectId) continue;
-
-      const contentHash = hashContent(`${exam.id}::${q.statement}`);
-      const link = firstTopicBySubject.get(q.subjectSlug);
-
-      const question = await prisma.question.upsert({
-        where: { contentHash },
-        update: {},
-        create: {
-          examinationId: exam.id,
-          subjectId,
-          chapterId: link?.chapterId ?? null,
-          topicId: link?.topicId ?? null,
-          statement: q.statement,
-          type: QuestionType.MCQ,
-          difficulty: q.difficulty,
-          correctAnswer: q.correctAnswer,
-          explanation: q.explanation,
-          source: QuestionSource.MANUAL,
-          marks: q.marks,
-          negativeMarks: q.negativeMarks,
-          reviewStatus: ReviewStatus.APPROVED,
-          contentHash,
-          isSample: true,
-          options: {
-            create: q.options.map((opt, idx) => ({ label: opt.label, text: opt.text, position: idx + 1 })),
-          },
-        },
-      });
-      createdQuestionIds.push(question.id);
-    }
-
-    const existingMock = await prisma.mockTest.findFirst({
-      where: { examinationId: exam.id, title: `${exam.code} Diagnostic Starter Test` },
-    });
-
-    if (!existingMock && createdQuestionIds.length > 0) {
-      await prisma.mockTest.create({
-        data: {
-          examinationId: exam.id,
-          title: `${exam.code} Diagnostic Starter Test`,
-          category: MockCategory.DAILY,
-          durationMinutes: 15,
-          totalMarks: createdQuestionIds.length * 3,
-          isSample: true,
-          questions: {
-            create: createdQuestionIds.map((qId, idx) => ({ questionId: qId, position: idx + 1 })),
-          },
-        },
-      });
-      console.log(`Seeded starter mock test for ${exam.code}`);
-    }
-  }
-  console.log('Content seed finished.');
-}
-
-main()
-  .catch((e) => {
-    console.error(e);
-    process.exit(1);
-  })
-  .finally(async () => {
-    await prisma.$disconnect();
-  });

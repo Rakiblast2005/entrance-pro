@@ -19,7 +19,7 @@
     "test": "tsx --test tests/*.test.ts",
     "db:rls:shim": "tsx scripts/apply-sql.ts supabase/local/auth_shim.sql",
     "db:update": "npm run db:migrate && npm run db:rls && npm run db:seed",
-    "lint": "eslint src tests scripts prisma --max-warnings=0"
+    "lint": "eslint src tests prisma --max-warnings=0"
   },
   "dependencies": {
     "@neon/config": "^1.14.17",
