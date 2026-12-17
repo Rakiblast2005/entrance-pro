@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
+import studyNotes from "@/data/study-notes.json";
 
 export type ProgressStatusType = "NOT_STARTED" | "STUDYING" | "COMPLETED" | "NEEDS_REVISION" | "MASTERED";
 
@@ -189,33 +190,38 @@ export function SyllabusWorkspace({
                       </div>
                     </div>
 
-                    {isExpanded && (
+                    {isExpanded && (() => {
+  const fallbackNote = (studyNotes as Record<string, { theory?: string; formulas?: string; shortNotes?: string }>)[topic.title];
+  const theoryText = topic.theory || fallbackNote?.theory || null;
+  const formulasText = topic.formulas || fallbackNote?.formulas || null;
+  const shortNotesText = topic.shortNotes || fallbackNote?.shortNotes || null;
+  return (
                       <div className="mt-4 space-y-4 border-t pt-4 text-sm">
-                        {topic.theory && (
+                        {theoryText && (
                           <div className="space-y-1">
                             <h4 className="flex items-center gap-1.5 font-semibold text-primary">
                               <FileText className="size-4" /> Concept Explanation
                             </h4>
-                            <p className="leading-relaxed text-muted-foreground">{topic.theory}</p>
+                            <p className="leading-relaxed text-muted-foreground">{theoryText}</p>
                           </div>
                         )}
-                        {topic.formulas && (
+                        {formulasText && (
                           <div className="rounded-md border bg-muted/40 p-3">
                             <h4 className="mb-1.5 flex items-center gap-1.5 font-semibold">
                               <FunctionSquare className="size-4 text-amber-500" /> Key Formulas
                             </h4>
                             <pre className="whitespace-pre-wrap font-mono text-xs leading-relaxed">
-                              {topic.formulas}
+                              {formulasText}
                             </pre>
                           </div>
                         )}
-                        {topic.shortNotes && (
+                        {shortNotesText && (
                           <div className="rounded-md border border-emerald-500/20 bg-emerald-500/5 p-3">
                             <h4 className="mb-1.5 flex items-center gap-1.5 font-semibold text-emerald-500">
                               <Sparkles className="size-4" /> Quick Revision Points
                             </h4>
                             <pre className="whitespace-pre-wrap font-sans text-xs leading-relaxed text-muted-foreground">
-                              {topic.shortNotes}
+                              {shortNotesText}
                             </pre>
                           </div>
                         )}
