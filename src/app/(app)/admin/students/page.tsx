@@ -1,6 +1,6 @@
-﻿import { redirect } from "next/navigation";
+import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth/session";
-import { createPrisma } from "@/lib/prisma-client";
+import { db as prisma } from "@/lib/db";
 import { ExportPdfButton } from "./ExportPdfButton";
 
 export const dynamic = "force-dynamic";
@@ -28,7 +28,6 @@ export default async function AdminStudentsPage() {
   if (!user) redirect("/login");
   if (user.role !== "ADMIN") redirect("/dashboard");
 
-  const prisma = createPrisma();
   let students: StuRow[] = [];
   let loadError: string | null = null;
 
@@ -85,8 +84,6 @@ export default async function AdminStudentsPage() {
     students = await prisma.$queryRawUnsafe<StuRow[]>(sql);
   } catch (err) {
     loadError = err instanceof Error ? err.message : "Failed to load student records.";
-  } finally {
-    await prisma.$disconnect();
   }
 
   return (
