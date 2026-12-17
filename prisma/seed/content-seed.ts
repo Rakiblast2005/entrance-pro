@@ -30,24 +30,72 @@ const SYLLABUS_DATA = [
             title: 'Projectile Motion & Relative Velocity',
             difficulty: Difficulty.MEDIUM,
             estimatedMinutes: 60,
-            theory: 'Horizontal x=u cos(th) t (zero accel) and vertical y=u sin(th) t - 0.5 g t^2 are independent. Relative velocity v_AB=v_A-v_B.',
-            formulas: 'T=(2u sin th)/g | H=(u^2 sin^2 th)/(2g) | R=(u^2 sin 2th)/g | v_AB=v_A-v_B',
-            shortNotes: 'P1
-Principle: 2D projectile independence
-Given: u=20 m/s, th=30 deg, g=10
-Steps: T=2s -> H=5m -> R=34.64m
-Answer: T=2s, H=5m, R=34.64m',
+            theory: '1. Two-Dimensional Independence (Superposition of Motions):
+Projectile motion under uniform gravity g acts along two independent perpendicular axes: horizontal (x) with zero acceleration (a_x = 0) and vertical (y) with constant downward acceleration (a_y = -g). Horizontal velocity component u_x = u cos(theta) stays constant throughout flight, while vertical velocity varies as v_y(t) = u sin(theta) - g t.
+
+2. Trajectory, Time of Flight, Maximum Height & Range:
+Eliminating time t between x = (u cos theta)t and y = (u sin theta)t - 0.5 g t^2 gives the parabolic path y = x tan(theta) - g x^2 / (2 u^2 cos^2 theta). For launch and landing on the same horizontal level: T = 2u sin(theta)/g, H = u^2 sin^2(theta)/(2g), and R = u^2 sin(2theta)/g. Maximum range R_max = u^2/g occurs at theta = 45 deg, and complementary angles theta and (90 deg - theta) give equal ranges.
+
+3. Relative Velocity & River/Rain Problems:
+Velocity of A relative to B is v_AB = v_A - v_B. For crossing a river of width w with boat speed v_br (relative to water) and stream speed v_s: shortest time requires heading perpendicular to bank (t_min = w / v_br, with downstream drift x = v_s * w / v_br); shortest path (zero drift) requires heading upstream at sin(alpha) = v_s / v_br (when v_br >= v_s).',
+            formulas: 'Components: u_x = u cos(theta), u_y = u sin(theta)  |  v_x(t) = u cos(theta), v_y(t) = u sin(theta) - gt
+Positions:  x(t) = u cos(theta) * t  |  y(t) = u sin(theta) * t - (1/2) g t^2
+Flight & Extremes (same level): T = (2u sin theta)/g  |  H = (u^2 sin^2 theta)/(2g)  |  R = (u^2 sin 2theta)/g
+Trajectory: y = x tan(theta) - (g x^2) / (2 u^2 cos^2 theta)
+Relative Velocity: v_AB = v_A - v_B  |  t_min_cross = w / v_br  |  sin(alpha_no_drift) = v_s / v_br',
+            shortNotes: '=== Worked Problem 1: Level-Ground Projectile Range, Height & Flight Time ===
+Principle Used: Independence of orthogonal horizontal and vertical motions under uniform gravity.
+Given: Launch speed u = 40 m/s, angle theta = 30 deg above horizontal, g = 10 m/s^2, level ground.
+Solution:
+  Step 1: Resolve initial velocity: u_x = 40 cos(30 deg) = 20*sqrt(3) m/s, u_y = 40 sin(30 deg) = 20 m/s.
+  Step 2: Time of flight from vertical return to y = 0: T = 2 u_y / g = 2(20)/10 = 4.0 s.
+  Step 3: Maximum height where v_y = 0: H = u_y^2 / (2g) = 20^2 / (2 * 10) = 20.0 m.
+  Step 4: Horizontal range: R = u_x * T = 20*sqrt(3) * 4 = 80*sqrt(3) m (~138.56 m).
+Answer: T = 4.0 s, H = 20.0 m, R = 80*sqrt(3) m (~138.56 m).
+
+=== Worked Problem 2: Relative Velocity & Shortest-Time River Crossing ===
+Principle Used: Vector subtraction v_AB = v_A - v_B and axis-wise crossing time t = w / v_perp.
+Given: River width w = 600 m, boat speed relative to water v_br = 5 m/s, river flow v_s = 3 m/s.
+Solution:
+  Step 1: To cross in minimum time, steer perpendicular to the bank so v_perp = v_br = 5 m/s.
+  Step 2: Minimum crossing time: t_min = w / v_perp = 600 / 5 = 120 s (2.0 minutes).
+  Step 3: Downstream drift caused by stream: drift = v_s * t_min = 3 * 120 = 360 m.
+Answer: Minimum time = 120 s; downstream drift = 360 m.',
           },
           {
             title: 'Newton’s Laws, Friction & Circular Dynamics',
             difficulty: Difficulty.MEDIUM,
             estimatedMinutes: 75,
-            theory:
-              'Newton’s Second Law states F_net = dp/dt = ma for constant mass. Static friction self-adjusts up to f_s(max) = μ_s N, whereas kinetic friction remains constant at f_k = μ_k N. Banking of roads provides centripetal force without relying solely on friction.',
-            formulas:
-              'Limiting Friction: f_max = μ_s N\nAngle of Repose: tan α = μ_s\nMax safe speed on banked road: v_max = √[Rg(μ_s + tan θ)/(1 - μ_s tan θ)]',
-            shortNotes:
-              '• Always draw a Free Body Diagram (FBD) before resolving forces.\n• Pseudo force (-ma_frame) applies only in non-inertial reference frames.\n• Centripetal acceleration a_c = v²/r = ω²r always points toward the center.',
+            theory: '1. Newton Laws of Motion & Reference Frames:
+First Law (inertia) defines inertial frames; Second Law states F_net = dp/dt, reducing to F_net = m a for constant mass in an inertial frame. In a frame accelerating with a_frame, apply a pseudo force F_pseudo = -m a_frame alongside real forces. Third Law states action-reaction pairs act on different bodies, are equal in magnitude, opposite in direction, and of the same nature.
+
+2. Static vs. Kinetic Friction & Banking of Roads:
+Static friction f_s opposes impending relative motion and satisfies 0 <= f_s <= mu_s N. Once sliding occurs, kinetic friction has constant magnitude f_k = mu_k N opposing relative slip. On a banked road of angle theta and radius R, normal force and friction supply centripetal force mv^2/R; without friction, ideal speed is tan(theta) = v^2/(Rg), and with friction, maximum safe speed is v_max = sqrt[Rg(mu_s + tan theta)/(1 - mu_s tan theta)].
+
+3. Uniform & Non-Uniform Circular Motion:
+In circular motion of radius r, radial (centripetal) acceleration a_c = v^2/r = omega^2 r changes direction toward the center, while tangential acceleration a_t = dv/dt = r alpha changes speed. Total acceleration magnitude is a = sqrt(a_c^2 + a_t^2).',
+            formulas: 'Newton Second Law: F_net = dp/dt  |  F_net = m a (const m, inertial)  |  F_pseudo = -m a_frame
+Friction: f_s <= mu_s N  |  f_s(max) = mu_s N  |  f_k = mu_k N  |  tan(angle_repose) = mu_s
+Circular Dynamics: a_c = v^2/r = omega^2 r  |  a_t = dv/dt = r alpha  |  F_c = m v^2/r
+Banked Road: tan(theta_ideal) = v^2/(Rg)  |  v_max = sqrt[Rg(mu_s + tan theta)/(1 - mu_s tan theta)]',
+            shortNotes: '=== Worked Problem 1: Block on Rough Incline With Impending Slip ===
+Principle Used: Static equilibrium (F_net = 0) along and perpendicular to an inclined plane with limiting friction.
+Given: Block mass m = 10 kg on incline at theta = 37 deg (sin 37 deg = 0.6, cos 37 deg = 0.8), mu_s = 0.5, g = 10 m/s^2.
+Solution:
+  Step 1: Resolve gravity: parallel downhill component mg sin(37 deg) = 10(10)(0.6) = 60 N; normal force N = mg cos(37 deg) = 10(10)(0.8) = 80 N.
+  Step 2: Maximum static friction: f_max = mu_s * N = 0.5 * 80 = 40 N (directed uphill if block tends to slide down).
+  Step 3: Since 60 N > 40 N, block tends to slip down; net downhill force if held by friction alone would be 60 - 40 = 20 N (so an upward applied force >= 20 N is needed to prevent sliding down).
+Answer: Normal reaction = 80 N, max static friction = 40 N, minimum upward holding force = 20 N.
+
+=== Worked Problem 2: Speed & Acceleration in Non-Uniform Circular Motion ===
+Principle Used: Decomposition of total acceleration into perpendicular radial (centripetal) and tangential components.
+Given: Particle moves in circle of radius r = 2.0 m with speed v(t) = 3t m/s; find total acceleration at t = 2.0 s.
+Solution:
+  Step 1: At t = 2.0 s, speed is v = 3(2.0) = 6.0 m/s.
+  Step 2: Centripetal acceleration: a_c = v^2 / r = 6.0^2 / 2.0 = 36 / 2 = 18.0 m/s^2 toward center.
+  Step 3: Tangential acceleration: a_t = dv/dt = 3.0 m/s^2 along tangent.
+  Step 4: Total acceleration magnitude: |a| = sqrt(a_c^2 + a_t^2) = sqrt(18^2 + 3^2) = sqrt(333) ~ 18.25 m/s^2.
+Answer: |a| = sqrt(333) m/s^2 (~18.25 m/s^2).',
           },
         ],
       },
