@@ -28,5 +28,10 @@
     "theory": "Parts of speech classify words by grammatical function in a sentence. Active voice places the doer as subject, whereas passive voice emphasizes the action or receiver using an appropriate form of be plus the past participle. Sentence correction tests agreement, parallelism, tense consistency, and modifier placement.",
     "formulas": "Active -> Passive:\nSimple Present: V1/V5 -> am/is/are + V3\nSimple Past: V2 -> was/were + V3\nPresent Continuous: is/am/are + V-ing -> is/am/are + being + V3\nPresent Perfect: has/have + V3 -> has/have + been + V3",
     "shortNotes": "- Singular subjects take singular verbs; watch out for prepositional phrases between subject and verb.\n- Correlative pairs (either...or, neither...nor) match verb number to the nearest subject.\n- Keep items in a series or comparison parallel in grammatical form."
+  },
+  "Complex Conjugates, De Moivre's Theorem & Quadratic Discriminant": {
+    "theory": "A complex number z = x + iy has conjugate z-bar = x - iy and modulus |z| = sqrt(x^2 + y^2). De Moivre's theorem states that for any integer n, (cos(theta) + i*sin(theta))^n = cos(n*theta) + i*sin(n*theta). For a quadratic equation ax^2 + bx + c = 0 (a != 0), the discriminant Delta = b^2 - 4ac determines whether the roots are real and distinct (Delta > 0), real and equal (Delta = 0), or complex conjugates (Delta < 0).",
+    "formulas": "z = r(cos(theta) + i*sin(theta)) ,  r = sqrt(x^2 + y^2) ,  theta = atan2(y, x)\nz * z-bar = |z|^2 = x^2 + y^2\n(cos(theta) + i*sin(theta))^n = cos(n*theta) + i*sin(n*theta)\nDiscriminant: Delta = b^2 - 4ac\nRoots: x = (-b +- sqrt(b^2 - 4ac)) / (2a)\nSum of roots: alpha + beta = -b/a ;  Product: alpha*beta = c/a",
+    "shortNotes": "- |z1 * z2| = |z1||z2| and arg(z1 * z2) = arg(z1) + arg(z2).\n- If a, b, c are real and Delta < 0, complex roots always appear in conjugate pairs.\n- Sum of nth roots of unity is 0 and their product is (-1)^(n-1)."
   }
 }
