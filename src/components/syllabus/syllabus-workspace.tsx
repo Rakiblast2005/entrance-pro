@@ -36,6 +36,20 @@ const STATUS_META: Record<ProgressStatusType, { label: string; color: string }> 
   NEEDS_REVISION: { label: "Needs Revision", color: "bg-amber-500/15 text-amber-400" },
   MASTERED: { label: "Mastered", color: "bg-purple-500/15 text-purple-400" },
 };
+const downloadTopicPdf = (topicTitle: string, theory: string, formulas: string, shortNotes: string) => {
+  const esc = (v: string) => String(v || "").replace(/&/g, "&amp;").replace(new RegExp("<", "g"), "&lt;").replace(new RegExp(">", "g"), "&gt;");
+  const win = window.open("", "_blank", "width=820,height=900");
+  if (!win) return;
+  const h1 = "<h1>" + esc(topicTitle) + "</h1>";
+  const tSec = "<h2>Concept Explanation</h2><div class='notes'>" + esc(theory) + "</div>";
+  const fSec = "<h2>Key Formulas</h2><pre>" + esc(formulas) + "</pre>";
+  const nSec = "<h2>Quick Revision Points</h2><div class='notes'>" + esc(shortNotes) + "</div>";
+  const style = "<style>body{font-family:system-ui,-apple-system,sans-serif;max-width:760px;margin:32px auto;padding:0 20px;color:#111;line-height:1.55}h1{font-size:20px;margin-bottom:4px;border-bottom:2px solid #111;padding-bottom:8px}h2{font-size:14px;margin:20px 0 6px;text-transform:uppercase;letter-spacing:.04em}pre{white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;background:#f6f7f9;padding:12px;border-radius:6px}.notes{white-space:pre-wrap;font-size:13.5px}@media print{body{margin:16px}}</style>";
+  const scr = "<script>window.onload=function(){setTimeout(function(){window.print()},150)};</script>";
+  const html = "<!doctype html><html><head><title>" + esc(topicTitle) + " - Entrance Pro Notes</title>" + style + "</head><body>" + h1 + tSec + fSec + nSec + scr + "</body></html>";
+  win.document.write(html);
+  win.document.close();
+};
 
 export function SyllabusWorkspace({
   examName,
@@ -51,6 +65,7 @@ export function SyllabusWorkspace({
     chapters.forEach((c) => c.topics.forEach((t) => (map[t.id] = t.status)));
     return map;
   });
+
   const [selectedSubject, setSelectedSubject] = useState<string>("ALL");
   const [expandedTopic, setExpandedTopic] = useState<string | null>(
     chapters[0]?.topics[0]?.id ?? null
@@ -226,6 +241,14 @@ export function SyllabusWorkspace({
                           </div>
                         )}
                         <div className="flex flex-wrap items-center justify-end gap-2">
+                          <button
+                            type="button"
+                            onClick={() => downloadTopicPdf(topic.title, theoryText ?? "", formulasText ?? "", shortNotesText ?? "")}
+                            className="inline-flex h-8 items-center rounded-md border bg-card px-3 text-xs font-medium hover:bg-muted"
+                          >
+                            <FileText className="mr-1.5 size-3.5" />
+                            Topic PDF
+                          </button>
                           <a
                             href="/notes/entrance_pro_study_notes.pdf"
                             target="_blank"
