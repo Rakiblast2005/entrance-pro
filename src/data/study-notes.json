@@ -1,0 +1,32 @@
+{
+  "Equations of Motion, Work-Energy Theorem & Gravitational Potential": {
+    "subject": "Physics",
+    "unit": "Unit 1: Mechanics, Thermodynamics & Electromagnetism",
+    "summary": "Equations of Motion (constant acceleration): v = u + at; s = ut + 1/2 at^2; v^2 = u^2 + 2as; s_n = u + a/2(2n - 1). Newtons Laws: F = dp/dt = ma; Impulse J = F*dt = dp. Work-Energy Theorem: W_net = Delta K = 1/2 m(v^2 - u^2). Mechanical energy is conserved when only conservative forces act (K_i + U_i = K_f + U_f). Gravitation: F = Gm1m2/r^2; Gravitational Potential V = -GM/r; Potential Energy U = -GMm/r; Escape velocity v_e = sqrt(2GM/R) = sqrt(2gR)."
+  },
+  "Electrostatics, Ohm's Law, Magnetic Field & Electromagnetic Waves": {
+    "subject": "Physics",
+    "unit": "Unit 1: Mechanics, Thermodynamics & Electromagnetism",
+    "summary": "Electrostatics: F = kq1q2/r^2 (k = 9e9 N*m^2/C^2); E = F/q = kQ/r^2; Electric Potential V = kQ/r; Capacitance C = Q/V; Energy U = 1/2 CV^2. Current Electricity: V = IR; R = rho*L/A; P = VI = I^2R = V^2/R; Series R_eq = R1 + R2; Parallel 1/R_eq = 1/R1 + 1/R2. Magnetism: Lorentz Force F = q(E + v x B); Biot-Savart dB = (mu0/4pi)(I dl sin theta)/r^2; Ampere Law: integral B.dl = mu0*I_enc. EM Waves: c = 1/sqrt(mu0*eps0) = 3e8 m/s; E and B are perpendicular to each other and to wave propagation."
+  },
+  "Snell's Law, Photoelectric Threshold & Semiconductor p-n Junction": {
+    "subject": "Physics",
+    "unit": "Unit 2: Optics, Modern Physics & Semiconductor Devices",
+    "summary": "Optics: Snell Law n1*sin(theta1) = n2*sin(theta2); Critical angle sin(theta_c) = n2/n1; Mirror formula 1/f = 1/v + 1/u; Lens formula 1/f = 1/v - 1/u; Young Double Slit fringe width beta = lambda*D/d. Dual Nature & Photoelectric Effect: Photon energy E = h*nu = hc/lambda; Einstein Equation K_max = h*nu - phi_0 = h(nu - nu_0); Threshold wavelength lambda_0 = hc/phi_0; de Broglie wavelength lambda = h/p = h/mv. Semiconductors: p-n junction conducts in forward bias (p to +, n to -) and blocks in reverse bias; Logic Gates: AND (A.B), OR (A+B), NOT (A bar), NAND (NOT(A.B)), NOR (NOT(A+B)), XOR."
+  },
+  "Stoichiometry, VSEPR/Hybridization, Ionic Equilibrium & Rate Laws": {
+    "subject": "Chemistry",
+    "unit": "Unit 1: Physical, Inorganic & Organic Chemistry",
+    "summary": "Mole Concept & Stoichiometry: n = m/M = N/N_A = V(L at STP)/22.4; Molarity M = n/V(L); Molality m = n/mass of solvent(kg); M1V1 = M2V2. VSEPR & Hybridization: sp (linear, 180 deg), sp2 (trigonal planar, 120 deg), sp3 (tetrahedral, 109.5 deg; NH3 pyramidal 107 deg; H2O bent 104.5 deg), sp3d (trigonal bipyramidal), sp3d2 (octahedral). Ionic Equilibrium: pH = -log[H+]; pOH = -log[OH-]; pH + pOH = 14 at 25 deg C; Henderson-Hasselbalch pH = pKa + log([A-]/[HA]); Ksp for solubility. Chemical Kinetics: Rate = k[A]^m[B]^n; First-order half-life t_1/2 = 0.693/k; Arrhenius k = A*exp(-Ea/RT)."
+  },
+  "Periodic Table, Coordination Compounds, Haloalkanes & Aldehydes/Ketones": {
+    "subject": "Chemistry",
+    "unit": "Unit 1: Physical, Inorganic & Organic Chemistry",
+    "summary": "Periodic Trends: Across a period -> atomic radius decreases, ionization energy & electronegativity increase. Down a group -> atomic radius increases, ionization energy decreases. Coordination Compounds: Central metal + ligands; Coordination number = number of donor atoms; CFT splits d-orbitals into t2g and eg (octahedral); Strong-field ligands (CN-, CO) cause pairing (low spin). Haloalkanes: SN1 (2-step, carbocation intermediate, 3>2>1, polar protic) vs SN2 (1-step, inversion of configuration, 1>2>3, polar aprotic). Aldehydes/Ketones: Nucleophilic addition; Tollens test gives silver mirror for aldehydes; Fehlings test gives red Cu2O precipitate for aliphatic aldehydes; Aldol condensation (with alpha-H), Cannizzaro reaction (no alpha-H)."
+  },
+  "Parts of Speech, Active/Passive Voice & Sentence Correction": {
+    "subject": "English",
+    "unit": "Unit 1: English Language & Comprehension",
+    "summary": "Parts of Speech: Nouns, Pronouns, Verbs, Adjectives, Adverbs, Prepositions, Conjunctions, Interjections. Active to Passive Voice: Simple Present (writes -> is written), Simple Past (wrote -> was written), Present Continuous (is writing -> is being written), Present Perfect (has written -> has been written), Future Simple (will write -> will be written). Sentence Correction Rules: Subject-Verb Agreement (singular subject takes singular verb; subjects joined by either/or agree with the closer noun); Pronoun-Antecedent agreement; Parallelism in lists; Avoid dangling modifiers and tense shifts."
+  }
+}
