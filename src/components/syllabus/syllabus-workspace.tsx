@@ -255,6 +255,63 @@ export function SyllabusWorkspace({
                             Mark Topic Completed
                           </Button>
                         </div>
+                        {previewTopicId === topic.id && (
+                          <div className="mt-3 rounded-lg border border-slate-700/60 bg-white p-5 text-slate-900 shadow-sm">
+                            <div className="mb-3 flex items-center justify-between border-b border-slate-900 pb-2">
+                              <div>
+                                <h3 className="text-base font-bold">{topic.title}</h3>
+                                <p className="text-[11px] text-slate-500">
+                                  Entrance Pro Study Sheet &bull; {new Date().toLocaleDateString()}
+                                </p>
+                              </div>
+                              <div className="flex items-center gap-2">
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    downloadTopicPdf(
+                                      topic.title,
+                                      theoryText ?? "",
+                                      formulasText ?? "",
+                                      shortNotesText ?? ""
+                                    )
+                                  }
+                                  className="rounded border border-slate-300 px-2.5 py-1 text-xs font-medium text-slate-900 hover:bg-slate-100"
+                                >
+                                  Print / Save PDF
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => setPreviewTopicId(null)}
+                                  className="rounded border border-slate-300 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100"
+                                >
+                                  Close
+                                </button>
+                              </div>
+                            </div>
+                            <div className="space-y-4 text-xs leading-relaxed">
+                              <section className="rounded-md border border-slate-200 p-3">
+                                <h4 className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-700">
+                                  Concept Explanation &amp; Key Theory
+                                </h4>
+                                <div className="whitespace-pre-line">{theoryText}</div>
+                              </section>
+                              <section className="rounded-md border border-slate-200 p-3">
+                                <h4 className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-700">
+                                  Core Formulas &amp; Relations
+                                </h4>
+                                <pre className="whitespace-pre-wrap rounded bg-slate-50 p-2.5 font-mono text-[11px]">
+                                  {formulasText}
+                                </pre>
+                              </section>
+                              <section className="rounded-md border border-slate-200 p-3">
+                                <h4 className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-700">
+                                  Worked Problems &amp; High-Yield Revision
+                                </h4>
+                                <div className="whitespace-pre-line">{shortNotesText}</div>
+                              </section>
+                            </div>
+                          </div>
+                        )}
                       </div>
                     );})()}
                   </div>
