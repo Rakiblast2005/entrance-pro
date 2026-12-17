@@ -1,0 +1,168 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Length 3954 >>
+stream
+BT /F2 16 Tf 48 750 Td (ENTRANCE PRO - COMPLETE STUDY NOTES) Tj ET
+BT /F1 11 Tf 48 726 Td (Physics, Chemistry & English - All Syllabus Topics) Tj ET
+BT /F2 12 Tf 48 704 Td (Equations of Motion, Work-Energy Theorem & Gravitational Potential) Tj ET
+BT /F2 10 Tf 56 686 Td (Concept Explanation:) Tj ET
+BT /F1 10 Tf 64 672 Td (Kinematics under uniform acceleration relates displacement, velocity, time, and) Tj ET
+BT /F1 10 Tf 64 659 Td (acceleration along a straight line. Newtons second law links net force to rate of) Tj ET
+BT /F1 10 Tf 64 646 Td (change of momentum, while the work-energy theorem connects net work done to change) Tj ET
+BT /F1 10 Tf 64 633 Td (in kinetic energy. Gravitational potential energy is negative for bound systems) Tj ET
+BT /F1 10 Tf 64 620 Td (and reaches zero at infinite separation.) Tj ET
+BT /F2 10 Tf 56 607 Td (Key Formulas:) Tj ET
+BT /F3 9.5 Tf 64 592 Td (v = u + at) Tj ET
+BT /F3 9.5 Tf 64 579 Td (s = ut + 1/2 at^2) Tj ET
+BT /F3 9.5 Tf 64 566 Td (v^2 = u^2 + 2as) Tj ET
+BT /F3 9.5 Tf 64 553 Td (s_n = u + \(a/2\)\(2n - 1\)) Tj ET
+BT /F3 9.5 Tf 64 540 Td (W_net = Delta K = 1/2 m\(v^2 - u^2\)) Tj ET
+BT /F3 9.5 Tf 64 527 Td (U = -GMm/r , V = -GM/r , v_e = sqrt\(2GM/R\)) Tj ET
+BT /F2 10 Tf 56 514 Td (Quick Revision Points:) Tj ET
+BT /F1 10 Tf 64 499 Td (- Use constant-acceleration equations only when acceleration is uniform.) Tj ET
+BT /F1 10 Tf 64 486 Td (- Mechanical energy is conserved when non-conservative work is zero.) Tj ET
+BT /F1 10 Tf 64 473 Td (- Escape speed is independent of the mass of the launched object.) Tj ET
+BT /F2 12 Tf 48 450 Td (Electrostatics, Ohm's Law, Magnetic Field & Electromagnetic Waves) Tj ET
+BT /F2 10 Tf 56 432 Td (Concept Explanation:) Tj ET
+BT /F1 10 Tf 64 418 Td (Coulombs law governs force between stationary point charges, while electric field) Tj ET
+BT /F1 10 Tf 64 405 Td (and potential describe the force per unit charge and work per unit charge. Steady) Tj ET
+BT /F1 10 Tf 64 392 Td (current follows Ohms law in ohmic conductors, and moving charges or currents) Tj ET
+BT /F1 10 Tf 64 379 Td (produce magnetic fields. Time-varying fields couple to form transverse) Tj ET
+BT /F1 10 Tf 64 366 Td (electromagnetic waves traveling at c in vacuum.) Tj ET
+BT /F2 10 Tf 56 353 Td (Key Formulas:) Tj ET
+BT /F3 9.5 Tf 64 338 Td (F = k|q1 q2|/r^2 , E = kQ/r^2 , V = kQ/r) Tj ET
+BT /F3 9.5 Tf 64 325 Td (C = Q/V , U = 1/2 CV^2) Tj ET
+BT /F3 9.5 Tf 64 312 Td (V = IR , R = rho*L/A , P = VI = I^2R = V^2/R) Tj ET
+BT /F3 9.5 Tf 64 299 Td (F = q\(E + v x B\) , c = 1/sqrt\(mu0*eps0\)) Tj ET
+BT /F2 10 Tf 56 286 Td (Quick Revision Points:) Tj ET
+BT /F1 10 Tf 64 271 Td (- Equivalent resistance in series adds directly; in parallel, reciprocals add.) Tj ET
+BT /F1 10 Tf 64 258 Td (- Magnetic force does zero work on a moving charge because it is perpendicular to) Tj ET
+BT /F1 10 Tf 64 245 Td (velocity.) Tj ET
+BT /F1 10 Tf 64 232 Td (- In EM waves, E, B, and propagation direction are mutually perpendicular.) Tj ET
+BT /F2 12 Tf 48 209 Td (Snell's Law, Photoelectric Threshold & Semiconductor p-n Junction) Tj ET
+BT /F2 10 Tf 56 191 Td (Concept Explanation:) Tj ET
+BT /F1 10 Tf 64 177 Td (Refraction bends light across media according to Snells law, with total internal) Tj ET
+BT /F1 10 Tf 64 164 Td (reflection occurring above the critical angle when moving from denser to rarer) Tj ET
+BT /F1 10 Tf 64 151 Td (medium. In the photoelectric effect, light above threshold frequency ejects) Tj ET
+BT /F1 10 Tf 64 138 Td (electrons instantaneously with maximum kinetic energy linear in frequency. A p-n) Tj ET
+BT /F1 10 Tf 64 125 Td (junction acts as a rectifier: forward bias narrows the depletion layer while) Tj ET
+BT /F1 10 Tf 64 112 Td (reverse bias widens it.) Tj ET
+BT /F2 10 Tf 56 99 Td (Key Formulas:) Tj ET
+BT /F3 9.5 Tf 64 84 Td (n1 sin\(theta1\) = n2 sin\(theta2\) , sin\(theta_c\) = n2/n1) Tj ET
+BT /F3 9.5 Tf 64 71 Td (1/f = 1/v + 1/u \(mirror\) , 1/f = 1/v - 1/u \(lens\)) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Length 4191 >>
+stream
+BT /F3 9.5 Tf 64 750 Td (K_max = h*nu - phi_0 , lambda_0 = hc/phi_0 , lambda = h/p) Tj ET
+BT /F2 10 Tf 56 737 Td (Quick Revision Points:) Tj ET
+BT /F1 10 Tf 64 722 Td (- Below threshold frequency \(nu < nu_0\), no photoelectrons are emitted regardless) Tj ET
+BT /F1 10 Tf 64 709 Td (of intensity.) Tj ET
+BT /F1 10 Tf 64 696 Td (- Higher light intensity at fixed frequency above threshold increases) Tj ET
+BT /F1 10 Tf 64 683 Td (photocurrent, not K_max.) Tj ET
+BT /F1 10 Tf 64 670 Td (- Forward bias connects p to positive and n to negative terminal.) Tj ET
+BT /F2 12 Tf 48 647 Td (Stoichiometry, VSEPR/Hybridization, Ionic Equilibrium & Rate Laws) Tj ET
+BT /F2 10 Tf 56 629 Td (Concept Explanation:) Tj ET
+BT /F1 10 Tf 64 615 Td (Stoichiometry uses molar relationships and conservation of mass to track limiting) Tj ET
+BT /F1 10 Tf 64 602 Td (reagents and solution concentrations. VSEPR theory predicts molecular geometry) Tj ET
+BT /F1 10 Tf 64 589 Td (from electron-pair repulsions around the central atom. Ionic equilibrium covers) Tj ET
+BT /F1 10 Tf 64 576 Td (pH, buffers, and sparingly soluble salts \(Ksp\), while chemical kinetics determines) Tj ET
+BT /F1 10 Tf 64 563 Td (reaction order, rate constants, and activation energy.) Tj ET
+BT /F2 10 Tf 56 550 Td (Key Formulas:) Tj ET
+BT /F3 9.5 Tf 64 535 Td (n = m/M = N/N_A = V_STP/22.4) Tj ET
+BT /F3 9.5 Tf 64 522 Td (M = n/V_L , m = n/kg_solvent , M1V1 = M2V2) Tj ET
+BT /F3 9.5 Tf 64 509 Td (pH = -log[H+] , pH = pKa + log\([A-]/[HA]\)) Tj ET
+BT /F3 9.5 Tf 64 496 Td (k = A*exp\(-Ea/RT\) , t_1/2\(1st order\) = 0.693/k) Tj ET
+BT /F2 10 Tf 56 483 Td (Quick Revision Points:) Tj ET
+BT /F1 10 Tf 64 468 Td (- Limiting reagent decides maximum theoretical product yield.) Tj ET
+BT /F1 10 Tf 64 455 Td (- Lone pairs exert stronger repulsion than bonding pairs \(lone-lone > lone-bond >) Tj ET
+BT /F1 10 Tf 64 442 Td (bond-bond\).) Tj ET
+BT /F1 10 Tf 64 429 Td (- First-order half-life is independent of initial concentration.) Tj ET
+BT /F2 12 Tf 48 406 Td (Periodic Table, Coordination Compounds, Haloalkanes & Aldehydes/Ketones) Tj ET
+BT /F2 10 Tf 56 388 Td (Concept Explanation:) Tj ET
+BT /F1 10 Tf 64 374 Td (Periodic properties vary systematically across periods and down groups due to) Tj ET
+BT /F1 10 Tf 64 361 Td (effective nuclear charge and shielding. Coordination complexes feature a central) Tj ET
+BT /F1 10 Tf 64 348 Td (metal ion bonded to ligands, with crystal field splitting governing color and) Tj ET
+BT /F1 10 Tf 64 335 Td (magnetic behavior. Haloalkanes undergo SN1 or SN2 substitution depending on) Tj ET
+BT /F1 10 Tf 64 322 Td (substrate structure and solvent, while carbonyl compounds undergo nucleophilic) Tj ET
+BT /F1 10 Tf 64 309 Td (addition and characteristic oxidation/condensation reactions.) Tj ET
+BT /F2 10 Tf 56 296 Td (Key Formulas:) Tj ET
+BT /F3 9.5 Tf 64 281 Td (Atomic radius: decreases across period, increases down group) Tj ET
+BT /F3 9.5 Tf 64 268 Td (SN1 rate = k[RX] \(2-step, carbocation\) ; SN2 rate = k[RX][Nu-] \(1-step, backside) Tj ET
+BT /F3 9.5 Tf 64 255 Td (attack\)) Tj ET
+BT /F3 9.5 Tf 64 242 Td (Tollens test: RCHO -> Ag mirror ; Aldol requires alpha-H) Tj ET
+BT /F2 10 Tf 56 229 Td (Quick Revision Points:) Tj ET
+BT /F1 10 Tf 64 214 Td (- SN2 favors primary substrates and polar aprotic solvents with inversion of) Tj ET
+BT /F1 10 Tf 64 201 Td (configuration.) Tj ET
+BT /F1 10 Tf 64 188 Td (- SN1 favors tertiary carbocations and polar protic solvents.) Tj ET
+BT /F1 10 Tf 64 175 Td (- Formaldehyde and benzaldehyde \(no alpha-H\) undergo Cannizzaro with strong base.) Tj ET
+BT /F2 12 Tf 48 152 Td (Parts of Speech, Active/Passive Voice & Sentence Correction) Tj ET
+BT /F2 10 Tf 56 134 Td (Concept Explanation:) Tj ET
+BT /F1 10 Tf 64 120 Td (Parts of speech classify words by grammatical function in a sentence. Active voice) Tj ET
+BT /F1 10 Tf 64 107 Td (places the doer as subject, whereas passive voice emphasizes the action or) Tj ET
+BT /F1 10 Tf 64 94 Td (receiver using an appropriate form of be plus the past participle. Sentence) Tj ET
+BT /F1 10 Tf 64 81 Td (correction tests agreement, parallelism, tense consistency, and modifier) Tj ET
+BT /F1 10 Tf 64 68 Td (placement.) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 889 >>
+stream
+BT /F2 10 Tf 56 750 Td (Key Formulas:) Tj ET
+BT /F3 9.5 Tf 64 735 Td (Active -> Passive:) Tj ET
+BT /F3 9.5 Tf 64 722 Td (Simple Present: V1/V5 -> am/is/are + V3) Tj ET
+BT /F3 9.5 Tf 64 709 Td (Simple Past: V2 -> was/were + V3) Tj ET
+BT /F3 9.5 Tf 64 696 Td (Present Continuous: is/am/are + V-ing -> is/am/are + being + V3) Tj ET
+BT /F3 9.5 Tf 64 683 Td (Present Perfect: has/have + V3 -> has/have + been + V3) Tj ET
+BT /F2 10 Tf 56 670 Td (Quick Revision Points:) Tj ET
+BT /F1 10 Tf 64 655 Td (- Singular subjects take singular verbs; watch out for prepositional phrases) Tj ET
+BT /F1 10 Tf 64 642 Td (between subject and verb.) Tj ET
+BT /F1 10 Tf 64 629 Td (- Correlative pairs \(either...or, neither...nor\) match verb number to the nearest) Tj ET
+BT /F1 10 Tf 64 616 Td (subject.) Tj ET
+BT /F1 10 Tf 64 603 Td (- Keep items in a series or comparison parallel in grammatical form.) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 8 0 R >>
+endobj
+5 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R 9 0 R] /Count 3 >>
+endobj
+4 0 obj
+<< /Type /Catalog /Pages 5 0 R >>
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000009 00000 n 
+0000000079 00000 n 
+0000000154 00000 n 
+0000000222 00000 n 
+0000004228 00000 n 
+0000004374 00000 n 
+0000008617 00000 n 
+0000008763 00000 n 
+0000009703 00000 n 
+0000009849 00000 n 
+0000009918 00000 n 
+trailer
+<< /Size 12 /Root 4 0 R >>
+startxref
+9967
+%%EOF

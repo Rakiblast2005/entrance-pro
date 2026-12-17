@@ -225,7 +225,16 @@ export function SyllabusWorkspace({
                             </pre>
                           </div>
                         )}
-                        <div className="flex justify-end">
+                        <div className="flex flex-wrap items-center justify-end gap-2">
+                          <a
+                            href="/notes/entrance_pro_study_notes.pdf"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex h-8 items-center rounded-md border bg-card px-3 text-xs font-medium hover:bg-muted"
+                          >
+                            <FileText className="mr-1.5 size-3.5" />
+                            Full Study Notes (PDF)
+                          </a>
                           <Button
                             size="sm"
                             onClick={() => updateStatus(topic.id, "COMPLETED")}
