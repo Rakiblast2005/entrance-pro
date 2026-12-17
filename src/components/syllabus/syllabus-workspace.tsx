@@ -36,20 +36,8 @@ const STATUS_META: Record<ProgressStatusType, { label: string; color: string }> 
   NEEDS_REVISION: { label: "Needs Revision", color: "bg-amber-500/15 text-amber-400" },
   MASTERED: { label: "Mastered", color: "bg-purple-500/15 text-purple-400" },
 };
-const downloadTopicPdf = (topicTitle: string, theory: string, formulas: string, shortNotes: string) => {
-  const esc = (v: string) => String(v || '').split('&').join('&amp;').split('<').join('&lt;').split('>').join('&gt;');
-  const win = window.open('', '_blank', 'width=880,height=960');
-  if (!win) return;
-  const meta = "<p class=\'meta\'>Entrance Pro Study Sheet &bull; " + esc(new Date().toLocaleDateString()) + "</p>";
-  const h1 = "<h1>" + esc(topicTitle) + "</h1>" + meta;
-  const tSec = "<section class=\'card\'><h2>Concept Explanation &amp; Key Theory</h2><div class=\'notes\'>" + esc(theory) + "</div></section>";
-  const fSec = "<section class=\'card\'><h2>Core Formulas &amp; Relations</h2><pre class=\'formulas\'>" + esc(formulas) + "</pre></section>";
-  const nSec = "<section class=\'card\'><h2>High-Yield Revision &amp; Exam Traps</h2><div class=\'notes\'>" + esc(shortNotes) + "</div></section>";
-  const style = "<style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:820px;margin:28px auto;padding:0 22px;color:#0f172a;line-height:1.6;background:#fff}h1{font-size:21px;margin:0 0 4px;line-height:1.3}.meta{font-size:12px;color:#64748b;margin:0 0 18px;padding-bottom:10px;border-bottom:2px solid #0f172a}.card{margin-bottom:18px;padding:14px 16px;border:1px solid #e2e8f0;border-radius:8px;break-inside:avoid}h2{font-size:13px;margin:0 0 8px;text-transform:uppercase;letter-spacing:.05em;color:#1e293b;border-bottom:1px solid #f1f5f9;padding-bottom:4px}pre.formulas{white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;background:#f8fafc;border:1px solid #e2e8f0;padding:12px;border-radius:6px;margin:0;line-height:1.55}div.notes{white-space:pre-line;font-size:13.5px;line-height:1.62}@media print{body{margin:12px;padding:0}.card{break-inside:avoid}}</style>";
-  const scr = "<script>window.onload=function(){setTimeout(function(){window.print()},150)};</script>";
-  const html = "<!doctype html><html><head><title>" + esc(topicTitle) + " - Entrance Pro Notes</title>" + style + "</head><body>" + h1 + tSec + fSec + nSec + scr + "</body></html>";
-  win.document.write(html);
-  win.document.close();
+const downloadTopicPdf = (_topicTitle: string, _theory: string, _formulas: string, _shortNotes: string) => {
+  window.print();
 };
 
 export function SyllabusWorkspace({
@@ -253,8 +241,6 @@ export function SyllabusWorkspace({
                           </button>
                           <a
                             href="/notes/entrance_pro_study_notes.pdf"
-                            target="_blank"
-                            rel="noopener noreferrer"
                             className="inline-flex h-8 items-center rounded-md border bg-card px-3 text-xs font-medium hover:bg-muted"
                           >
                             <FileText className="mr-1.5 size-3.5" />
