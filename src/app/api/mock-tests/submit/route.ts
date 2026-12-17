@@ -3,6 +3,8 @@ import { z } from "zod";
 import { db } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth/session";
 
+const uuidSchema = z.string().uuid();
+
 const SubmitSchema = z.object({
   attemptId: z.string().uuid(),
   answers: z.record(
@@ -31,6 +33,7 @@ export async function POST(req: Request) {
       mockTest: {
         include: {
           questions: {
+            orderBy: { position: "asc" },
             include: { question: { include: { subject: true } } },
           },
         },
@@ -44,6 +47,17 @@ export async function POST(req: Request) {
   if (attempt.status !== "IN_PROGRESS") {
     return NextResponse.json({ attemptId: attempt.id, alreadySubmitted: true });
   }
+
+  const baseQuestions = attempt.mockTest.questions.map((link) => link.question);
+  const baseIds = new Set(baseQuestions.map((q) => q.id));
+  const extraIds = Object.keys(parsed.data.answers).filter((id) => !baseIds.has(id) && uuidSchema.safeParse(id).success);
+  const extraQuestions = extraIds.length > 0
+    ? await db.question.findMany({ where: { id: { in: extraIds } }, include: { subject: true } })
+    : [];
+  const questionsToGrade = [...baseQuestions, ...extraQuestions];
+  const computedMaxScore = extraQuestions.length > 0
+    ? questionsToGrade.reduce((sum, q) => sum + q.marks, 0)
+    : attempt.mockTest.totalMarks;
 
   const qSecondsMap = parsed.data.questionSeconds ?? {};
   let totalScore = 0;
@@ -61,8 +75,7 @@ export async function POST(req: Request) {
   > = {};
 
   await db.$transaction(async (tx) => {
-    for (const link of attempt.mockTest.questions) {
-      const q = link.question;
+    for (const q of questionsToGrade) {
       const incoming = parsed.data.answers[q.id];
       const selected = incoming?.selected ?? null;
       const subName = q.subject.name;
@@ -132,7 +145,7 @@ export async function POST(req: Request) {
 
     const summaryPayload = {
       totalScore,
-      maxScore: attempt.mockTest.totalMarks,
+      maxScore: computedMaxScore,
       correctCount,
       incorrectCount,
       unattemptedCount,
