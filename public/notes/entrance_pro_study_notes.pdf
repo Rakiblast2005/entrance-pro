@@ -9,165 +9,853 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Courier >>
 endobj
 4 0 obj
-<< /Length 3662 >>
+<< /Length 3874 >>
 stream
-BT /F2 16 Tf 48 740 Td (ENTRANCE PRO - COMPLETE STUDY NOTES) Tj ET
-BT /F1 11 Tf 48 716 Td (Physics, Chemistry, Mathematics & English - Syllabus Notes) Tj ET
-BT /F2 12 Tf 48 694 Td (Equations of Motion, Work-Energy Theorem & Gravitational Potential) Tj ET
-BT /F2 10 Tf 56 676 Td (Concept Explanation:) Tj ET
-BT /F1 10 Tf 64 662 Td (Kinematics under uniform acceleration relates displacement, velocity, time,) Tj ET
-BT /F1 10 Tf 64 648 Td (and acceleration along a straight line. Newtons second law links net force to) Tj ET
-BT /F1 10 Tf 64 634 Td (rate of change of momentum, while the work-energy theorem connects net work) Tj ET
-BT /F1 10 Tf 64 620 Td (done to change in kinetic energy. Gravitational potential energy is negative) Tj ET
-BT /F1 10 Tf 64 606 Td (for bound systems and reaches zero at infinite separation.) Tj ET
-BT /F2 10 Tf 56 592 Td (Key Formulas:) Tj ET
-BT /F3 9.5 Tf 64 577 Td (v = u + at) Tj ET
-BT /F3 9.5 Tf 64 563 Td (s = ut + 1/2 at^2) Tj ET
-BT /F3 9.5 Tf 64 549 Td (v^2 = u^2 + 2as) Tj ET
-BT /F3 9.5 Tf 64 535 Td (s_n = u + \(a/2\)\(2n - 1\)) Tj ET
-BT /F3 9.5 Tf 64 521 Td (W_net = Delta K = 1/2 m\(v^2 - u^2\)) Tj ET
-BT /F3 9.5 Tf 64 507 Td (U = -GMm/r , V = -GM/r , v_e = sqrt\(2GM/R\)) Tj ET
-BT /F2 10 Tf 56 493 Td (Quick Revision Points:) Tj ET
-BT /F1 10 Tf 64 478 Td (- Use constant-acceleration equations only when acceleration is uniform.) Tj ET
-BT /F1 10 Tf 64 464 Td (- Mechanical energy is conserved when non-conservative work is zero.) Tj ET
-BT /F1 10 Tf 64 450 Td (- Escape speed is independent of the mass of the launched object.) Tj ET
-BT /F2 12 Tf 48 424 Td (Electrostatics, Ohm's Law, Magnetic Field & Electromagnetic Waves) Tj ET
-BT /F2 10 Tf 56 406 Td (Concept Explanation:) Tj ET
-BT /F1 10 Tf 64 392 Td (Coulombs law governs force between stationary point charges, while electric) Tj ET
-BT /F1 10 Tf 64 378 Td (field and potential describe the force per unit charge and work per unit) Tj ET
-BT /F1 10 Tf 64 364 Td (charge. Steady current follows Ohms law in ohmic conductors, and moving) Tj ET
-BT /F1 10 Tf 64 350 Td (charges or currents produce magnetic fields. Time-varying fields couple to) Tj ET
-BT /F1 10 Tf 64 336 Td (form transverse electromagnetic waves traveling at c in vacuum.) Tj ET
-BT /F2 10 Tf 56 322 Td (Key Formulas:) Tj ET
-BT /F3 9.5 Tf 64 307 Td (F = k|q1 q2|/r^2 , E = kQ/r^2 , V = kQ/r) Tj ET
-BT /F3 9.5 Tf 64 293 Td (C = Q/V , U = 1/2 CV^2) Tj ET
-BT /F3 9.5 Tf 64 279 Td (V = IR , R = rho*L/A , P = VI = I^2R = V^2/R) Tj ET
-BT /F3 9.5 Tf 64 265 Td (F = q\(E + v x B\) , c = 1/sqrt\(mu0*eps0\)) Tj ET
-BT /F2 10 Tf 56 251 Td (Quick Revision Points:) Tj ET
-BT /F1 10 Tf 64 236 Td (- Equivalent resistance in series adds directly; in parallel, reciprocals add.) Tj ET
-BT /F1 10 Tf 64 222 Td (- Magnetic force does zero work on a moving charge because it is perpendicular) Tj ET
-BT /F1 10 Tf 64 208 Td (to velocity.) Tj ET
-BT /F1 10 Tf 64 194 Td (- In EM waves, E, B, and propagation direction are mutually perpendicular.) Tj ET
-BT /F2 12 Tf 48 168 Td (Snell's Law, Photoelectric Threshold & Semiconductor p-n Junction) Tj ET
-BT /F2 10 Tf 56 150 Td (Concept Explanation:) Tj ET
-BT /F1 10 Tf 64 136 Td (Refraction bends light across media according to Snells law, with total) Tj ET
-BT /F1 10 Tf 64 122 Td (internal reflection occurring above the critical angle when moving from denser) Tj ET
-BT /F1 10 Tf 64 108 Td (to rarer medium. In the photoelectric effect, light above threshold frequency) Tj ET
-BT /F1 10 Tf 64 94 Td (ejects electrons instantaneously with maximum kinetic energy linear in) Tj ET
-BT /F1 10 Tf 64 80 Td (frequency. A p-n junction acts as a rectifier: forward bias narrows the) Tj ET
+BT
+/F1 10 Tf
+48 735 Td
+14 TL
+ET
+BT
+/F2 16 Tf
+48 735 Td
+24 TL
+(ENTRANCE PRO - COMPLETE STUDY NOTES) Tj
+ET
+BT
+/F1 11 Tf
+48 711 Td
+22 TL
+(Physics, Chemistry, Mathematics & English Syllabus Notes) Tj
+ET
+BT
+/F2 12 Tf
+48 689 Td
+18 TL
+(Equations of Motion, Work-Energy Theorem & Gravitational Potential) Tj
+ET
+BT
+/F2 10 Tf
+56 671 Td
+14 TL
+(Concept Explanation:) Tj
+ET
+BT
+/F1 10 Tf
+64 657 Td
+14 TL
+(Kinematics under uniform acceleration relates displacement, velocity, time,) Tj
+ET
+BT
+/F1 10 Tf
+64 643 Td
+14 TL
+(and acceleration along a straight line. Newtons second law links net force) Tj
+ET
+BT
+/F1 10 Tf
+64 629 Td
+14 TL
+(to rate of change of momentum, while the work-energy theorem connects net) Tj
+ET
+BT
+/F1 10 Tf
+64 615 Td
+14 TL
+(work done to change in kinetic energy. Gravitational potential energy is) Tj
+ET
+BT
+/F1 10 Tf
+64 601 Td
+14 TL
+(negative for bound systems and reaches zero at infinite separation.) Tj
+ET
+BT
+/F2 10 Tf
+56 587 Td
+15 TL
+(Key Formulas:) Tj
+ET
+BT
+/F3 9.5 Tf
+64 572 Td
+14 TL
+(v = u + at) Tj
+ET
+BT
+/F3 9.5 Tf
+64 558 Td
+14 TL
+(s = ut + 1/2 at^2) Tj
+ET
+BT
+/F3 9.5 Tf
+64 544 Td
+14 TL
+(v^2 = u^2 + 2as) Tj
+ET
+BT
+/F3 9.5 Tf
+64 530 Td
+14 TL
+(s_n = u + \(a/2\)\(2n - 1\)) Tj
+ET
+BT
+/F3 9.5 Tf
+64 516 Td
+14 TL
+(W_net = Delta K = 1/2 m\(v^2 - u^2\)) Tj
+ET
+BT
+/F3 9.5 Tf
+64 502 Td
+14 TL
+(U = -GMm/r , V = -GM/r , v_e = sqrt\(2GM/R\)) Tj
+ET
+BT
+/F2 10 Tf
+56 488 Td
+15 TL
+(Quick Revision Points:) Tj
+ET
+BT
+/F1 10 Tf
+64 473 Td
+14 TL
+(- Use constant-acceleration equations only when acceleration is uniform.) Tj
+ET
+BT
+/F1 10 Tf
+64 459 Td
+14 TL
+(- Mechanical energy is conserved when non-conservative work is zero.) Tj
+ET
+BT
+/F1 10 Tf
+64 445 Td
+14 TL
+(- Escape speed is independent of the mass of the launched object.) Tj
+ET
+BT
+/F2 12 Tf
+48 421 Td
+18 TL
+(Electrostatics, Ohm's Law, Magnetic Field & Electromagnetic Waves) Tj
+ET
+BT
+/F2 10 Tf
+56 403 Td
+14 TL
+(Concept Explanation:) Tj
+ET
+BT
+/F1 10 Tf
+64 389 Td
+14 TL
+(Coulombs law governs force between stationary point charges, while electric) Tj
+ET
+BT
+/F1 10 Tf
+64 375 Td
+14 TL
+(field and potential describe the force per unit charge and work per unit) Tj
+ET
+BT
+/F1 10 Tf
+64 361 Td
+14 TL
+(charge. Steady current follows Ohms law in ohmic conductors, and moving) Tj
+ET
+BT
+/F1 10 Tf
+64 347 Td
+14 TL
+(charges or currents produce magnetic fields. Time-varying fields couple to) Tj
+ET
+BT
+/F1 10 Tf
+64 333 Td
+14 TL
+(form transverse electromagnetic waves traveling at c in vacuum.) Tj
+ET
+BT
+/F2 10 Tf
+56 319 Td
+15 TL
+(Key Formulas:) Tj
+ET
+BT
+/F3 9.5 Tf
+64 304 Td
+14 TL
+(F = k|q1 q2|/r^2 , E = kQ/r^2 , V = kQ/r) Tj
+ET
+BT
+/F3 9.5 Tf
+64 290 Td
+14 TL
+(C = Q/V , U = 1/2 CV^2) Tj
+ET
+BT
+/F3 9.5 Tf
+64 276 Td
+14 TL
+(V = IR , R = rho*L/A , P = VI = I^2R = V^2/R) Tj
+ET
+BT
+/F3 9.5 Tf
+64 262 Td
+14 TL
+(F = q\(E + v x B\) , c = 1/sqrt\(mu0*eps0\)) Tj
+ET
+BT
+/F2 10 Tf
+56 248 Td
+15 TL
+(Quick Revision Points:) Tj
+ET
+BT
+/F1 10 Tf
+64 233 Td
+14 TL
+(- Equivalent resistance in series adds directly; in parallel, reciprocals) Tj
+ET
+BT
+/F1 10 Tf
+64 219 Td
+14 TL
+(add.) Tj
+ET
+BT
+/F1 10 Tf
+64 205 Td
+14 TL
+(- Magnetic force does zero work on a moving charge because it is) Tj
+ET
+BT
+/F1 10 Tf
+64 191 Td
+14 TL
+(perpendicular to velocity.) Tj
+ET
+BT
+/F1 10 Tf
+64 177 Td
+14 TL
+(- In EM waves, E, B, and propagation direction are mutually perpendicular.) Tj
+ET
+BT
+/F2 12 Tf
+48 153 Td
+18 TL
+(Snell's Law, Photoelectric Threshold & Semiconductor p-n Junction) Tj
+ET
+BT
+/F2 10 Tf
+56 135 Td
+14 TL
+(Concept Explanation:) Tj
+ET
+BT
+/F1 10 Tf
+64 121 Td
+14 TL
+(Refraction bends light across media according to Snells law, with total) Tj
+ET
+BT
+/F1 10 Tf
+64 107 Td
+14 TL
+(internal reflection occurring above the critical angle when moving from) Tj
+ET
+BT
+/F1 10 Tf
+64 93 Td
+14 TL
+(denser to rarer medium. In the photoelectric effect, light above threshold) Tj
+ET
+BT
+/F1 10 Tf
+64 79 Td
+14 TL
+(frequency ejects electrons instantaneously with maximum kinetic energy) Tj
+ET
 endstream
 endobj
 5 0 obj
-<< /Type /Page /Parent 5 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 4 0 R >>
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 4 0 R >>
 endobj
 6 0 obj
-<< /Length 3701 >>
+<< /Length 4106 >>
 stream
-BT /F1 10 Tf 64 740 Td (depletion layer while reverse bias widens it.) Tj ET
-BT /F2 10 Tf 56 726 Td (Key Formulas:) Tj ET
-BT /F3 9.5 Tf 64 711 Td (n1 sin\(theta1\) = n2 sin\(theta2\) , sin\(theta_c\) = n2/n1) Tj ET
-BT /F3 9.5 Tf 64 697 Td (1/f = 1/v + 1/u \(mirror\) , 1/f = 1/v - 1/u \(lens\)) Tj ET
-BT /F3 9.5 Tf 64 683 Td (K_max = h*nu - phi_0 , lambda_0 = hc/phi_0 , lambda = h/p) Tj ET
-BT /F2 10 Tf 56 669 Td (Quick Revision Points:) Tj ET
-BT /F1 10 Tf 64 654 Td (- Below threshold frequency \(nu < nu_0\), no photoelectrons are emitted) Tj ET
-BT /F1 10 Tf 64 640 Td (regardless of intensity.) Tj ET
-BT /F1 10 Tf 64 626 Td (- Higher light intensity at fixed frequency above threshold increases) Tj ET
-BT /F1 10 Tf 64 612 Td (photocurrent, not K_max.) Tj ET
-BT /F1 10 Tf 64 598 Td (- Forward bias connects p to positive and n to negative terminal.) Tj ET
-BT /F2 12 Tf 48 572 Td (Stoichiometry, VSEPR/Hybridization, Ionic Equilibrium & Rate Laws) Tj ET
-BT /F2 10 Tf 56 554 Td (Concept Explanation:) Tj ET
-BT /F1 10 Tf 64 540 Td (Stoichiometry uses molar relationships and conservation of mass to track) Tj ET
-BT /F1 10 Tf 64 526 Td (limiting reagents and solution concentrations. VSEPR theory predicts molecular) Tj ET
-BT /F1 10 Tf 64 512 Td (geometry from electron-pair repulsions around the central atom. Ionic) Tj ET
-BT /F1 10 Tf 64 498 Td (equilibrium covers pH, buffers, and sparingly soluble salts \(Ksp\), while) Tj ET
-BT /F1 10 Tf 64 484 Td (chemical kinetics determines reaction order, rate constants, and activation) Tj ET
-BT /F1 10 Tf 64 470 Td (energy.) Tj ET
-BT /F2 10 Tf 56 456 Td (Key Formulas:) Tj ET
-BT /F3 9.5 Tf 64 441 Td (n = m/M = N/N_A = V_STP/22.4) Tj ET
-BT /F3 9.5 Tf 64 427 Td (M = n/V_L , m = n/kg_solvent , M1V1 = M2V2) Tj ET
-BT /F3 9.5 Tf 64 413 Td (pH = -log[H+] , pH = pKa + log\([A-]/[HA]\)) Tj ET
-BT /F3 9.5 Tf 64 399 Td (k = A*exp\(-Ea/RT\) , t_1/2\(1st order\) = 0.693/k) Tj ET
-BT /F2 10 Tf 56 385 Td (Quick Revision Points:) Tj ET
-BT /F1 10 Tf 64 370 Td (- Limiting reagent decides maximum theoretical product yield.) Tj ET
-BT /F1 10 Tf 64 356 Td (- Lone pairs exert stronger repulsion than bonding pairs \(lone-lone >) Tj ET
-BT /F1 10 Tf 64 342 Td (lone-bond > bond-bond\).) Tj ET
-BT /F1 10 Tf 64 328 Td (- First-order half-life is independent of initial concentration.) Tj ET
-BT /F2 12 Tf 48 302 Td (Periodic Table, Coordination Compounds, Haloalkanes & Aldehydes/Ketones) Tj ET
-BT /F2 10 Tf 56 284 Td (Concept Explanation:) Tj ET
-BT /F1 10 Tf 64 270 Td (Periodic properties vary systematically across periods and down groups due to) Tj ET
-BT /F1 10 Tf 64 256 Td (effective nuclear charge and shielding. Coordination complexes feature a) Tj ET
-BT /F1 10 Tf 64 242 Td (central metal ion bonded to ligands, with crystal field splitting governing) Tj ET
-BT /F1 10 Tf 64 228 Td (color and magnetic behavior. Haloalkanes undergo SN1 or SN2 substitution) Tj ET
-BT /F1 10 Tf 64 214 Td (depending on substrate structure and solvent, while carbonyl compounds undergo) Tj ET
-BT /F1 10 Tf 64 200 Td (nucleophilic addition and characteristic oxidation/condensation reactions.) Tj ET
-BT /F2 10 Tf 56 186 Td (Key Formulas:) Tj ET
-BT /F3 9.5 Tf 64 171 Td (Atomic radius: decreases across period, increases down group) Tj ET
-BT /F3 9.5 Tf 64 157 Td (SN1 rate = k[RX] \(2-step, carbocation\) ; SN2 rate = k[RX][Nu-] \(1-step,) Tj ET
-BT /F3 9.5 Tf 64 143 Td (backside attack\)) Tj ET
-BT /F3 9.5 Tf 64 129 Td (Tollens test: RCHO -> Ag mirror ; Aldol requires alpha-H) Tj ET
-BT /F2 10 Tf 56 115 Td (Quick Revision Points:) Tj ET
-BT /F1 10 Tf 64 100 Td (- SN2 favors primary substrates and polar aprotic solvents with inversion of) Tj ET
-BT /F1 10 Tf 64 86 Td (configuration.) Tj ET
+BT
+/F1 10 Tf
+48 735 Td
+14 TL
+ET
+BT
+/F1 10 Tf
+64 735 Td
+14 TL
+(linear in frequency. A p-n junction acts as a rectifier: forward bias) Tj
+ET
+BT
+/F1 10 Tf
+64 721 Td
+14 TL
+(narrows the depletion layer while reverse bias widens it.) Tj
+ET
+BT
+/F2 10 Tf
+56 707 Td
+15 TL
+(Key Formulas:) Tj
+ET
+BT
+/F3 9.5 Tf
+64 692 Td
+14 TL
+(n1 sin\(theta1\) = n2 sin\(theta2\) , sin\(theta_c\) = n2/n1) Tj
+ET
+BT
+/F3 9.5 Tf
+64 678 Td
+14 TL
+(1/f = 1/v + 1/u \(mirror\) , 1/f = 1/v - 1/u \(lens\)) Tj
+ET
+BT
+/F3 9.5 Tf
+64 664 Td
+14 TL
+(K_max = h*nu - phi_0 , lambda_0 = hc/phi_0 , lambda = h/p) Tj
+ET
+BT
+/F2 10 Tf
+56 650 Td
+15 TL
+(Quick Revision Points:) Tj
+ET
+BT
+/F1 10 Tf
+64 635 Td
+14 TL
+(- Below threshold frequency \(nu < nu_0\), no photoelectrons are emitted) Tj
+ET
+BT
+/F1 10 Tf
+64 621 Td
+14 TL
+(regardless of intensity.) Tj
+ET
+BT
+/F1 10 Tf
+64 607 Td
+14 TL
+(- Higher light intensity at fixed frequency above threshold increases) Tj
+ET
+BT
+/F1 10 Tf
+64 593 Td
+14 TL
+(photocurrent, not K_max.) Tj
+ET
+BT
+/F1 10 Tf
+64 579 Td
+14 TL
+(- Forward bias connects p to positive and n to negative terminal.) Tj
+ET
+BT
+/F2 12 Tf
+48 555 Td
+18 TL
+(Stoichiometry, VSEPR/Hybridization, Ionic Equilibrium & Rate Laws) Tj
+ET
+BT
+/F2 10 Tf
+56 537 Td
+14 TL
+(Concept Explanation:) Tj
+ET
+BT
+/F1 10 Tf
+64 523 Td
+14 TL
+(Stoichiometry uses molar relationships and conservation of mass to track) Tj
+ET
+BT
+/F1 10 Tf
+64 509 Td
+14 TL
+(limiting reagents and solution concentrations. VSEPR theory predicts) Tj
+ET
+BT
+/F1 10 Tf
+64 495 Td
+14 TL
+(molecular geometry from electron-pair repulsions around the central atom.) Tj
+ET
+BT
+/F1 10 Tf
+64 481 Td
+14 TL
+(Ionic equilibrium covers pH, buffers, and sparingly soluble salts \(Ksp\),) Tj
+ET
+BT
+/F1 10 Tf
+64 467 Td
+14 TL
+(while chemical kinetics determines reaction order, rate constants, and) Tj
+ET
+BT
+/F1 10 Tf
+64 453 Td
+14 TL
+(activation energy.) Tj
+ET
+BT
+/F2 10 Tf
+56 439 Td
+15 TL
+(Key Formulas:) Tj
+ET
+BT
+/F3 9.5 Tf
+64 424 Td
+14 TL
+(n = m/M = N/N_A = V_STP/22.4) Tj
+ET
+BT
+/F3 9.5 Tf
+64 410 Td
+14 TL
+(M = n/V_L , m = n/kg_solvent , M1V1 = M2V2) Tj
+ET
+BT
+/F3 9.5 Tf
+64 396 Td
+14 TL
+(pH = -log[H+] , pH = pKa + log\([A-]/[HA]\)) Tj
+ET
+BT
+/F3 9.5 Tf
+64 382 Td
+14 TL
+(k = A*exp\(-Ea/RT\) , t_1/2\(1st order\) = 0.693/k) Tj
+ET
+BT
+/F2 10 Tf
+56 368 Td
+15 TL
+(Quick Revision Points:) Tj
+ET
+BT
+/F1 10 Tf
+64 353 Td
+14 TL
+(- Limiting reagent decides maximum theoretical product yield.) Tj
+ET
+BT
+/F1 10 Tf
+64 339 Td
+14 TL
+(- Lone pairs exert stronger repulsion than bonding pairs \(lone-lone >) Tj
+ET
+BT
+/F1 10 Tf
+64 325 Td
+14 TL
+(lone-bond > bond-bond\).) Tj
+ET
+BT
+/F1 10 Tf
+64 311 Td
+14 TL
+(- First-order half-life is independent of initial concentration.) Tj
+ET
+BT
+/F2 12 Tf
+48 287 Td
+18 TL
+(Periodic Table, Coordination Compounds, Haloalkanes & Aldehydes/Ketones) Tj
+ET
+BT
+/F2 10 Tf
+56 269 Td
+14 TL
+(Concept Explanation:) Tj
+ET
+BT
+/F1 10 Tf
+64 255 Td
+14 TL
+(Periodic properties vary systematically across periods and down groups due) Tj
+ET
+BT
+/F1 10 Tf
+64 241 Td
+14 TL
+(to effective nuclear charge and shielding. Coordination complexes feature a) Tj
+ET
+BT
+/F1 10 Tf
+64 227 Td
+14 TL
+(central metal ion bonded to ligands, with crystal field splitting governing) Tj
+ET
+BT
+/F1 10 Tf
+64 213 Td
+14 TL
+(color and magnetic behavior. Haloalkanes undergo SN1 or SN2 substitution) Tj
+ET
+BT
+/F1 10 Tf
+64 199 Td
+14 TL
+(depending on substrate structure and solvent, while carbonyl compounds) Tj
+ET
+BT
+/F1 10 Tf
+64 185 Td
+14 TL
+(undergo nucleophilic addition and characteristic oxidation/condensation) Tj
+ET
+BT
+/F1 10 Tf
+64 171 Td
+14 TL
+(reactions.) Tj
+ET
+BT
+/F2 10 Tf
+56 157 Td
+15 TL
+(Key Formulas:) Tj
+ET
+BT
+/F3 9.5 Tf
+64 142 Td
+14 TL
+(Atomic radius: decreases across period, increases down group) Tj
+ET
+BT
+/F3 9.5 Tf
+64 128 Td
+14 TL
+(SN1 rate = k[RX] \(2-step, carbocation\) ; SN2 rate = k[RX][Nu-] \(1-step,) Tj
+ET
+BT
+/F3 9.5 Tf
+64 114 Td
+14 TL
+(backside attack\)) Tj
+ET
+BT
+/F3 9.5 Tf
+64 100 Td
+14 TL
+(Tollens test: RCHO -> Ag mirror ; Aldol requires alpha-H) Tj
+ET
+BT
+/F2 10 Tf
+56 86 Td
+15 TL
+(Quick Revision Points:) Tj
+ET
+BT
+/F1 10 Tf
+64 71 Td
+14 TL
+(- SN2 favors primary substrates and polar aprotic solvents with inversion of) Tj
+ET
 endstream
 endobj
 7 0 obj
-<< /Type /Page /Parent 5 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 6 0 R >>
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 6 0 R >>
 endobj
 8 0 obj
-<< /Length 3487 >>
+<< /Length 3861 >>
 stream
-BT /F1 10 Tf 64 740 Td (- SN1 favors tertiary carbocations and polar protic solvents.) Tj ET
-BT /F1 10 Tf 64 726 Td (- Formaldehyde and benzaldehyde \(no alpha-H\) undergo Cannizzaro with strong) Tj ET
-BT /F1 10 Tf 64 712 Td (base.) Tj ET
-BT /F2 12 Tf 48 686 Td (Parts of Speech, Active/Passive Voice & Sentence Correction) Tj ET
-BT /F2 10 Tf 56 668 Td (Concept Explanation:) Tj ET
-BT /F1 10 Tf 64 654 Td (Parts of speech classify words by grammatical function in a sentence. Active) Tj ET
-BT /F1 10 Tf 64 640 Td (voice places the doer as subject, whereas passive voice emphasizes the action) Tj ET
-BT /F1 10 Tf 64 626 Td (or receiver using an appropriate form of be plus the past participle. Sentence) Tj ET
-BT /F1 10 Tf 64 612 Td (correction tests agreement, parallelism, tense consistency, and modifier) Tj ET
-BT /F1 10 Tf 64 598 Td (placement.) Tj ET
-BT /F2 10 Tf 56 584 Td (Key Formulas:) Tj ET
-BT /F3 9.5 Tf 64 569 Td (Active -> Passive:) Tj ET
-BT /F3 9.5 Tf 64 555 Td (Simple Present: V1/V5 -> am/is/are + V3) Tj ET
-BT /F3 9.5 Tf 64 541 Td (Simple Past: V2 -> was/were + V3) Tj ET
-BT /F3 9.5 Tf 64 527 Td (Present Continuous: is/am/are + V-ing -> is/am/are + being + V3) Tj ET
-BT /F3 9.5 Tf 64 513 Td (Present Perfect: has/have + V3 -> has/have + been + V3) Tj ET
-BT /F2 10 Tf 56 499 Td (Quick Revision Points:) Tj ET
-BT /F1 10 Tf 64 484 Td (- Singular subjects take singular verbs; watch out for prepositional phrases) Tj ET
-BT /F1 10 Tf 64 470 Td (between subject and verb.) Tj ET
-BT /F1 10 Tf 64 456 Td (- Correlative pairs \(either...or, neither...nor\) match verb number to the) Tj ET
-BT /F1 10 Tf 64 442 Td (nearest subject.) Tj ET
-BT /F1 10 Tf 64 428 Td (- Keep items in a series or comparison parallel in grammatical form.) Tj ET
-BT /F2 12 Tf 48 402 Td (Complex Conjugates, De Moivre's Theorem & Quadratic Discriminant) Tj ET
-BT /F2 10 Tf 56 384 Td (Concept Explanation:) Tj ET
-BT /F1 10 Tf 64 370 Td (A complex number z = x + iy has conjugate z-bar = x - iy and modulus |z| =) Tj ET
-BT /F1 10 Tf 64 356 Td (sqrt\(x^2 + y^2\). De Moivre's theorem states that for any integer n,) Tj ET
-BT /F1 10 Tf 64 342 Td (\(cos\(theta\) + i*sin\(theta\)\)^n = cos\(n*theta\) + i*sin\(n*theta\). For a quadratic) Tj ET
-BT /F1 10 Tf 64 328 Td (equation ax^2 + bx + c = 0 \(a != 0\), the discriminant Delta = b^2 - 4ac) Tj ET
-BT /F1 10 Tf 64 314 Td (determines whether the roots are real and distinct \(Delta > 0\), real and equal) Tj ET
-BT /F1 10 Tf 64 300 Td (\(Delta = 0\), or complex conjugates \(Delta < 0\).) Tj ET
-BT /F2 10 Tf 56 286 Td (Key Formulas:) Tj ET
-BT /F3 9.5 Tf 64 271 Td (z = r\(cos\(theta\) + i*sin\(theta\)\) , r = sqrt\(x^2 + y^2\) , theta = atan2\(y, x\)) Tj ET
-BT /F3 9.5 Tf 64 257 Td (z * z-bar = |z|^2 = x^2 + y^2) Tj ET
-BT /F3 9.5 Tf 64 243 Td (\(cos\(theta\) + i*sin\(theta\)\)^n = cos\(n*theta\) + i*sin\(n*theta\)) Tj ET
-BT /F3 9.5 Tf 64 229 Td (Discriminant: Delta = b^2 - 4ac) Tj ET
-BT /F3 9.5 Tf 64 215 Td (Roots: x = \(-b +- sqrt\(b^2 - 4ac\)\) / \(2a\)) Tj ET
-BT /F3 9.5 Tf 64 201 Td (Sum of roots: alpha + beta = -b/a ; Product: alpha*beta = c/a) Tj ET
-BT /F2 10 Tf 56 187 Td (Quick Revision Points:) Tj ET
-BT /F1 10 Tf 64 172 Td (- |z1 * z2| = |z1||z2| and arg\(z1 * z2\) = arg\(z1\) + arg\(z2\).) Tj ET
-BT /F1 10 Tf 64 158 Td (- If a, b, c are real and Delta < 0, complex roots always appear in conjugate) Tj ET
-BT /F1 10 Tf 64 144 Td (pairs.) Tj ET
-BT /F1 10 Tf 64 130 Td (- Sum of nth roots of unity is 0 and their product is \(-1\)^\(n-1\).) Tj ET
+BT
+/F1 10 Tf
+48 735 Td
+14 TL
+ET
+BT
+/F1 10 Tf
+64 735 Td
+14 TL
+(configuration.) Tj
+ET
+BT
+/F1 10 Tf
+64 721 Td
+14 TL
+(- SN1 favors tertiary carbocations and polar protic solvents.) Tj
+ET
+BT
+/F1 10 Tf
+64 707 Td
+14 TL
+(- Formaldehyde and benzaldehyde \(no alpha-H\) undergo Cannizzaro with strong) Tj
+ET
+BT
+/F1 10 Tf
+64 693 Td
+14 TL
+(base.) Tj
+ET
+BT
+/F2 12 Tf
+48 669 Td
+18 TL
+(Parts of Speech, Active/Passive Voice & Sentence Correction) Tj
+ET
+BT
+/F2 10 Tf
+56 651 Td
+14 TL
+(Concept Explanation:) Tj
+ET
+BT
+/F1 10 Tf
+64 637 Td
+14 TL
+(Parts of speech classify words by grammatical function in a sentence. Active) Tj
+ET
+BT
+/F1 10 Tf
+64 623 Td
+14 TL
+(voice places the doer as subject, whereas passive voice emphasizes the) Tj
+ET
+BT
+/F1 10 Tf
+64 609 Td
+14 TL
+(action or receiver using an appropriate form of be plus the past participle.) Tj
+ET
+BT
+/F1 10 Tf
+64 595 Td
+14 TL
+(Sentence correction tests agreement, parallelism, tense consistency, and) Tj
+ET
+BT
+/F1 10 Tf
+64 581 Td
+14 TL
+(modifier placement.) Tj
+ET
+BT
+/F2 10 Tf
+56 567 Td
+15 TL
+(Key Formulas:) Tj
+ET
+BT
+/F3 9.5 Tf
+64 552 Td
+14 TL
+(Active -> Passive:) Tj
+ET
+BT
+/F3 9.5 Tf
+64 538 Td
+14 TL
+(Simple Present: V1/V5 -> am/is/are + V3) Tj
+ET
+BT
+/F3 9.5 Tf
+64 524 Td
+14 TL
+(Simple Past: V2 -> was/were + V3) Tj
+ET
+BT
+/F3 9.5 Tf
+64 510 Td
+14 TL
+(Present Continuous: is/am/are + V-ing -> is/am/are + being + V3) Tj
+ET
+BT
+/F3 9.5 Tf
+64 496 Td
+14 TL
+(Present Perfect: has/have + V3 -> has/have + been + V3) Tj
+ET
+BT
+/F2 10 Tf
+56 482 Td
+15 TL
+(Quick Revision Points:) Tj
+ET
+BT
+/F1 10 Tf
+64 467 Td
+14 TL
+(- Singular subjects take singular verbs; watch out for prepositional phrases) Tj
+ET
+BT
+/F1 10 Tf
+64 453 Td
+14 TL
+(between subject and verb.) Tj
+ET
+BT
+/F1 10 Tf
+64 439 Td
+14 TL
+(- Correlative pairs \(either...or, neither...nor\) match verb number to the) Tj
+ET
+BT
+/F1 10 Tf
+64 425 Td
+14 TL
+(nearest subject.) Tj
+ET
+BT
+/F1 10 Tf
+64 411 Td
+14 TL
+(- Keep items in a series or comparison parallel in grammatical form.) Tj
+ET
+BT
+/F2 12 Tf
+48 387 Td
+18 TL
+(Complex Conjugates, De Moivre's Theorem & Quadratic Discriminant) Tj
+ET
+BT
+/F2 10 Tf
+56 369 Td
+14 TL
+(Concept Explanation:) Tj
+ET
+BT
+/F1 10 Tf
+64 355 Td
+14 TL
+(A complex number z = x + iy has conjugate z-bar = x - iy and modulus |z| =) Tj
+ET
+BT
+/F1 10 Tf
+64 341 Td
+14 TL
+(sqrt\(x^2 + y^2\). De Moivre's theorem states that for any integer n,) Tj
+ET
+BT
+/F1 10 Tf
+64 327 Td
+14 TL
+(\(cos\(theta\) + i*sin\(theta\)\)^n = cos\(n*theta\) + i*sin\(n*theta\). For a) Tj
+ET
+BT
+/F1 10 Tf
+64 313 Td
+14 TL
+(quadratic equation ax^2 + bx + c = 0 \(a != 0\), the discriminant Delta = b^2) Tj
+ET
+BT
+/F1 10 Tf
+64 299 Td
+14 TL
+(- 4ac determines whether the roots are real and distinct \(Delta > 0\), real) Tj
+ET
+BT
+/F1 10 Tf
+64 285 Td
+14 TL
+(and equal \(Delta = 0\), or complex conjugates \(Delta < 0\).) Tj
+ET
+BT
+/F2 10 Tf
+56 271 Td
+15 TL
+(Key Formulas:) Tj
+ET
+BT
+/F3 9.5 Tf
+64 256 Td
+14 TL
+(z = r\(cos\(theta\) + i*sin\(theta\)\) , r = sqrt\(x^2 + y^2\) , theta = atan2\(y,) Tj
+ET
+BT
+/F3 9.5 Tf
+64 242 Td
+14 TL
+(x\)) Tj
+ET
+BT
+/F3 9.5 Tf
+64 228 Td
+14 TL
+(z * z-bar = |z|^2 = x^2 + y^2) Tj
+ET
+BT
+/F3 9.5 Tf
+64 214 Td
+14 TL
+(\(cos\(theta\) + i*sin\(theta\)\)^n = cos\(n*theta\) + i*sin\(n*theta\)) Tj
+ET
+BT
+/F3 9.5 Tf
+64 200 Td
+14 TL
+(Discriminant: Delta = b^2 - 4ac) Tj
+ET
+BT
+/F3 9.5 Tf
+64 186 Td
+14 TL
+(Roots: x = \(-b +- sqrt\(b^2 - 4ac\)\) / \(2a\)) Tj
+ET
+BT
+/F3 9.5 Tf
+64 172 Td
+14 TL
+(Sum of roots: alpha + beta = -b/a ; Product: alpha*beta = c/a) Tj
+ET
+BT
+/F2 10 Tf
+56 158 Td
+15 TL
+(Quick Revision Points:) Tj
+ET
+BT
+/F1 10 Tf
+64 143 Td
+14 TL
+(- |z1 * z2| = |z1||z2| and arg\(z1 * z2\) = arg\(z1\) + arg\(z2\).) Tj
+ET
+BT
+/F1 10 Tf
+64 129 Td
+14 TL
+(- If a, b, c are real and Delta < 0, complex roots always appear in) Tj
+ET
+BT
+/F1 10 Tf
+64 115 Td
+14 TL
+(conjugate pairs.) Tj
+ET
+BT
+/F1 10 Tf
+64 101 Td
+14 TL
+(- Sum of nth roots of unity is 0 and their product is \(-1\)^\(n-1\).) Tj
+ET
 endstream
 endobj
 9 0 obj
-<< /Type /Page /Parent 5 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 8 0 R >>
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 8 0 R >>
 endobj
-5 0 obj
+10 0 obj
 << /Type /Pages /Kids [5 0 R 7 0 R 9 0 R] /Count 3 >>
 endobj
-4 0 obj
-<< /Type /Catalog /Pages 5 0 R >>
+11 0 obj
+<< /Type /Catalog /Pages 10 0 R >>
 endobj
 xref
 0 12
@@ -176,15 +864,15 @@ xref
 0000000079 00000 n 
 0000000154 00000 n 
 0000000222 00000 n 
-0000003936 00000 n 
-0000004082 00000 n 
-0000007835 00000 n 
-0000007981 00000 n 
-0000011520 00000 n 
-0000011666 00000 n 
-0000011735 00000 n 
+0000004148 00000 n 
+0000004294 00000 n 
+0000008452 00000 n 
+0000008598 00000 n 
+0000012511 00000 n 
+0000012657 00000 n 
+0000012727 00000 n 
 trailer
-<< /Size 12 /Root 4 0 R >>
+<< /Size 12 /Root 11 0 R >>
 startxref
-11784
+12778
 %%EOF
