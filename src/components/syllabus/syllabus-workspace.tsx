@@ -236,7 +236,7 @@ export function SyllabusWorkspace({
                           </Button>
                         </div>
                       </div>
-                    )}
+                    );})()}
                   </div>
                 );
               })}
