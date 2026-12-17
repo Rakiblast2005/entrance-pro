@@ -68,6 +68,7 @@ export function SyllabusWorkspace({
   });
 
   const [selectedSubject, setSelectedSubject] = useState<string>("ALL");
+  const [previewTopicId, setPreviewTopicId] = useState<string | null>(null);
   const [expandedTopic, setExpandedTopic] = useState<string | null>(
     chapters[0]?.topics[0]?.id ?? null
   );
@@ -244,7 +245,7 @@ export function SyllabusWorkspace({
                         <div className="flex flex-wrap items-center justify-end gap-2">
                           <button
                             type="button"
-                            onClick={() => downloadTopicPdf(topic.title, theoryText ?? "", formulasText ?? "", shortNotesText ?? "")}
+                            onClick={() => setPreviewTopicId(previewTopicId === topic.id ? null : topic.id)}
                             className="inline-flex h-8 items-center rounded-md border bg-card px-3 text-xs font-medium hover:bg-muted"
                           >
                             <FileText className="mr-1.5 size-3.5" />
