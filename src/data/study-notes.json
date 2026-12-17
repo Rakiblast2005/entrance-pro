@@ -1,32 +1,32 @@
 {
   "Equations of Motion, Work-Energy Theorem & Gravitational Potential": {
-    "subject": "Physics",
-    "unit": "Unit 1: Mechanics, Thermodynamics & Electromagnetism",
-    "summary": "Equations of Motion (constant acceleration): v = u + at; s = ut + 1/2 at^2; v^2 = u^2 + 2as; s_n = u + a/2(2n - 1). Newtons Laws: F = dp/dt = ma; Impulse J = F*dt = dp. Work-Energy Theorem: W_net = Delta K = 1/2 m(v^2 - u^2). Mechanical energy is conserved when only conservative forces act (K_i + U_i = K_f + U_f). Gravitation: F = Gm1m2/r^2; Gravitational Potential V = -GM/r; Potential Energy U = -GMm/r; Escape velocity v_e = sqrt(2GM/R) = sqrt(2gR)."
+    "theory": "Kinematics under uniform acceleration relates displacement, velocity, time, and acceleration along a straight line. Newtons second law links net force to rate of change of momentum, while the work-energy theorem connects net work done to change in kinetic energy. Gravitational potential energy is negative for bound systems and reaches zero at infinite separation.",
+    "formulas": "v = u + at\ns = ut + 1/2 at^2\nv^2 = u^2 + 2as\ns_n = u + (a/2)(2n - 1)\nW_net = Delta K = 1/2 m(v^2 - u^2)\nU = -GMm/r ,  V = -GM/r ,  v_e = sqrt(2GM/R)",
+    "shortNotes": "- Use constant-acceleration equations only when acceleration is uniform.\n- Mechanical energy is conserved when non-conservative work is zero.\n- Escape speed is independent of the mass of the launched object."
   },
   "Electrostatics, Ohm's Law, Magnetic Field & Electromagnetic Waves": {
-    "subject": "Physics",
-    "unit": "Unit 1: Mechanics, Thermodynamics & Electromagnetism",
-    "summary": "Electrostatics: F = kq1q2/r^2 (k = 9e9 N*m^2/C^2); E = F/q = kQ/r^2; Electric Potential V = kQ/r; Capacitance C = Q/V; Energy U = 1/2 CV^2. Current Electricity: V = IR; R = rho*L/A; P = VI = I^2R = V^2/R; Series R_eq = R1 + R2; Parallel 1/R_eq = 1/R1 + 1/R2. Magnetism: Lorentz Force F = q(E + v x B); Biot-Savart dB = (mu0/4pi)(I dl sin theta)/r^2; Ampere Law: integral B.dl = mu0*I_enc. EM Waves: c = 1/sqrt(mu0*eps0) = 3e8 m/s; E and B are perpendicular to each other and to wave propagation."
+    "theory": "Coulombs law governs force between stationary point charges, while electric field and potential describe the force per unit charge and work per unit charge. Steady current follows Ohms law in ohmic conductors, and moving charges or currents produce magnetic fields. Time-varying fields couple to form transverse electromagnetic waves traveling at c in vacuum.",
+    "formulas": "F = k|q1 q2|/r^2 ,  E = kQ/r^2 ,  V = kQ/r\nC = Q/V ,  U = 1/2 CV^2\nV = IR ,  R = rho*L/A ,  P = VI = I^2R = V^2/R\nF = q(E + v x B) ,  c = 1/sqrt(mu0*eps0)",
+    "shortNotes": "- Equivalent resistance in series adds directly; in parallel, reciprocals add.\n- Magnetic force does zero work on a moving charge because it is perpendicular to velocity.\n- In EM waves, E, B, and propagation direction are mutually perpendicular."
   },
   "Snell's Law, Photoelectric Threshold & Semiconductor p-n Junction": {
-    "subject": "Physics",
-    "unit": "Unit 2: Optics, Modern Physics & Semiconductor Devices",
-    "summary": "Optics: Snell Law n1*sin(theta1) = n2*sin(theta2); Critical angle sin(theta_c) = n2/n1; Mirror formula 1/f = 1/v + 1/u; Lens formula 1/f = 1/v - 1/u; Young Double Slit fringe width beta = lambda*D/d. Dual Nature & Photoelectric Effect: Photon energy E = h*nu = hc/lambda; Einstein Equation K_max = h*nu - phi_0 = h(nu - nu_0); Threshold wavelength lambda_0 = hc/phi_0; de Broglie wavelength lambda = h/p = h/mv. Semiconductors: p-n junction conducts in forward bias (p to +, n to -) and blocks in reverse bias; Logic Gates: AND (A.B), OR (A+B), NOT (A bar), NAND (NOT(A.B)), NOR (NOT(A+B)), XOR."
+    "theory": "Refraction bends light across media according to Snells law, with total internal reflection occurring above the critical angle when moving from denser to rarer medium. In the photoelectric effect, light above threshold frequency ejects electrons instantaneously with maximum kinetic energy linear in frequency. A p-n junction acts as a rectifier: forward bias narrows the depletion layer while reverse bias widens it.",
+    "formulas": "n1 sin(theta1) = n2 sin(theta2) ,  sin(theta_c) = n2/n1\n1/f = 1/v + 1/u (mirror) ,  1/f = 1/v - 1/u (lens)\nK_max = h*nu - phi_0 ,  lambda_0 = hc/phi_0 ,  lambda = h/p",
+    "shortNotes": "- Below threshold frequency (nu < nu_0), no photoelectrons are emitted regardless of intensity.\n- Higher light intensity at fixed frequency above threshold increases photocurrent, not K_max.\n- Forward bias connects p to positive and n to negative terminal."
   },
   "Stoichiometry, VSEPR/Hybridization, Ionic Equilibrium & Rate Laws": {
-    "subject": "Chemistry",
-    "unit": "Unit 1: Physical, Inorganic & Organic Chemistry",
-    "summary": "Mole Concept & Stoichiometry: n = m/M = N/N_A = V(L at STP)/22.4; Molarity M = n/V(L); Molality m = n/mass of solvent(kg); M1V1 = M2V2. VSEPR & Hybridization: sp (linear, 180 deg), sp2 (trigonal planar, 120 deg), sp3 (tetrahedral, 109.5 deg; NH3 pyramidal 107 deg; H2O bent 104.5 deg), sp3d (trigonal bipyramidal), sp3d2 (octahedral). Ionic Equilibrium: pH = -log[H+]; pOH = -log[OH-]; pH + pOH = 14 at 25 deg C; Henderson-Hasselbalch pH = pKa + log([A-]/[HA]); Ksp for solubility. Chemical Kinetics: Rate = k[A]^m[B]^n; First-order half-life t_1/2 = 0.693/k; Arrhenius k = A*exp(-Ea/RT)."
+    "theory": "Stoichiometry uses molar relationships and conservation of mass to track limiting reagents and solution concentrations. VSEPR theory predicts molecular geometry from electron-pair repulsions around the central atom. Ionic equilibrium covers pH, buffers, and sparingly soluble salts (Ksp), while chemical kinetics determines reaction order, rate constants, and activation energy.",
+    "formulas": "n = m/M = N/N_A = V_STP/22.4\nM = n/V_L ,  m = n/kg_solvent ,  M1V1 = M2V2\npH = -log[H+] ,  pH = pKa + log([A-]/[HA])\nk = A*exp(-Ea/RT) ,  t_1/2(1st order) = 0.693/k",
+    "shortNotes": "- Limiting reagent decides maximum theoretical product yield.\n- Lone pairs exert stronger repulsion than bonding pairs (lone-lone > lone-bond > bond-bond).\n- First-order half-life is independent of initial concentration."
   },
   "Periodic Table, Coordination Compounds, Haloalkanes & Aldehydes/Ketones": {
-    "subject": "Chemistry",
-    "unit": "Unit 1: Physical, Inorganic & Organic Chemistry",
-    "summary": "Periodic Trends: Across a period -> atomic radius decreases, ionization energy & electronegativity increase. Down a group -> atomic radius increases, ionization energy decreases. Coordination Compounds: Central metal + ligands; Coordination number = number of donor atoms; CFT splits d-orbitals into t2g and eg (octahedral); Strong-field ligands (CN-, CO) cause pairing (low spin). Haloalkanes: SN1 (2-step, carbocation intermediate, 3>2>1, polar protic) vs SN2 (1-step, inversion of configuration, 1>2>3, polar aprotic). Aldehydes/Ketones: Nucleophilic addition; Tollens test gives silver mirror for aldehydes; Fehlings test gives red Cu2O precipitate for aliphatic aldehydes; Aldol condensation (with alpha-H), Cannizzaro reaction (no alpha-H)."
+    "theory": "Periodic properties vary systematically across periods and down groups due to effective nuclear charge and shielding. Coordination complexes feature a central metal ion bonded to ligands, with crystal field splitting governing color and magnetic behavior. Haloalkanes undergo SN1 or SN2 substitution depending on substrate structure and solvent, while carbonyl compounds undergo nucleophilic addition and characteristic oxidation/condensation reactions.",
+    "formulas": "Atomic radius: decreases across period, increases down group\nSN1 rate = k[RX] (2-step, carbocation) ;  SN2 rate = k[RX][Nu-] (1-step, backside attack)\nTollens test: RCHO -> Ag mirror ;  Aldol requires alpha-H",
+    "shortNotes": "- SN2 favors primary substrates and polar aprotic solvents with inversion of configuration.\n- SN1 favors tertiary carbocations and polar protic solvents.\n- Formaldehyde and benzaldehyde (no alpha-H) undergo Cannizzaro with strong base."
   },
   "Parts of Speech, Active/Passive Voice & Sentence Correction": {
-    "subject": "English",
-    "unit": "Unit 1: English Language & Comprehension",
-    "summary": "Parts of Speech: Nouns, Pronouns, Verbs, Adjectives, Adverbs, Prepositions, Conjunctions, Interjections. Active to Passive Voice: Simple Present (writes -> is written), Simple Past (wrote -> was written), Present Continuous (is writing -> is being written), Present Perfect (has written -> has been written), Future Simple (will write -> will be written). Sentence Correction Rules: Subject-Verb Agreement (singular subject takes singular verb; subjects joined by either/or agree with the closer noun); Pronoun-Antecedent agreement; Parallelism in lists; Avoid dangling modifiers and tense shifts."
+    "theory": "Parts of speech classify words by grammatical function in a sentence. Active voice places the doer as subject, whereas passive voice emphasizes the action or receiver using an appropriate form of be plus the past participle. Sentence correction tests agreement, parallelism, tense consistency, and modifier placement.",
+    "formulas": "Active -> Passive:\nSimple Present: V1/V5 -> am/is/are + V3\nSimple Past: V2 -> was/were + V3\nPresent Continuous: is/am/are + V-ing -> is/am/are + being + V3\nPresent Perfect: has/have + V3 -> has/have + been + V3",
+    "shortNotes": "- Singular subjects take singular verbs; watch out for prepositional phrases between subject and verb.\n- Correlative pairs (either...or, neither...nor) match verb number to the nearest subject.\n- Keep items in a series or comparison parallel in grammatical form."
   }
 }
