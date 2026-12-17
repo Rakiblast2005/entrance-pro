@@ -30,12 +30,13 @@ const SYLLABUS_DATA = [
             title: 'Projectile Motion & Relative Velocity',
             difficulty: Difficulty.MEDIUM,
             estimatedMinutes: 60,
-            theory:
-              'Projectile motion is two-dimensional motion under constant gravitational acceleration g directed vertically downwards. Horizontal velocity remains constant (u cos θ) while vertical velocity changes uniformly (u sin θ - gt).',
-            formulas:
-              'Time of Flight: T = (2u sin θ)/g\nMax Height: H = (u² sin² θ)/(2g)\nHorizontal Range: R = (u² sin 2θ)/g\nTrajectory: y = x tan θ - (gx²)/(2u² cos² θ)',
-            shortNotes:
-              '• Maximum range occurs at θ = 45° (R_max = u²/g).\n• Complementary angles θ and (90° - θ) yield identical horizontal ranges.\n• At the highest point, vertical velocity is zero and kinetic energy is K cos² θ.',
+            theory: 'Horizontal x=u cos(th) t (zero accel) and vertical y=u sin(th) t - 0.5 g t^2 are independent. Relative velocity v_AB=v_A-v_B.',
+            formulas: 'T=(2u sin th)/g | H=(u^2 sin^2 th)/(2g) | R=(u^2 sin 2th)/g | v_AB=v_A-v_B',
+            shortNotes: 'P1
+Principle: 2D projectile independence
+Given: u=20 m/s, th=30 deg, g=10
+Steps: T=2s -> H=5m -> R=34.64m
+Answer: T=2s, H=5m, R=34.64m',
           },
           {
             title: 'Newton’s Laws, Friction & Circular Dynamics',
@@ -57,23 +58,25 @@ const SYLLABUS_DATA = [
             title: 'Work-Energy Theorem & Conservation of Momentum',
             difficulty: Difficulty.MEDIUM,
             estimatedMinutes: 60,
-            theory:
-              'The Work-Energy Theorem states that the net work done by all forces (conservative and non-conservative) equals the change in kinetic energy. Linear momentum is conserved whenever net external force on a system is zero.',
-            formulas:
-              'W_net = ΔK = K_f - K_i\nSpring Potential Energy: U = ½kx²\nCoefficient of Restitution: e = (v₂ - v₁)/(u₁ - u₂)',
-            shortNotes:
-              '• For elastic collisions: e = 1 (both momentum and KE conserved).\n• For perfectly inelastic collisions: e = 0 (bodies stick together).\n• Power P = F · v = Fv cos θ.',
+            theory: 'W_all=Delta K always; mechanical energy conserved if W_nc=0. Linear momentum conserved when F_ext=0.',
+            formulas: 'W_all=Delta K | E=K+U (W_nc=0) | p_i=p_f (F_ext=0)',
+            shortNotes: 'P1
+Principle: 1D momentum conservation
+Given: m1=2kg at 6m/s + m2=4kg at rest, stick
+Steps: 6v=12 => v=2 m/s -> loss=24 J
+Answer: v=2 m/s, loss=24 J',
           },
           {
             title: 'Moment of Inertia & Rolling Motion',
             difficulty: Difficulty.HARD,
             estimatedMinutes: 90,
-            theory:
-              'Moment of inertia I is the rotational analogue of mass (I = Σ m_i r_i²). Pure rolling without slipping requires v_cm = ωR at the point of contact.',
-            formulas:
-              'Parallel Axis: I = I_cm + Md²\nPerpendicular Axis: I_z = I_x + I_y\nRolling KE: K = ½Mv²(1 + k²/R²)\nAcceleration on incline: a = (g sin θ)/(1 + k²/R²)',
-            shortNotes:
-              '• Solid sphere (I = 2/5 MR²) rolls down an incline faster than a disc (1/2 MR²) or ring (MR²).\n• Angular momentum L = Iω is conserved when net external torque τ_ext = 0.',
+            theory: 'Parallel axis I=I_cm+Md^2; pure rolling v_cm=omega R; K_tot=0.5 M v_cm^2 + 0.5 I_cm omega^2.',
+            formulas: 'I=I_cm+Md^2 | v_cm=omega R | a_cm=g sin(th)/(1+I_cm/(MR^2))',
+            shortNotes: 'P1
+Principle: Rolling incline accel
+Given: Cylinder I_cm=0.5MR^2, th=30 deg, g=10
+Steps: a=5/(1+0.5)=3.33 m/s^2
+Answer: 3.33 m/s^2',
           },
         ],
       },
@@ -90,12 +93,13 @@ const SYLLABUS_DATA = [
             title: 'Gauss’s Law, Electric Potential & Capacitors',
             difficulty: Difficulty.MEDIUM,
             estimatedMinutes: 75,
-            theory:
-              'Gauss’s Law relates net electric flux through a closed surface to enclosed charge. Inserting a dielectric of constant K increases parallel-plate capacitance by a factor of K.',
-            formulas:
-              'Φ = ∮ E · dA = q_enc / ε₀\nC = Kε₀A / d\nEnergy Stored: U = ½CV² = Q²/(2C)\nDrift Velocity: v_d = (eEτ)/m',
-            shortNotes:
-              '• Electric field inside a conductor in electrostatic equilibrium is zero.\n• If battery remains connected, V is constant; if disconnected, Q is constant.',
+            theory: 'Gauss oint E.dA=q_enc/eps0; E=-grad V. Parallel cap C0=eps0 A/d, dielectric C=kappa C0, U=0.5 CV^2.',
+            formulas: 'oint E.dA=q_enc/eps0 | C0=eps0 A/d | C=kappa C0 | U=0.5 CV^2',
+            shortNotes: 'P1
+Principle: Isolated dielectric cap
+Given: C0=6uF, V0=100V, kappa=3, open
+Steps: Q=600uC -> C=18uF -> V=33.33V -> U=0.01J
+Answer: C=18uF, V=33.33V, U=0.01J',
           },
         ],
       },
@@ -106,12 +110,13 @@ const SYLLABUS_DATA = [
             title: 'Photoelectric Effect & Bohr’s Atomic Model',
             difficulty: Difficulty.EASY,
             estimatedMinutes: 50,
-            theory:
-              'Einstein’s photoelectric equation explains instantaneous electron emission above threshold frequency ν₀. In Bohr’s model, angular momentum is quantized as L = nh/2π.',
-            formulas:
-              'K_max = hν - φ₀ = eV₀\nde Broglie Wavelength: λ = h/p = h/√(2mK)\nHydrogen Energy: E_n = -13.6 / n² eV\nRadius: r_n = 0.529 n² Å',
-            shortNotes:
-              '• Stopping potential V₀ depends on frequency, NOT intensity.\n• Photocurrent is directly proportional to light intensity.',
+            theory: 'Photoelectric K_max=h(nu-nu_0)=e V_stop, work function phi_0=h nu_0. Line spectra 1/lam=R_H(1/n1^2-1/n2^2).',
+            formulas: 'K_max=h(nu-nu_0)=e V_stop | phi_0=h nu_0 | 1/lam=R_H(1/n1^2-1/n2^2)',
+            shortNotes: 'P1
+Principle: Stopping potential
+Given: phi_0=2.0 eV, E=3.2 eV
+Steps: K_max=1.2 eV => V_stop=1.2 V
+Answer: 1.2 V',
           },
         ],
       },
@@ -128,12 +133,13 @@ const SYLLABUS_DATA = [
             title: 'First & Second Laws, Gibbs Free Energy & Kp/Kc',
             difficulty: Difficulty.MEDIUM,
             estimatedMinutes: 65,
-            theory:
-              'Spontaneity at constant temperature and pressure is governed by Gibbs free energy (ΔG = ΔH - TΔS < 0). Equilibrium constants Kp and Kc depend solely on temperature.',
-            formulas:
-              'ΔU = q + w\nΔH = ΔU + Δn_g RT\nΔG° = -RT ln K_eq\nK_p = K_c (RT)^(Δn_g)',
-            shortNotes:
-              '• If ΔG < 0: spontaneous; ΔG = 0: equilibrium; ΔG > 0: non-spontaneous.\n• Increasing pressure shifts equilibrium toward fewer gaseous moles.',
+            theory: 'Entropy dS_rev=dq_rev/T; Delta G=Delta H-T Delta S (<0 spontaneous at const T,P); Kp=Kc(RT)^(Delta n_g).',
+            formulas: 'Delta G=Delta H-T Delta S | Kp=Kc(RT)^(Delta n_g) | Delta G_0=-RT ln K',
+            shortNotes: 'P1
+Principle: Gibbs free energy
+Given: dH=-100kJ, dS=-200J/K, T=300K
+Steps: dG=-100-300(-0.2)=-40kJ < 0 (spontaneous)
+Answer: Spontaneous (-40 kJ)',
           },
         ],
       },
@@ -144,12 +150,13 @@ const SYLLABUS_DATA = [
             title: 'VSEPR, Hybridization & Crystal Field Theory (CFT)',
             difficulty: Difficulty.EASY,
             estimatedMinutes: 55,
-            theory:
-              'Hybridization determines molecular geometry. In octahedral complexes, d-orbitals split into lower-energy t₂g and higher-energy e_g sets separated by Δ₀.',
-            formulas:
-              'Steric Number = ½(V + M - C + A)\nSpin-only Magnetic Moment: μ = √[n(n + 2)] BM',
-            shortNotes:
-              '• Strong-field ligands (CN⁻, CO, en) cause pairing (low spin).\n• Weak-field ligands (I⁻, Br⁻, Cl⁻, F⁻, H₂O) give high-spin complexes.',
+            theory: 'Steric no. (sigma+lp) gives sp(2), sp2(3), sp3(4), sp3d(5), sp3d2(6); lp-lp>lp-bp>bp-bp; CFT splits d into t2g and eg.',
+            formulas: 'SN=sigma+lp | Delta_t~(4/9)Delta_o',
+            shortNotes: 'P1
+Principle: Hybridization of NH3
+Given: 3 sigma + 1 lp on N
+Steps: SN=4 => sp3, trigonal pyramidal
+Answer: sp3, pyramidal',
           },
         ],
       },
@@ -160,12 +167,13 @@ const SYLLABUS_DATA = [
             title: 'Nucleophilic Addition, Aldol & Cannizzaro Reactions',
             difficulty: Difficulty.HARD,
             estimatedMinutes: 70,
-            theory:
-              'Aldehydes are more reactive than ketones toward nucleophilic addition due to lesser steric hindrance and lower +I inductive effect. Aldehydes with α-hydrogen undergo Aldol condensation; those without α-hydrogen undergo Cannizzaro disproportionation.',
-            formulas:
-              'Tollens’ Test: RCHO + 2[Ag(NH₃)₂]⁺ + 3OH⁻ → RCOO⁻ + 2Ag↓ + 4NH₃ + 2H₂O',
-            shortNotes:
-              '• Formaldehyde and benzaldehyde lack α-H → give Cannizzaro reaction.\n• Methyl ketones (CH₃CO-) give a positive yellow iodoform test (CHI₃).',
+            theory: 'Nucleophilic addition to C=O: aldehydes > ketones; alpha-H gives aldol; non-enolizable aldehydes give Cannizzaro.',
+            formulas: 'Reactivity: HCHO>RCHO>R2CO | Aldol (alpha-H) | Cannizzaro (no alpha-H)',
+            shortNotes: 'P1
+Principle: Aldol vs Cannizzaro
+Given: CH3CHO vs HCHO in conc. OH-
+Steps: CH3CHO has alpha-H -> aldol; HCHO has none -> Cannizzaro
+Answer: CH3CHO: Aldol, HCHO: Cannizzaro',
           },
         ],
       },
@@ -182,23 +190,25 @@ const SYLLABUS_DATA = [
             title: 'Limits, Continuity & Applications of Derivatives',
             difficulty: Difficulty.MEDIUM,
             estimatedMinutes: 75,
-            theory:
-              'L’Hôpital’s Rule resolves 0/0 and ∞/∞ indeterminate forms by differentiating numerator and denominator independently. Maxima and minima occur at critical points where f′(x) = 0 or is undefined.',
-            formulas:
-              'lim(x→0) (sin x)/x = 1\nlim(x→0) (1 + x)^(1/x) = e\nSecond Derivative Test: f″(c) < 0 ⇒ Local Maximum',
-            shortNotes:
-              '• Differentiability always implies continuity, but continuity does not guarantee differentiability (e.g., |x| at x = 0).\n• Always check boundary endpoints for global extrema on [a, b].',
+            theory: 'Continuous at a if LHL=RHL=f(a). f_prime>0 increasing, f_prime<0 decreasing, f_double_prime>0 local min.',
+            formulas: 'f_prime(c)=0 | f_double_prime(c)>0 => local min',
+            shortNotes: 'P1
+Principle: Local extremum
+Given: f(x)=x^2-6x+5
+Steps: f_prime=2x-6=0 => x=3; f_double_prime=2>0 => min -4
+Answer: Min -4 at x=3',
           },
           {
             title: 'Definite Integrals & Differential Equations',
             difficulty: Difficulty.HARD,
             estimatedMinutes: 85,
-            theory:
-              'King’s property ∫_a^b f(x)dx = ∫_a^b f(a + b - x)dx simplifies trigonometric definite integrals rapidly. First-order linear ODEs are solved using Integrating Factors.',
-            formulas:
-              'King’s Property: ∫₀^a f(x)dx = ∫₀^a f(a - x)dx\nLinear ODE: dy/dx + Py = Q ⇒ IF = e^(∫P dx)',
-            shortNotes:
-              '• If f(-x) = -f(x) (odd), ∫_{-a}^a f(x)dx = 0.\n• Order of an ODE is the highest derivative; degree is its power after clearing radicals.',
+            theory: 'int_a^b f(x)dx=F(b)-F(a); even f: int_{-a}^a = 2 int_0^a, odd f: 0. Separable dy/dx=g(x)h(y).',
+            formulas: 'int_{-a}^a even = 2 int_0^a | ln|y|=x+C',
+            shortNotes: 'P1
+Principle: Odd integral & separable ODE
+Given: int_{-2}^2 x^3 dx and dy/dx=2x
+Steps: x^3 odd -> 0; y=x^2+C
+Answer: 0 and y=x^2+C',
           },
         ],
       },
@@ -209,12 +219,13 @@ const SYLLABUS_DATA = [
             title: 'Inverse of a Matrix, Cramer’s Rule & 3D Lines',
             difficulty: Difficulty.MEDIUM,
             estimatedMinutes: 65,
-            theory:
-              'A square matrix A is invertible iff det(A) ≠ 0. System AX = B has a unique solution when |A| ≠ 0.',
-            formulas:
-              'A⁻¹ = adj(A) / |A|\n|adj(A)| = |A|^(n-1)\nShortest Distance between skew lines: d = |(a₂ - a₁)·(b₁ × b₂)| / |b₁ × b₂|',
-            shortNotes:
-              '• (AB)⁻¹ = B⁻¹A⁻¹ and (AB)^T = B^T A^T.\n• Two vectors are perpendicular iff a · b = 0.',
+            theory: 'Cramer x_i=det(A_i)/det(A) when det(A)!=0. Line r=a+lam d.',
+            formulas: 'x_i=det(A_i)/det(A) | r=a+lam d',
+            shortNotes: 'P1
+Principle: 2x2 linear system
+Given: x+y=5, 2x-y=1
+Steps: det(A)=-3, det(Ax)=-6 => x=2, y=3
+Answer: x=2, y=3',
           },
         ],
       },
@@ -231,12 +242,13 @@ const SYLLABUS_DATA = [
             title: 'Number Series, Coding-Decoding & Percentages',
             difficulty: Difficulty.EASY,
             estimatedMinutes: 40,
-            theory:
-              'Entrance aptitude sections test pattern recognition, ratio-proportion, work-time, and deductive syllogisms under strict time pressure.',
-            formulas:
-              'Successive % change = a + b + (ab)/100\nWork Rate: 1/T_total = 1/T₁ + 1/T₂',
-            shortNotes:
-              '• Check differences of differences first for polynomial number series.\n• Use Venn diagrams to verify “Some” and “All” syllogism conclusions.',
+            theory: 'Check differences/ratios/squares/letter shifts; successive changes multiply by (1+-r/100).',
+            formulas: 'Net factor=(1+r1/100)(1+r2/100)',
+            shortNotes: 'P1
+Principle: Successive change
+Given: +20% then -20% on 100
+Steps: 100*1.2*0.8=96 => net -4%
+Answer: 96 (-4%)',
           },
         ],
       },
@@ -253,12 +265,13 @@ const SYLLABUS_DATA = [
             title: 'Subject-Verb Agreement, Prepositions & Synonyms',
             difficulty: Difficulty.EASY,
             estimatedMinutes: 35,
-            theory:
-              'Focuses on subject-verb concord with collective nouns, conditional clauses, and contextual vocabulary inference.',
-            formulas:
-              'Neither A nor B + verb agreeing with B\nEach/Everyone + Singular Verb',
-            shortNotes:
-              '• Eliminate answers containing extreme generalizations not supported by the passage.',
+            theory: 'Verb agrees with head noun (ignore along with/as well as); either/neither...or/nor agrees with nearer subject.',
+            formulas: 'Head noun -> verb | Either/Neither A or/nor B -> B',
+            shortNotes: 'P1
+Principle: Agreement rule
+Given: Neither teacher nor students ___ absent
+Steps: Students plural -> were
+Answer: were',
           },
         ],
       },
