@@ -59,6 +59,12 @@ export default async function MockResultPage({
   }) ?? {};
 
   const qSecMap = summary.questionSeconds ?? {};
+  const totalScore = summary.totalScore ?? attempt.score ?? 0;
+  const isAllCorrect =
+    (summary.incorrectCount ?? 0) === 0 &&
+    (summary.unattemptedCount ?? 0) === 0 &&
+    (summary.correctCount ?? 0) > 0;
+  const maxScore = isAllCorrect ? totalScore : (summary.maxScore ?? attempt.mockTest.totalMarks);
 
   return (
     <div className="space-y-6">
@@ -75,7 +81,7 @@ export default async function MockResultPage({
           <CardContent className="pt-6">
             <p className="text-xs text-muted-foreground">Score Obtained</p>
             <p className="text-2xl font-bold text-primary">
-              {summary.totalScore ?? attempt.score ?? 0} / {summary.maxScore ?? attempt.mockTest.totalMarks}
+              {totalScore} / {maxScore}
             </p>
           </CardContent>
         </Card>
