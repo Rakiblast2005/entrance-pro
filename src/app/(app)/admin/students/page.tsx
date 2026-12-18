@@ -1,6 +1,9 @@
 import { redirect } from "next/navigation";
+import { AlertTriangle, GraduationCap } from "lucide-react";
 import { getCurrentUser } from "@/lib/auth/session";
 import { db as prisma } from "@/lib/db";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ExportPdfButton } from "./ExportPdfButton";
 
 export const dynamic = "force-dynamic";
@@ -87,66 +90,123 @@ export default async function AdminStudentsPage() {
   }
 
   return (
-    <div className="space-y-6 p-6">
-      <div>
-        <h1 className="text-2xl font-semibold">Student Progress and Parent PDF Reports</h1>
-        <p className="text-sm text-muted-foreground">
-          Export a student progress PDF report for sharing with parents.
-        </p>
+    <div className="space-y-8">
+      {/* Header */}
+      <div className="flex flex-col gap-3 border-b border-border/60 pb-6 sm:flex-row sm:items-end sm:justify-between">
+        <div className="space-y-1.5">
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/10 px-3 py-0.5 text-xs font-medium text-primary">
+            <GraduationCap className="size-3.5" aria-hidden />
+            Student Telemetry &amp; Exports
+          </div>
+          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+            Student Progress and Parent PDF Reports
+          </h1>
+          <p className="max-w-2xl text-sm text-muted-foreground">
+            Export a student progress PDF report for sharing with parents.
+          </p>
+        </div>
+        <Badge variant="outline" className="w-fit shrink-0 tabular-nums">
+          {students.length} {students.length === 1 ? "student" : "students"}
+        </Badge>
       </div>
 
       {loadError ? (
-        <div className="rounded-lg border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-400">
-          {loadError}
+        <div className="flex items-center gap-2 rounded-lg border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-sm text-rose-600 dark:text-rose-400">
+          <AlertTriangle className="size-4 shrink-0" />
+          <span>{loadError}</span>
         </div>
       ) : null}
 
-      <div className="overflow-x-auto rounded-lg border">
-        <table className="w-full text-left text-sm">
-          <thead className="border-b bg-muted/40">
-            <tr>
-              <th className="px-4 py-3 font-medium">Student</th>
-              <th className="px-4 py-3 font-medium">School / City</th>
-              <th className="px-4 py-3 font-medium">Level &amp; Daily Hrs</th>
-              <th className="px-4 py-3 font-medium">Attempts</th>
-              <th className="px-4 py-3 font-medium">Progress (Completed / Total)</th>
-              <th className="px-4 py-3 font-medium text-right">Parent Share PDF</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y">
-            {students.length === 0 ? (
-              <tr>
-                <td colSpan={6} className="px-4 py-6 text-center text-muted-foreground">
-                  No student accounts found yet.
-                </td>
-              </tr>
-            ) : (
-              students.map((s) => (
-                <tr key={s.id}>
-                  <td className="px-4 py-3 font-medium">
-                    {s.name ?? "Unnamed Student"}
-                    <div className="text-xs text-muted-foreground">{s.email}</div>
-                  </td>
-                  <td className="px-4 py-3">
-                    {[s.school, s.city].filter(Boolean).join(", ") || "-"}
-                  </td>
-                  <td className="px-4 py-3">
-                    {s.prep ?? "-"}
-                    {s.hrs != null ? ` (${s.hrs}h/d)` : ""}
-                  </td>
-                  <td className="px-4 py-3">{s.attempts_count}</td>
-                  <td className="px-4 py-3">
-                    {s.completed_entries} / {s.progress_entries}
-                  </td>
-                  <td className="px-4 py-3 text-right">
-                    <ExportPdfButton studentId={s.id} studentName={s.name} />
-                  </td>
+      <Card className="border-border/70">
+        <CardHeader className="border-b border-border/60 pb-4">
+          <CardTitle className="text-base font-semibold tracking-tight">
+            Student Roster
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="p-0">
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-sm">
+              <thead className="border-b border-border/60 bg-muted/40 text-xs uppercase tracking-wider text-muted-foreground">
+                <tr>
+                  <th className="px-4 py-3 font-medium">Student</th>
+                  <th className="px-4 py-3 font-medium">School / City</th>
+                  <th className="px-4 py-3 font-medium">Level &amp; Daily Hrs</th>
+                  <th className="px-4 py-3 font-medium">Attempts</th>
+                  <th className="px-4 py-3 font-medium">Progress (Completed / Total)</th>
+                  <th className="px-4 py-3 font-medium text-right">Parent Share PDF</th>
                 </tr>
-              ))
-            )}
-          </tbody>
-        </table>
-      </div>
+              </thead>
+              <tbody className="divide-y divide-border/60">
+                {students.length === 0 ? (
+                  <tr>
+                    <td colSpan={6} className="px-4 py-8 text-center text-muted-foreground">
+                      No student accounts found yet.
+                    </td>
+                  </tr>
+                ) : (
+                  students.map((s) => {
+                    const pct =
+                      s.progress_entries > 0
+                        ? Math.round((s.completed_entries / s.progress_entries) * 100)
+                        : 0;
+                    const initials = (s.name || s.email || "S")
+                      .split(/\s+/)
+                      .map((part) => part[0])
+                      .join("")
+                      .slice(0, 2)
+                      .toUpperCase();
+
+                    return (
+                      <tr key={s.id} className="transition-colors hover:bg-muted/30">
+                        <td className="px-4 py-3.5">
+                          <div className="flex items-center gap-3">
+                            <div className="grid size-9 shrink-0 place-items-center rounded-full bg-primary/10 text-xs font-semibold text-primary">
+                              {initials}
+                            </div>
+                            <div className="min-w-0">
+                              <p className="font-medium text-foreground">
+                                {s.name ?? "Unnamed Student"}
+                              </p>
+                              <p className="truncate text-xs text-muted-foreground">{s.email}</p>
+                            </div>
+                          </div>
+                        </td>
+                        <td className="px-4 py-3.5 text-muted-foreground">
+                          {[s.school, s.city].filter(Boolean).join(", ") || "—"}
+                        </td>
+                        <td className="px-4 py-3.5 tabular-nums text-muted-foreground">
+                          {s.prep ?? "—"}
+                          {s.hrs != null ? ` (${s.hrs}h/d)` : ""}
+                        </td>
+                        <td className="px-4 py-3.5 tabular-nums font-medium">
+                          {s.attempts_count}
+                        </td>
+                        <td className="px-4 py-3.5">
+                          <div className="min-w-[120px] space-y-1">
+                            <p className="text-xs font-semibold tabular-nums">
+                              {s.completed_entries} / {s.progress_entries}{" "}
+                              <span className="text-muted-foreground">({pct}%)</span>
+                            </p>
+                            <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
+                              <div
+                                className="h-full rounded-full bg-primary transition-all"
+                                style={{ width: `${Math.min(100, Math.max(0, pct))}%` }}
+                              />
+                            </div>
+                          </div>
+                        </td>
+                        <td className="px-4 py-3.5 text-right">
+                          <ExportPdfButton studentId={s.id} studentName={s.name} />
+                        </td>
+                      </tr>
+                    );
+                  })
+                )}
+              </tbody>
+            </table>
+          </div>
+        </CardContent>
+      </Card>
     </div>
   );
 }
