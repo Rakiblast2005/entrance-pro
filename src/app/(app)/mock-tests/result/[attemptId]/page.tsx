@@ -168,7 +168,9 @@ export default async function MockResultPage({
                     <span className="text-xs font-bold">Q{idx + 1}.</span>
                     <Badge variant="outline">{q.subject.name}</Badge>
                     {ans.isCorrect === true && (
-                      <Badge className="bg-emerald-600"><CheckCircle2 className="mr-1 size-3" /> +{ans.marksAwarded}</Badge>
+                      <Badge className="border border-emerald-400 font-semibold !bg-emerald-950 !text-emerald-100">
+                        <CheckCircle2 className="mr-1 size-3" /> +{ans.marksAwarded}
+                      </Badge>
                     )}
                     {ans.isCorrect === false && (
                       <Badge variant="destructive"><XCircle className="mr-1 size-3" /> {ans.marksAwarded}</Badge>
