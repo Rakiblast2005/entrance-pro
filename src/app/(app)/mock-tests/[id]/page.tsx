@@ -12,27 +12,29 @@ export default async function TakeMockTestPage({
 }) {
   const { id } = await params;
   const { subject, topic, fresh } = await searchParams;
-  const user = await requireUser(`/mock-tests/${id}`);
 
-  const mock = await db.mockTest.findUnique({
-    where: { id },
-    include: {
-      examination: { select: { id: true, code: true } },
-      questions: {
-        orderBy: { position: "asc" },
-        include: {
-          question: {
-            include: {
-              subject: { select: { name: true } },
-              topic: { select: { title: true } },
-              chapter: { select: { title: true } },
-              options: { orderBy: { position: "asc" } },
+  const [user, mock] = await Promise.all([
+    requireUser(`/mock-tests/${id}`),
+    db.mockTest.findUnique({
+      where: { id },
+      include: {
+        examination: { select: { id: true, code: true } },
+        questions: {
+          orderBy: { position: "asc" },
+          include: {
+            question: {
+              include: {
+                subject: { select: { name: true } },
+                topic: { select: { title: true } },
+                chapter: { select: { title: true } },
+                options: { orderBy: { position: "asc" } },
+              },
             },
           },
         },
       },
-    },
-  });
+    }),
+  ]);
 
   if (!mock) notFound();
 
