@@ -1,9 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
-import { requireUser } from "@/lib/auth/session";
+import { checkSameOrigin } from "@/lib/origin";
+import { clearSession, getCurrentUser } from "@/lib/auth/session";
 
 export async function POST(req: NextRequest) {
-  const user = await requireUser();
+  const originErr = checkSameOrigin(req);
+  if (originErr) return originErr;
+
+  const user = await getCurrentUser();
   if (!user) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
@@ -22,12 +26,6 @@ export async function POST(req: NextRequest) {
     db.user.delete({ where: { id: user.id } }),
   ]);
 
-  const res = NextResponse.json({ deleted: true });
-  res.cookies.set("session", "", {
-    httpOnly: true,
-    sameSite: "lax",
-    path: "/",
-    maxAge: 0,
-  });
-  return res;
+  await clearSession();
+  return NextResponse.json({ deleted: true });
 }
