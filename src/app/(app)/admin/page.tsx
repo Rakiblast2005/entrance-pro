@@ -1,6 +1,17 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ArrowRight, FilePlus2, Megaphone, ShieldCheck, Users } from "lucide-react";
+import {
+  Activity,
+  ArrowRight,
+  BookOpen,
+  FilePlus2,
+  GraduationCap,
+  HelpCircle,
+  Megaphone,
+  Shield,
+  ShieldCheck,
+  Users,
+} from "lucide-react";
 import { db } from "@/lib/db";
 import { requireUser } from "@/lib/auth/session";
 import { Badge } from "@/components/ui/badge";
@@ -51,65 +62,136 @@ export default async function AdminOverviewPage() {
     }),
   ]);
 
+  const kpis = [
+    { label: "Registered Students", value: studentCount.toLocaleString(), icon: GraduationCap },
+    { label: "Administrators", value: adminCount.toLocaleString(), icon: Shield },
+    { label: "Active Exams", value: examCount.toLocaleString(), icon: BookOpen },
+    { label: "Published Questions", value: questionCount.toLocaleString(), icon: HelpCircle },
+    {
+      label: "CBT Mocks / Alerts",
+      value: `${mockCount} / ${announcementCount}`,
+      icon: Activity,
+    },
+  ];
+
+  const actions = [
+    {
+      title: "Question & PYQ Manager",
+      description:
+        "Add verified MCQs and PYQs or audit and remove existing questions from the live bank.",
+      href: "/admin/questions",
+      cta: "Open Question Studio",
+      icon: FilePlus2,
+    },
+    {
+      title: "Announcements & Alerts",
+      description:
+        "Publish official 2026 exam notifications, deadlines, and syllabus alerts to student dashboards.",
+      href: "/admin/announcements",
+      cta: "Manage Alerts",
+      icon: Megaphone,
+    },
+    {
+      title: "User & Role Management",
+      description:
+        "Manage registered accounts, enforce single-admin governance, and assign reviewer roles.",
+      href: "/admin/users",
+      cta: "Manage Users",
+      icon: Users,
+    },
+  ];
+
   return (
-    <div className="space-y-6">
-      <div>
-        <Badge variant="default" className="mb-1 inline-flex items-center gap-1">
-          <ShieldCheck className="size-3.5" /> Administrator Command Center
-        </Badge>
-        <h1 className="text-2xl font-bold tracking-tight">Platform Governance &amp; Student Telemetry</h1>
-        <p className="text-sm text-muted-foreground">
-          Monitor student preparation metrics and jump directly into question publishing, official alerts, or user management.
-        </p>
+    <div className="space-y-8">
+      <div className="flex flex-col gap-3 border-b border-border/60 pb-6 sm:flex-row sm:items-end sm:justify-between">
+        <div className="space-y-2">
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
+            <ShieldCheck className="size-3.5" aria-hidden />
+            Administrator Command Center
+          </div>
+          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+            Platform Governance &amp; Student Telemetry
+          </h1>
+          <p className="max-w-2xl text-sm text-muted-foreground">
+            Monitor student preparation metrics and jump directly into question publishing, official
+            alerts, or user management.
+          </p>
+        </div>
+        <Button asChild variant="outline" size="sm" className="w-fit shrink-0">
+          <Link href="/admin/students">
+            View All Students
+            <ArrowRight className="ml-1.5 size-3.5" />
+          </Link>
+        </Button>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-        <Card><CardContent className="pt-5"><p className="text-xs text-muted-foreground">Registered Students</p><p className="mt-1 text-2xl font-bold">{studentCount}</p></CardContent></Card>
-        <Card><CardContent className="pt-5"><p className="text-xs text-muted-foreground">Administrators</p><p className="mt-1 text-2xl font-bold">{adminCount}</p></CardContent></Card>
-        <Card><CardContent className="pt-5"><p className="text-xs text-muted-foreground">Active Exams</p><p className="mt-1 text-2xl font-bold">{examCount}</p></CardContent></Card>
-        <Card><CardContent className="pt-5"><p className="text-xs text-muted-foreground">Published Questions</p><p className="mt-1 text-2xl font-bold">{questionCount}</p></CardContent></Card>
-        <Card><CardContent className="pt-5"><p className="text-xs text-muted-foreground">CBT Mocks / Alerts</p><p className="mt-1 text-2xl font-bold">{mockCount} / {announcementCount}</p></CardContent></Card>
+        {kpis.map((kpi) => (
+          <Card
+            key={kpi.label}
+            className="border-border/70 transition-colors hover:border-primary/40"
+          >
+            <CardContent className="p-5">
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-xs font-medium text-muted-foreground">{kpi.label}</p>
+                <div className="grid size-8 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary">
+                  <kpi.icon className="size-4" aria-hidden />
+                </div>
+              </div>
+              <p className="mt-3 text-2xl font-bold tracking-tight tabular-nums">{kpi.value}</p>
+            </CardContent>
+          </Card>
+        ))}
       </div>
 
       <div className="grid gap-4 md:grid-cols-3">
-        <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="flex items-center gap-2 text-base"><FilePlus2 className="size-4 text-primary" /> Question &amp; PYQ Manager</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-3 text-sm">
-            <p className="text-muted-foreground">Add verified MCQs and PYQs or audit and remove existing questions from the live bank.</p>
-            <Button asChild size="sm"><Link href="/admin/questions">Open Question Studio <ArrowRight className="ml-1 size-4" /></Link></Button>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="flex items-center gap-2 text-base"><Megaphone className="size-4 text-primary" /> Announcements &amp; Alerts</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-3 text-sm">
-            <p className="text-muted-foreground">Publish official 2026 exam notifications, deadlines, and syllabus alerts to student dashboards.</p>
-            <Button asChild size="sm"><Link href="/admin/announcements">Manage Alerts <ArrowRight className="ml-1 size-4" /></Link></Button>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="flex items-center gap-2 text-base"><Users className="size-4 text-primary" /> User &amp; Role Management</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-3 text-sm">
-            <p className="text-muted-foreground">Manage registered accounts, enforce single-admin governance, and assign reviewer roles.</p>
-            <Button asChild size="sm"><Link href="/admin/users">Manage Users <ArrowRight className="ml-1 size-4" /></Link></Button>
-          </CardContent>
-        </Card>
+        {actions.map((action) => (
+          <Card
+            key={action.href}
+            className="group flex flex-col border-border/70 transition-all hover:border-primary/40 hover:shadow-sm"
+          >
+            <CardHeader className="pb-3">
+              <div className="mb-3 grid size-10 place-items-center rounded-lg bg-primary/10 text-primary">
+                <action.icon className="size-5" aria-hidden />
+              </div>
+              <CardTitle className="text-base font-semibold tracking-tight">
+                {action.title}
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="flex flex-1 flex-col justify-between gap-5 text-sm">
+              <p className="leading-relaxed text-muted-foreground">{action.description}</p>
+              <Button asChild size="sm" className="w-fit font-medium">
+                <Link href={action.href}>
+                  {action.cta}
+                  <ArrowRight className="ml-1.5 size-4 transition-transform group-hover:translate-x-0.5" />
+                </Link>
+              </Button>
+            </CardContent>
+          </Card>
+        ))}
       </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base">Student Preparation &amp; Mock Performance Monitor</CardTitle>
+      <Card className="border-border/70">
+        <CardHeader className="flex flex-row items-center justify-between gap-4 border-b border-border/60 pb-4">
+          <div>
+            <CardTitle className="text-base font-semibold tracking-tight">
+              Student Preparation &amp; Mock Performance Monitor
+            </CardTitle>
+            <p className="mt-1 text-xs text-muted-foreground">
+              Live syllabus completion and submitted mock attempt summaries across{" "}
+              {students.length} registered {students.length === 1 ? "student" : "students"}.
+            </p>
+          </div>
+          <Badge variant="outline" className="hidden shrink-0 sm:inline-flex">
+            {totalTopics.toLocaleString()} total topics
+          </Badge>
         </CardHeader>
-        <CardContent className="space-y-3 text-sm">
+
+        <CardContent className="divide-y divide-border/60 p-0 text-sm">
           {students.length === 0 ? (
-            <p className="text-muted-foreground">No student accounts registered yet.</p>
+            <div className="p-8 text-center text-muted-foreground">
+              No student accounts registered yet.
+            </div>
           ) : (
             students.map((st) => {
               const exams = allStudentExams.filter((e) => e.userId === st.id);
@@ -117,35 +199,72 @@ export default async function AdminOverviewPage() {
               const attempts = allAttempts.filter((a) => a.userId === st.id);
               const pct = totalTopics > 0 ? Math.round((completedCount / totalTopics) * 100) : 0;
               const latestAttempt = attempts[0];
+              const initials = (st.name || st.email || "S")
+                .split(/\s+/)
+                .map((part) => part[0])
+                .join("")
+                .slice(0, 2)
+                .toUpperCase();
 
               return (
-                <div key={st.id} className="flex flex-wrap items-center justify-between gap-4 rounded-lg border p-3">
-                  <div className="space-y-1">
-                    <p className="font-medium">{st.name} <span className="text-xs text-muted-foreground">({st.email})</span></p>
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      {exams.length === 0 ? (
-                        <span className="text-xs text-muted-foreground">No target exams enrolled</span>
-                      ) : (
-                        exams.map((e) => (
-                          <Badge key={e.id} variant={e.isPrimary ? "default" : "outline"}>
-                            {e.examination.code}
-                          </Badge>
-                        ))
-                      )}
+                <div
+                  key={st.id}
+                  className="flex flex-col gap-4 p-4 transition-colors hover:bg-muted/30 lg:flex-row lg:items-center lg:justify-between"
+                >
+                  <div className="flex items-start gap-3">
+                    <div className="grid size-10 shrink-0 place-items-center rounded-full bg-primary/10 text-xs font-semibold text-primary">
+                      {initials}
+                    </div>
+                    <div className="min-w-0 space-y-1.5">
+                      <div className="flex flex-wrap items-baseline gap-x-2">
+                        <p className="font-medium text-foreground">{st.name}</p>
+                        <span className="truncate text-xs text-muted-foreground">{st.email}</span>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        {exams.length === 0 ? (
+                          <span className="text-xs text-muted-foreground">
+                            No target exams enrolled
+                          </span>
+                        ) : (
+                          exams.map((e) => (
+                            <Badge
+                              key={e.id}
+                              variant={e.isPrimary ? "default" : "outline"}
+                              className="text-[11px]"
+                            >
+                              {e.examination.code}
+                            </Badge>
+                          ))
+                        )}
+                      </div>
                     </div>
                   </div>
-                  <div className="flex flex-wrap items-center gap-4 text-xs">
-                    <div>
+
+                  <div className="grid grid-cols-3 gap-4 pl-13 text-xs sm:gap-8 lg:pl-0">
+                    <div className="min-w-[120px]">
                       <p className="text-muted-foreground">Syllabus Completed</p>
-                      <p className="font-semibold">{completedCount} / {totalTopics} ({pct}%)</p>
+                      <p className="mt-0.5 font-semibold tabular-nums">
+                        {completedCount} / {totalTopics}{" "}
+                        <span className="text-muted-foreground">({pct}%)</span>
+                      </p>
+                      <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-muted">
+                        <div
+                          className="h-full rounded-full bg-primary transition-all"
+                          style={{ width: `${Math.min(100, Math.max(0, pct))}%` }}
+                        />
+                      </div>
                     </div>
+
                     <div>
                       <p className="text-muted-foreground">Mock Attempts</p>
-                      <p className="font-semibold">{attempts.length} completed</p>
+                      <p className="mt-0.5 font-semibold tabular-nums">
+                        {attempts.length} completed
+                      </p>
                     </div>
+
                     <div>
                       <p className="text-muted-foreground">Latest Score</p>
-                      <p className="font-semibold">
+                      <p className="mt-0.5 font-semibold tabular-nums">
                         {latestAttempt
                           ? `${latestAttempt.score ?? 0} / ${latestAttempt.mockTest.totalMarks}`
                           : "—"}
