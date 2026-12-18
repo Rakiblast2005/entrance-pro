@@ -6,7 +6,7 @@ import "./globals.css";
 
 import { CookieBanner } from "@/components/cookie-banner";
 export const metadata: Metadata = {
-  title: { default: "ENTRANCE PRO â€“ AI University Exam Preparation", template: "%s Â· ENTRANCE PRO" },
+  title: { default: "ENTRANCE PRO University Exam Preparation", template: "%s - 🎓 ENTRANCE PRO" },
   description: "Prepare for national, state and university engineering entrance examinations and get admission guidance across India.",
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };
