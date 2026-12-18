@@ -107,10 +107,10 @@ export function MockTestBrowser({
                 <CardContent className="space-y-4">
                   <div className="flex flex-wrap items-center gap-4 text-xs text-muted-foreground">
                     <span className="flex items-center gap-1">
-                      <FileCheck2 className="size-3.5" /> {m.questionCount} Questions
+                      <FileCheck2 className="size-3.5" /> {chosenSubject || chosenTopic ? `Up to ${m.questionCount} Questions` : `${m.questionCount} Questions`}
                     </span>
                     <span className="flex items-center gap-1">
-                      <Clock className="size-3.5" /> {m.durationMinutes} Mins
+                      <Clock className="size-3.5" /> {chosenSubject || chosenTopic ? `Up to ${m.durationMinutes} Mins` : `${m.durationMinutes} Mins`}
                     </span>
                     <span>Max Marks: {m.totalMarks}</span>
                   </div>
