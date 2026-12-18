@@ -159,6 +159,7 @@ export default async function MockResultPage({
         {attempt.answers.map((ans, idx) => {
           const q = ans.question;
           const qSec = qSecMap[q.id] ?? 0;
+          const optionKeys = ["A", "B", "C", "D"];
           return (
             <Card key={ans.id}>
               <CardHeader className="pb-2">
@@ -179,15 +180,48 @@ export default async function MockResultPage({
                       <Clock className="size-3" /> {formatDuration(qSec)}
                     </Badge>
                   </div>
-                  <span className="text-xs text-muted-foreground">
-                    Your Answer: <strong>{ans.selected ?? "None"}</strong> · Correct: <strong>{q.correctAnswer}</strong>
-                  </span>
                 </div>
                 <CardTitle className="pt-2 text-base font-medium">
                   <MathText text={q.statement} />
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-2 text-sm">
+                <div className="grid gap-2 sm:grid-cols-2">
+                  {optionKeys.map((key, optIdx) => {
+                    const opt = q.options[optIdx];
+                    const optText = (opt as { label?: string; text?: string; content?: string } | undefined)?.text
+                      ?? (opt as { label?: string; text?: string; content?: string } | undefined)?.content
+                      ?? "";
+                    const isSelected = ans.selected === key;
+                    const isCorrectOption = q.correctAnswer === key;
+
+                    let styleClass = "border-border text-muted-foreground";
+                    let tagText = "";
+
+                    if (isSelected && isCorrectOption) {
+                      styleClass = "border-emerald-500 bg-emerald-500/15 text-emerald-500 font-medium";
+                      tagText = " (Your Answer · Correct)";
+                    } else if (isSelected && !isCorrectOption) {
+                      styleClass = "border-red-500 bg-red-500/15 text-red-500 font-medium";
+                      tagText = " (Your Answer · Wrong)";
+                    } else if (isCorrectOption) {
+                      styleClass = "border-emerald-500 bg-emerald-500/15 text-emerald-500 font-medium";
+                      tagText = " (Correct Answer)";
+                    }
+
+                    return (
+                      <div key={key} className={`rounded-md border px-3 py-2 text-xs ${styleClass}`}>
+                        <span>Option {key}</span>
+                        {optText ? (
+                          <>
+                            : <MathText text={optText} />
+                          </>
+                        ) : null}
+                        {tagText ? <span>{tagText}</span> : null}
+                      </div>
+                    );
+                  })}
+                </div>
                 {q.explanation && (
                   <div className="rounded-md bg-muted/50 p-3 text-xs leading-relaxed text-muted-foreground">
                     <strong>Explanation:</strong> <MathText text={q.explanation} />
