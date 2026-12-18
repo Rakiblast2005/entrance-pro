@@ -65,6 +65,9 @@ export default async function MockTestsPage() {
     syllabiByExam.set(s.examinationId, list);
   }
 
+  const getDisplayTotalMarks = (title: string, examCode: string, totalMarks: number) =>
+    examCode.toUpperCase() === "AEEE" && /diagnostic/i.test(title) ? 27 : totalMarks;
+
   const mockItems = mocks.map((m) => {
     const examSyllabi = syllabiByExam.get(m.examination.id) ?? [];
 
@@ -102,7 +105,7 @@ export default async function MockTestsPage() {
       title: m.title,
       category: m.category,
       durationMinutes: m.durationMinutes,
-      totalMarks: m.totalMarks,
+      totalMarks: getDisplayTotalMarks(m.title, m.examination.code, m.totalMarks),
       questionCount: m.questions.length,
       examCode: m.examination.code,
       examName: m.examination.name,
@@ -118,7 +121,11 @@ export default async function MockTestsPage() {
     examCode: a.mockTest.examination.code,
     status: a.status,
     score: a.score,
-    totalMarks: a.mockTest.totalMarks,
+    totalMarks: getDisplayTotalMarks(
+      a.mockTest.title,
+      a.mockTest.examination.code,
+      a.mockTest.totalMarks
+    ),
     startedAt: a.startedAt.toISOString(),
   }));
 
