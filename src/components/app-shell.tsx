@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
@@ -152,8 +152,8 @@ export function AppShell({
           </div>
           <div className="hidden text-sm text-muted-foreground lg:block">
             {isAdmin
-              ? "ENTRANCE PRO · Administrator Control Center & Content Governance"
-              : "ENTRANCE PRO · Complete B.Tech Entrance Preparation & Admission Suite"}
+              ? "ENTRANCE PRO Â· Administrator Control Center & Content Governance"
+              : "ENTRANCE PRO Â· Complete B.Tech Entrance Preparation & Admission Suite"}
           </div>
           <ThemeToggle />
         </header>
@@ -165,6 +165,7 @@ export function AppShell({
             </Button>
           </div>
         )}
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-primary-foreground focus:outline-none focus:ring-2 focus:ring-ring">Skip to main content</a>
         <main id="main" className="mx-auto w-full max-w-6xl flex-1 p-4 sm:p-6">
           {children}
         </main>
