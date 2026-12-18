@@ -1,5 +1,16 @@
-﻿import { db } from "@/lib/db";
+import Link from "next/link";
+import {
+  ArrowRight,
+  BookOpenCheck,
+  CheckCircle2,
+  ClipboardList,
+  Layers,
+  Timer,
+} from "lucide-react";
+import { db } from "@/lib/db";
 import { requireUser } from "@/lib/auth/session";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 import { MockTestBrowser } from "@/components/mock-test/mock-test-browser";
 
 export default async function MockTestsPage() {
@@ -111,15 +122,68 @@ export default async function MockTestsPage() {
     startedAt: a.startedAt.toISOString(),
   }));
 
+  const uniqueExams = new Set(mockItems.map((m) => m.examCode)).size;
+  const completedAttempts = attemptItems.filter(
+    (a) => a.status === "SUBMITTED" || a.status === "EXPIRED"
+  ).length;
+  const totalQuestions = mockItems.reduce((sum, m) => sum + m.questionCount, 0);
+
+  const stats = [
+    { label: "Available Mocks", value: mockItems.length.toLocaleString(), icon: ClipboardList },
+    { label: "Covered Exams", value: uniqueExams.toLocaleString(), icon: Layers },
+    { label: "Total Mock Questions", value: totalQuestions.toLocaleString(), icon: BookOpenCheck },
+    { label: "Completed Attempts", value: completedAttempts.toLocaleString(), icon: CheckCircle2 },
+  ];
+
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight">CBT Mock Test Center</h1>
-        <p className="text-sm text-muted-foreground">
-          Search exams, pick a subject, select a topic from that exam&apos;s syllabus, and launch topic-based questions.
-        </p>
+    <div className="space-y-8">
+      {/* Header */}
+      <div className="flex flex-col gap-4 border-b border-border/60 pb-6 sm:flex-row sm:items-end sm:justify-between">
+        <div className="space-y-1.5">
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/10 px-3 py-0.5 text-xs font-medium text-primary">
+            <Timer className="size-3.5" aria-hidden />
+            CBT Exam Engine
+          </div>
+          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">CBT Mock Test Center</h1>
+          <p className="max-w-2xl text-sm text-muted-foreground">
+            Search exams, pick a subject, select a topic from that exam&apos;s syllabus, and launch
+            timed, topic-based questions.
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <Button variant="outline" size="sm" asChild>
+            <Link href="/mistakes">Review Mistakes</Link>
+          </Button>
+          <Button variant="outline" size="sm" asChild>
+            <Link href="/practice">
+              Question Bank
+              <ArrowRight className="ml-1.5 size-3.5" />
+            </Link>
+          </Button>
+        </div>
       </div>
 
+      {/* KPI Strip */}
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {stats.map((stat) => (
+          <Card
+            key={stat.label}
+            className="border-border/70 transition-colors hover:border-primary/40"
+          >
+            <CardContent className="p-5">
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-xs font-medium text-muted-foreground">{stat.label}</p>
+                <div className="grid size-8 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary">
+                  <stat.icon className="size-4" aria-hidden />
+                </div>
+              </div>
+              <p className="mt-3 text-2xl font-bold tracking-tight tabular-nums">{stat.value}</p>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+
+      {/* Browser */}
       <MockTestBrowser mocks={mockItems} attempts={attemptItems} />
     </div>
   );
