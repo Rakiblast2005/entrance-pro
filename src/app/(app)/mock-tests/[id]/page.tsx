@@ -112,6 +112,11 @@ export default async function TakeMockTestPage({
     questionsList = questionsList.filter((q) => q.subjectName.toLowerCase() === normSubject);
   }
 
+  if (isFilteredDrill) {
+    const maxDrillQuestions = Math.max(1, mock.questions.length || 9);
+    questionsList = questionsList.slice(0, maxDrillQuestions);
+  }
+
   if (normTopic) {
     questionsList = questionsList.filter((q) => {
       const tTitle = q.topicTitle.toLowerCase().trim();
