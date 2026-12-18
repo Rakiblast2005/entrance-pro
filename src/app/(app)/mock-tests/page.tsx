@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { db } from "@/lib/db";
 import { requireUser } from "@/lib/auth/session";
+import { getDiagnosticRule } from "@/lib/diagnostic-config";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { MockTestBrowser } from "@/components/mock-test/mock-test-browser";
@@ -65,9 +66,6 @@ export default async function MockTestsPage() {
     syllabiByExam.set(s.examinationId, list);
   }
 
-  const getDisplayTotalMarks = (title: string, examCode: string, totalMarks: number) =>
-    examCode.toUpperCase() === "AEEE" && /diagnostic/i.test(title) ? 27 : totalMarks;
-
   const mockItems = mocks.map((m) => {
     const examSyllabi = syllabiByExam.get(m.examination.id) ?? [];
 
@@ -100,12 +98,14 @@ export default async function MockTestsPage() {
       topicsBySubject[sub] = Array.from(new Set([...topicsBySubject[sub], ...qTopicTitles]));
     }
 
+    const rule = getDiagnosticRule(m.examination.code, m.title);
+
     return {
       id: m.id,
       title: m.title,
       category: m.category,
-      durationMinutes: m.durationMinutes,
-      totalMarks: getDisplayTotalMarks(m.title, m.examination.code, m.totalMarks),
+      durationMinutes: rule ? rule.durationMinutes : m.durationMinutes,
+      totalMarks: rule ? rule.totalMarks : m.totalMarks,
       questionCount: m.questions.length,
       examCode: m.examination.code,
       examName: m.examination.name,
@@ -114,20 +114,20 @@ export default async function MockTestsPage() {
     };
   });
 
-  const attemptItems = attempts.map((a) => ({
-    id: a.id,
-    mockTestId: a.mockTestId,
-    title: a.mockTest.title,
-    examCode: a.mockTest.examination.code,
-    status: a.status,
-    score: a.score,
-    totalMarks: getDisplayTotalMarks(
-      a.mockTest.title,
-      a.mockTest.examination.code,
-      a.mockTest.totalMarks
-    ),
-    startedAt: a.startedAt.toISOString(),
-  }));
+  const attemptItems = attempts.map((a) => {
+    const rule = getDiagnosticRule(a.mockTest.examination.code, a.mockTest.title);
+
+    return {
+      id: a.id,
+      mockTestId: a.mockTestId,
+      title: a.mockTest.title,
+      examCode: a.mockTest.examination.code,
+      status: a.status,
+      score: a.score,
+      totalMarks: rule ? rule.totalMarks : a.mockTest.totalMarks,
+      startedAt: a.startedAt.toISOString(),
+    };
+  });
 
   const uniqueExams = new Set(mockItems.map((m) => m.examCode)).size;
   const completedAttempts = attemptItems.filter(
