@@ -152,8 +152,8 @@ export function AppShell({
           </div>
           <div className="hidden text-sm text-muted-foreground lg:block">
             {isAdmin
-              ? "ENTRANCE PRO Â· Administrator Control Center & Content Governance"
-              : "ENTRANCE PRO Â· Complete B.Tech Entrance Preparation & Admission Suite"}
+              ? "ENTRANCE PRO \u00B7 Administrator Control Center & Content Governance"
+              : "ENTRANCE PRO \u00B7 Complete B.Tech Entrance Preparation & Admission Suite"}
           </div>
           <ThemeToggle />
         </header>
