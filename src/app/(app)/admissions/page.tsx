@@ -3,6 +3,7 @@ import { Building2, Calendar, ExternalLink, GraduationCap, ShieldCheck } from "l
 import { db } from "@/lib/db";
 import { requireUser } from "@/lib/auth/session";
 import { Badge } from "@/components/ui/badge";
+import { CampusStatusBadge } from "@/components/campus-status-badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
@@ -25,8 +26,7 @@ export default async function AdmissionsGuidePage() {
         university: { select: { name: true, shortName: true } },
         programmes: { include: { programme: true }, take: 6 },
       },
-      orderBy: { name: "asc" },
-      take: 18,
+      orderBy: [{ university: { shortName: "asc" } }, { name: "asc" }], take: 60,
     }),
   ]);
 
@@ -48,7 +48,7 @@ export default async function AdmissionsGuidePage() {
       <div className="grid gap-4 md:grid-cols-3">
         <Card>
           <CardHeader className="pb-2">
-            <Badge variant="default" className="w-fit">Pathway 1 · National CBT</Badge>
+            <Badge variant="default" className="w-fit">Pathway 1 Â· National CBT</Badge>
             <CardTitle className="pt-1 text-base">JEE Main / JoSAA &amp; CSAB</CardTitle>
           </CardHeader>
           <CardContent className="text-xs leading-relaxed text-muted-foreground">
@@ -57,7 +57,7 @@ export default async function AdmissionsGuidePage() {
         </Card>
         <Card>
           <CardHeader className="pb-2">
-            <Badge variant="success" className="w-fit">Pathway 2 · Board Marks Counselling</Badge>
+            <Badge variant="success" className="w-fit">Pathway 2 Â· Board Marks Counselling</Badge>
             <CardTitle className="pt-1 text-base">TNEA (Anna University / Tamil Nadu)</CardTitle>
           </CardHeader>
           <CardContent className="text-xs leading-relaxed text-muted-foreground">
@@ -66,8 +66,8 @@ export default async function AdmissionsGuidePage() {
         </Card>
         <Card>
           <CardHeader className="pb-2">
-            <Badge variant="warning" className="w-fit">Pathway 3 · University Entrance</Badge>
-            <CardTitle className="pt-1 text-base">AEEE · VITEEE · SRMJEEE · SNUCEE</CardTitle>
+            <Badge variant="warning" className="w-fit">Pathway 3 Â· University Entrance</Badge>
+            <CardTitle className="pt-1 text-base">AEEE Â· VITEEE Â· SRMJEEE Â· SNUCEE</CardTitle>
           </CardHeader>
           <CardContent className="text-xs leading-relaxed text-muted-foreground">
             Dedicated university CBT exams with multi-phase slots, scholarship fee slabs, and campus-specific B.Tech branch counselling.
@@ -86,7 +86,7 @@ export default async function AdmissionsGuidePage() {
               <Card key={c.id}>
                 <CardHeader className="pb-2">
                   <div className="flex items-center justify-between gap-2">
-                    <Badge variant="outline">{c.university.shortName}</Badge>
+                    <div className="flex items-center gap-1.5"><Badge variant="outline">{c.university.shortName}</Badge><CampusStatusBadge status={(c as { status?: string }).status} /></div>
                     <span className="text-xs text-muted-foreground">
                       {[c.city, c.state].filter(Boolean).join(", ")}
                     </span>
@@ -175,4 +175,5 @@ export default async function AdmissionsGuidePage() {
     </div>
   );
 }
+
 

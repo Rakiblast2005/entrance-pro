@@ -251,27 +251,165 @@ async function main() {
   // ───── PESSAT discontinued for B.Tech ─────
   await setFact(await ex("pessat"), "", "btech_admission_route", "PES University B.Tech admission is only through KCET and JEE Main scores; PESSAT is discontinued for B.Tech.", "VERIFIED", PES_FAQ, "PES University");
 
-  // ───── Amrita campuses & programmes ─────
-  const campusId: Record<string, string> = {};
-  for (const c of AMRITA_CAMPUSES) {
-    const data = { name: c.name, city: c.city, state: c.state, status: "VERIFIED" as const, sourceUrl: AMRITA_ADMISSIONS, verifiedAt: VERIFIED_ON };
-    const row = await db.campus.upsert({ where: { universityId_slug: { universityId: uniId.amrita, slug: c.slug } }, update: data, create: { universityId: uniId.amrita, slug: c.slug, ...data } });
-    campusId[c.slug] = row.id;
-  }
+  // University campuses & programmes
   const programmeId: Record<string, string> = {};
   for (const [code, name] of Object.entries(PROGRAMMES)) {
     const slug = code.toLowerCase();
-    const row = await db.programme.upsert({ where: { slug }, update: { name, code }, create: { slug, name, code, degree: "B.Tech" } });
+    const row = await db.programme.upsert({
+      where: { slug },
+      update: { name, code },
+      create: { slug, name, code, degree: "B.Tech" },
+    });
     programmeId[code] = row.id;
   }
-  for (const [campus, codes] of Object.entries(CAMPUS_PROGRAMMES)) {
-    for (const code of codes) {
-      const key = { campusId: campusId[campus], programmeId: programmeId[code], academicYear: "2027" };
-      await db.campusProgramme.upsert({ where: { campusId_programmeId_academicYear: key }, update: { sourceUrl: AMRITA_ADMISSIONS },
-        create: { ...key, status: "PENDING", sourceUrl: AMRITA_ADMISSIONS } }); // PENDING: the page mixes years; confirm against the 2027 handbook
+
+  const CAMPUS_CATALOGUE: Array<{
+    uniSlug: string;
+    sourceUrl: string;
+    campusStatus: "VERIFIED" | "PENDING";
+    programmeStatus: "VERIFIED" | "PENDING";
+    campuses: Array<{ slug: string; name: string; city: string; state: string }>;
+    programmes: Record<string, string[]>;
+  }> = [
+    {
+      uniSlug: "amrita",
+      sourceUrl: AMRITA_ADMISSIONS,
+      campusStatus: "VERIFIED",
+      programmeStatus: "PENDING",
+      campuses: AMRITA_CAMPUSES,
+      programmes: CAMPUS_PROGRAMMES,
+    },
+    {
+      uniSlug: "vit",
+      sourceUrl: "https://vit.ac.in",
+      campusStatus: "PENDING",
+      programmeStatus: "PENDING",
+      campuses: [
+        { slug: "vellore", name: "Vellore Campus", city: "Vellore", state: "Tamil Nadu" },
+        { slug: "chennai", name: "Chennai Campus", city: "Chennai", state: "Tamil Nadu" },
+        { slug: "ap", name: "AP Campus", city: "Amaravati", state: "Andhra Pradesh" },
+        { slug: "bhopal", name: "Bhopal Campus", city: "Bhopal", state: "Madhya Pradesh" },
+      ],
+      programmes: {},
+    },
+    {
+      uniSlug: "srm",
+      sourceUrl: "https://www.srmist.edu.in",
+      campusStatus: "PENDING",
+      programmeStatus: "PENDING",
+      campuses: [
+        { slug: "ktr", name: "Kattankulathur (KTR)", city: "Chengalpattu", state: "Tamil Nadu" },
+        { slug: "ramapuram", name: "Ramapuram", city: "Chennai", state: "Tamil Nadu" },
+        { slug: "vadapalani", name: "Vadapalani", city: "Chennai", state: "Tamil Nadu" },
+        { slug: "tiruchirappalli", name: "Tiruchirappalli", city: "Tiruchirappalli", state: "Tamil Nadu" },
+      ],
+      programmes: {},
+    },
+    {
+      uniSlug: "bits-pilani",
+      sourceUrl: "https://www.bitsadmission.com",
+      campusStatus: "PENDING",
+      programmeStatus: "PENDING",
+      campuses: [
+        { slug: "pilani", name: "Pilani Campus", city: "Pilani", state: "Rajasthan" },
+        { slug: "goa", name: "K. K. Birla Goa Campus", city: "Zuarinagar", state: "Goa" },
+        { slug: "hyderabad", name: "Hyderabad Campus", city: "Hyderabad", state: "Telangana" },
+      ],
+      programmes: {},
+    },
+    {
+      uniSlug: "mahe",
+      sourceUrl: "https://manipal.edu",
+      campusStatus: "PENDING",
+      programmeStatus: "PENDING",
+      campuses: [
+        { slug: "manipal", name: "Manipal Institute of Technology", city: "Manipal", state: "Karnataka" },
+        { slug: "bengaluru", name: "MIT Bengaluru", city: "Bengaluru", state: "Karnataka" },
+      ],
+      programmes: {},
+    },
+    {
+      uniSlug: "pes",
+      sourceUrl: "https://pes.edu",
+      campusStatus: "PENDING",
+      programmeStatus: "PENDING",
+      campuses: [
+        { slug: "rr", name: "Ring Road Campus", city: "Bengaluru", state: "Karnataka" },
+        { slug: "ec", name: "Electronic City Campus", city: "Bengaluru", state: "Karnataka" },
+      ],
+      programmes: {},
+    },
+    {
+      uniSlug: "snu-chennai",
+      sourceUrl: "https://snuchennai.edu.in",
+      campusStatus: "PENDING",
+      programmeStatus: "PENDING",
+      campuses: [
+        { slug: "kalavakkam", name: "Chennai Campus", city: "Chennai", state: "Tamil Nadu" },
+      ],
+      programmes: {},
+    },
+    {
+      uniSlug: "kiit",
+      sourceUrl: "https://kiit.ac.in",
+      campusStatus: "PENDING",
+      programmeStatus: "PENDING",
+      campuses: [
+        { slug: "bhubaneswar", name: "Bhubaneswar Campuses", city: "Bhubaneswar", state: "Odisha" },
+      ],
+      programmes: {},
+    },
+    {
+      uniSlug: "iiit-hyderabad",
+      sourceUrl: "https://www.iiit.ac.in",
+      campusStatus: "PENDING",
+      programmeStatus: "PENDING",
+      campuses: [
+        { slug: "gachibowli", name: "Hyderabad Campus", city: "Hyderabad", state: "Telangana" },
+      ],
+      programmes: {},
+    },
+  ];
+
+  for (const entry of CAMPUS_CATALOGUE) {
+    const uId = uniId[entry.uniSlug];
+    if (!uId) continue;
+
+    const campusId: Record<string, string> = {};
+    for (const c of entry.campuses) {
+      const data = {
+        name: c.name,
+        city: c.city,
+        state: c.state,
+        status: entry.campusStatus,
+        sourceUrl: entry.sourceUrl,
+        verifiedAt: entry.campusStatus === "VERIFIED" ? VERIFIED_ON : null,
+      };
+      const row = await db.campus.upsert({
+        where: { universityId_slug: { universityId: uId, slug: c.slug } },
+        update: data,
+        create: { universityId: uId, slug: c.slug, ...data },
+      });
+      campusId[c.slug] = row.id;
+    }
+
+    for (const [campusSlug, codes] of Object.entries(entry.programmes)) {
+      if (!campusId[campusSlug]) continue;
+      for (const code of codes) {
+        if (!programmeId[code]) continue;
+        const key = {
+          campusId: campusId[campusSlug],
+          programmeId: programmeId[code],
+          academicYear: "2027",
+        };
+        await db.campusProgramme.upsert({
+          where: { campusId_programmeId_academicYear: key },
+          update: { sourceUrl: entry.sourceUrl },
+          create: { ...key, status: entry.programmeStatus, sourceUrl: entry.sourceUrl },
+        });
+      }
     }
   }
-
   if (process.env.NODE_ENV !== "production") {
     const email = (process.env.SEED_ADMIN_EMAIL ?? "admin@entrancepro.local").toLowerCase();
     const password = process.env.SEED_ADMIN_PASSWORD ?? "ChangeMe-Admin-123";

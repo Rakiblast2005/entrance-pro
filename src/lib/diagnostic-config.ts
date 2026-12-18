@@ -1,3 +1,25 @@
+﻿export type DiagnosticRule = {
+  examCode: string;
+  correctMarks: number;
+  mcqNegativeMarks: number;
+  natNegativeMarks: number;
+  totalMarks: number;
+  durationMinutes?: number;
+};
+
+const DIAGNOSTIC_RULES: Record<string, DiagnosticRule> = {
+  JEE: { examCode: "JEE", correctMarks: 4, mcqNegativeMarks: 1, natNegativeMarks: 0, totalMarks: 300 },
+  NEET: { examCode: "NEET", correctMarks: 4, mcqNegativeMarks: 1, natNegativeMarks: 0, totalMarks: 720 },
+};
+
+export function getDiagnosticRule(examCode?: string | null, _title?: string | null): DiagnosticRule | null {
+  if (!examCode) return null;
+  const key = examCode.trim().toUpperCase();
+  if (DIAGNOSTIC_RULES[key]) return DIAGNOSTIC_RULES[key];
+  if (key.includes("JEE")) return DIAGNOSTIC_RULES.JEE;
+  if (key.includes("NEET")) return DIAGNOSTIC_RULES.NEET;
+  return null;
+}
 export type QuestionMarkingInput = {
   type?: string | null;
   questionType?: string | null;
@@ -65,3 +87,5 @@ export function scoreDiagnosticAnswer(params: {
 
   return -penalty;
 }
+
+

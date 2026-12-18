@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import {
   ArrowRight,
   BookOpenCheck,
@@ -104,7 +104,7 @@ export default async function MockTestsPage() {
       id: m.id,
       title: m.title,
       category: m.category,
-      durationMinutes: rule ? rule.durationMinutes : m.durationMinutes,
+      durationMinutes: rule?.durationMinutes ?? m.durationMinutes,
       totalMarks: rule ? rule.totalMarks : m.totalMarks,
       questionCount: m.questions.length,
       examCode: m.examination.code,
@@ -195,3 +195,4 @@ export default async function MockTestsPage() {
     </div>
   );
 }
+
