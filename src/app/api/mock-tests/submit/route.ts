@@ -1,3 +1,4 @@
+import { checkSameOrigin } from "@/lib/origin";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { db } from "@/lib/db";
@@ -18,6 +19,8 @@ const SubmitSchema = z.object({
 });
 
 export async function POST(req: Request) {
+  const originErr = checkSameOrigin(req);
+  if (originErr) return originErr;
   const user = await getCurrentUser();
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
@@ -48,16 +51,8 @@ export async function POST(req: Request) {
     return NextResponse.json({ attemptId: attempt.id, alreadySubmitted: true });
   }
 
-  const baseQuestions = attempt.mockTest.questions.map((link) => link.question);
-  const baseIds = new Set(baseQuestions.map((q) => q.id));
-  const extraIds = Object.keys(parsed.data.answers).filter((id) => !baseIds.has(id) && uuidSchema.safeParse(id).success);
-  const extraQuestions = extraIds.length > 0
-    ? await db.question.findMany({ where: { id: { in: extraIds } }, include: { subject: true } })
-    : [];
-  const questionsToGrade = [...baseQuestions, ...extraQuestions];
-  const computedMaxScore = extraQuestions.length > 0
-    ? questionsToGrade.reduce((sum, q) => sum + q.marks, 0)
-    : attempt.mockTest.totalMarks;
+  const questionsToGrade = attempt.mockTest.questions.map((link) => link.question);
+  const computedMaxScore = attempt.mockTest.totalMarks;
 
   const qSecondsMap = parsed.data.questionSeconds ?? {};
   let totalScore = 0;
