@@ -1,4 +1,4 @@
-import nodemailer from "nodemailer";
+﻿import nodemailer from "nodemailer";
 
 const wrap = (tag: string, attrs: string, inner: string) => String.fromCharCode(60) + tag + (attrs ? " " + attrs : "") + String.fromCharCode(62) + inner + String.fromCharCode(60) + "/" + tag + String.fromCharCode(62);
 const btn = (href: string, label: string) => wrap("p", "style=margin:20px 0", wrap("a", "href=" + href + " style=display:inline-block;padding:12px 22px;background:#4f46e5;color:#ffffff;text-decoration:none;border-radius:8px;font-weight:600", label));
@@ -21,9 +21,11 @@ export async function sendGoogleAuthEmail(params: { to: string; name: string; is
   const heading = params.isNewUser ? "Welcome to Entrance Pro, " + escapeHtml(params.name) + "!" : "New Google Sign-In Detected";
   const message = params.isNewUser ? "Your account is ready. Access official syllabi, CBT mock tests, and your Mistake Notebook." : "Hi " + escapeHtml(params.name) + ", your account (" + escapeHtml(params.to) + ") signed in via Google on " + timestamp + " IST.";
   const dashUrl = params.appOrigin + "/dashboard";
-  const text = heading + " - " + message + " Dashboard: " + dashUrl;
-  const html = card(wrap("h2", "style=margin:0 0 12px;font-size:20px", heading) + wrap("p", "style=margin:0 0 16px;color:#334155", message) + btn(escapeHtml(dashUrl), "Open Dashboard") + wrap("p", "style=margin:16px 0 0;font-size:12px;color:#64748b", "Direct link: " + escapeHtml(dashUrl)));
-  await transporter.sendMail({ from: "Entrance Pro " + String.fromCharCode(60) + process.env.SMTP_USER + String.fromCharCode(62), to: params.to, subject, text, html });
+  const unsubNote = params.isNewUser ? " To opt out of non-essential updates, reply with Unsubscribe or email rakeshnagarajan86@gmail.com." : "";
+  const text = heading + " - " + message + " Dashboard: " + dashUrl + unsubNote;
+  const html = card(wrap("h2", "style=margin:0 0 12px;font-size:20px", heading) + wrap("p", "style=margin:0 0 16px;color:#334155", message) + btn(escapeHtml(dashUrl), "Open Dashboard") + wrap("p", "style=margin:16px 0 0;font-size:12px;color:#64748b", "Direct link: " + escapeHtml(dashUrl)) + (params.isNewUser ? wrap("p", "style=margin:12px 0 0;font-size:11px;color:#64748b", "Do not want non-essential updates? Email rakeshnagarajan86@gmail.com with subject Unsubscribe.") : ""));
+  const headers = params.isNewUser ? { "List-Unsubscribe": "<mailto:rakeshnagarajan86@gmail.com?subject=Unsubscribe>" } : undefined;
+  await transporter.sendMail({ from: "Entrance Pro " + String.fromCharCode(60) + process.env.SMTP_USER + String.fromCharCode(62), to: params.to, subject, text, html, ...(headers ? { headers } : {}) });
 }
 export async function sendPasswordResetEmail(params: { to: string; name: string; resetLink: string }) {
   const transporter = getTransporter();
