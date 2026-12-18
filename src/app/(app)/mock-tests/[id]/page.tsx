@@ -81,7 +81,7 @@ export default async function TakeMockTestPage({
         options: { orderBy: { position: "asc" } },
       },
       orderBy: { createdAt: "asc" },
-      take: 100,
+      take: Math.max(1, mock.questions.length || 9),
     });
 
     const seen = new Set(questionsList.map((q) => q.id));
