@@ -6,12 +6,14 @@ const CHALLENGE_TTL_MS = 10 * 60 * 1000;
 const STEP_UP_TTL_MS = 12 * 60 * 60 * 1000;
 
 function mfaSecret(): string {
-  return (
-    process.env.AUTH_SECRET ||
-    process.env.SESSION_SECRET ||
-    process.env.SMTP_PASS ||
-    "dev-only-entrance-pro-admin-mfa-secret"
-  );
+  const secret = process.env.AUTH_SECRET || process.env.SESSION_SECRET;
+  if (!secret || secret.length < 32) {
+    if (process.env.NODE_ENV === "production") {
+      throw new Error("AUTH_SECRET must be set to a random string of at least 32 characters for admin MFA.");
+    }
+    return "dev-only-entrance-pro-admin-mfa-secret";
+  }
+  return crypto.createHmac("sha256", secret).update("entrance-pro:admin-mfa:v1").digest("hex");
 }
 
 export function generateOtpCode(): string {

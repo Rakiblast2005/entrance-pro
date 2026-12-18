@@ -26,7 +26,18 @@ export async function POST(req: Request) {
   const title = String(form.get("title") ?? "").trim();
   const body = String(form.get("body") ?? "").trim();
   const examinationId = String(form.get("examinationId") ?? "").trim() || null;
-  const sourceUrl = String(form.get("sourceUrl") ?? "").trim() || null;
+  const rawSourceUrl = String(form.get("sourceUrl") ?? "").trim();
+  let sourceUrl: string | null = null;
+  if (rawSourceUrl) {
+    try {
+      const parsedUrl = new URL(rawSourceUrl);
+      if (parsedUrl.protocol === "https:" || parsedUrl.protocol === "http:") {
+        sourceUrl = parsedUrl.toString();
+      }
+    } catch {
+      return NextResponse.redirect(new URL("/admin/announcements?err=invalid_url", req.url), 303);
+    }
+  }
   const rawCat = String(form.get("category") ?? "PATTERN_CHANGE");
   const category = Object.values(AnnouncementCategory).includes(rawCat as AnnouncementCategory)
     ? (rawCat as AnnouncementCategory)

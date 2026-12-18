@@ -1,10 +1,13 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
+import { checkSameOrigin } from "@/lib/origin";
 import { getCurrentUser } from "@/lib/auth/session";
 import { SESSION_COOKIE } from "@/lib/auth/token";
 import { ADMIN_MFA_COOKIE } from "@/lib/auth/admin-mfa";
 
-export async function POST() {
+export async function POST(req: Request) {
+  const originErr = checkSameOrigin(req);
+  if (originErr) return originErr;
   const user = await getCurrentUser();
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const jar = await cookies();

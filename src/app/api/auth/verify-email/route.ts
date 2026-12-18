@@ -19,7 +19,7 @@ export async function GET(req: NextRequest) {
   });
 
   if (!user) {
-    return NextResponse.json({ error: "Account not found for verification token." }, { status: 404 });
+    return NextResponse.json({ error: "Invalid or expired verification token." }, { status: 400 });
   }
 
   if (!user.isActive) {

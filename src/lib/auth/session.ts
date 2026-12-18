@@ -2,7 +2,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { cache } from "react";
 import { db } from "@/lib/db";
-import { SESSION_COOKIE, signToken, verifyToken, type SessionPayload } from "./token";
+import { SESSION_COOKIE, SESSION_MAX_AGE, signToken, verifyToken, type SessionPayload } from "./token";
 
 export async function createSession(user: { id: string; role: SessionPayload["role"] }) {
   const token = await signToken({ sub: user.id, role: user.role });
@@ -11,6 +11,7 @@ export async function createSession(user: { id: string; role: SessionPayload["ro
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",
     path: "/",
+    maxAge: SESSION_MAX_AGE,
   });
 }
 

@@ -4,8 +4,6 @@ import { z } from "zod";
 import { db } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth/session";
 
-const uuidSchema = z.string().uuid();
-
 const SubmitSchema = z.object({
   attemptId: z.string().uuid(),
   answers: z.record(
