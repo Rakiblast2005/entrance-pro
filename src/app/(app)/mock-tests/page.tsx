@@ -36,10 +36,7 @@ export default async function MockTestsPage() {
     }),
     db.studentAttempt.findMany({
       where: { userId: user.id },
-      include: {
-        mockTest: { include: { examination: { select: { code: true } } } },
-        report: true,
-      },
+      include: { mockTest: { include: { examination: { select: { code: true } } } } },
       orderBy: { startedAt: "desc" },
       take: 10,
     }),
@@ -114,36 +111,16 @@ export default async function MockTestsPage() {
     };
   });
 
-  const attemptItems = attempts.map((a) => {
-    const summary =
-      (a.report?.summary as {
-        totalScore?: number;
-        maxScore?: number;
-        correctCount?: number;
-        incorrectCount?: number;
-        unattemptedCount?: number;
-      } | null) ?? {};
-
-    const totalScore = summary.totalScore ?? a.score ?? 0;
-    const isAllCorrect =
-      (summary.incorrectCount ?? 0) === 0 &&
-      (summary.unattemptedCount ?? 0) === 0 &&
-      (summary.correctCount ?? 0) > 0;
-    const totalMarks = isAllCorrect
-      ? totalScore
-      : (summary.maxScore ?? a.mockTest.totalMarks);
-
-    return {
-      id: a.id,
-      mockTestId: a.mockTestId,
-      title: a.mockTest.title,
-      examCode: a.mockTest.examination.code,
-      status: a.status,
-      score: totalScore,
-      totalMarks,
-      startedAt: a.startedAt.toISOString(),
-    };
-  });
+  const attemptItems = attempts.map((a) => ({
+    id: a.id,
+    mockTestId: a.mockTestId,
+    title: a.mockTest.title,
+    examCode: a.mockTest.examination.code,
+    status: a.status,
+    score: a.score,
+    totalMarks: a.mockTest.totalMarks,
+    startedAt: a.startedAt.toISOString(),
+  }));
 
   const uniqueExams = new Set(mockItems.map((m) => m.examCode)).size;
   const completedAttempts = attemptItems.filter(
