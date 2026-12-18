@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { ArrowRight, BarChart3, Bell, BookOpenCheck, Bot, CalendarClock, FileSearch, ShieldCheck, Timer } from "lucide-react";
 import { Logo } from "@/components/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -7,6 +7,7 @@ import { VerificationBadge } from "@/components/verification-badge";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { unstable_cache } from "next/cache";
 import { getCurrentUser } from "@/lib/auth/session";
 import { db } from "@/lib/db";
 import { listCatalog, ownerName } from "@/lib/exam-config/service";
@@ -26,12 +27,20 @@ const features = [
 ];
 
 export default async function Landing() {
-  const [user, catalog, students, attempts, verifiedAnn] = await Promise.all([
+  const getLandingData = unstable_cache(
+    () =>
+      Promise.all([
+        listCatalog(),
+        db.user.count({ where: { role: "STUDENT" } }),
+        db.studentAttempt.count({ where: { status: "SUBMITTED" } }),
+        db.announcement.count({ where: { status: "VERIFIED" } }),
+      ]),
+    ["landing-stats"],
+    { revalidate: 60 }
+  );
+  const [user, [catalog, students, attempts, verifiedAnn]] = await Promise.all([
     getCurrentUser(),
-    listCatalog(),
-    db.user.count({ where: { role: "STUDENT" } }),
-    db.studentAttempt.count({ where: { status: "SUBMITTED" } }),
-    db.announcement.count({ where: { status: "VERIFIED" } }),
+    getLandingData(),
   ]);
   const featured = catalog.filter((e) => e.category !== "ADMISSION_PROCESS").slice(0, 8);
   const verifiedExams = catalog.filter((e) => e.status === "VERIFIED").length;
