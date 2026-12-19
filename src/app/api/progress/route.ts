@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { db } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth/session";
-
+import { recordStudyActivity } from "@/lib/streak";
 const ProgressSchema = z.object({
   topicId: z.string().uuid(),
   status: z.enum(["NOT_STARTED", "STUDYING", "COMPLETED", "NEEDS_REVISION", "MASTERED"]),
@@ -33,5 +33,11 @@ export async function POST(req: Request) {
     update: { status: parsed.data.status },
     create: { userId: user.id, topicId: parsed.data.topicId, status: parsed.data.status },
   });
+
+  // Count today as a study day, unless the student just reset a topic to "not started".
+  if (parsed.data.status !== "NOT_STARTED") {
+    await recordStudyActivity(user.id);
+  }
+
   return NextResponse.json({ ok: true, progress: record });
 }
