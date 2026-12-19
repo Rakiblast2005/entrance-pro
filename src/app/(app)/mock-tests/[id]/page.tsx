@@ -13,7 +13,7 @@ export default async function MockTestTakePage({
 }) {
   const user = await requireUser("/mock-tests");
   const { id } = await params;
-  const { subject } = await searchParams;
+  const { subject, topic } = await searchParams;
 
   const mockTest = await db.mockTest.findUnique({
     where: { id },
@@ -36,14 +36,19 @@ export default async function MockTestTakePage({
   if (!mockTest) notFound();
 
   const subjectFilter = subject?.trim().toLowerCase() ?? "";
+  const topicFilter = topic?.trim().toLowerCase() ?? "";
   const hasSubjectFilter = Boolean(subjectFilter && subjectFilter !== "all");
   const isDiagnostic = mockTest.title.toLowerCase().includes("diagnostic");
 
-  const examSeed = `${mockTest.examination.code}:${mockTest.id}`;
+  // Unique per-exam + per-test deterministic seed across all 31 exams.
+  const examSeed = `${mockTest.examination.code}:${mockTest.examination.id}:${mockTest.id}`;
   const seedHash = [...examSeed].reduce((acc, ch) => (acc * 31 + ch.charCodeAt(0)) >>> 0, 0);
 
-  const filteredLinks = mockTest.questions.filter((link) => {
-    if (link.question.examinationId !== mockTest.examinationId) return false;
+  const examLinks = mockTest.questions.filter(
+    (link) => link.question.examinationId === mockTest.examinationId
+  );
+
+  const filteredLinks = examLinks.filter((link) => {
     if (!hasSubjectFilter) return true;
     const subjName = link.question.subject?.name?.toLowerCase() ?? "";
     const subjSlug = link.question.subject?.slug?.toLowerCase() ?? "";
@@ -55,6 +60,7 @@ export default async function MockTestTakePage({
     );
   });
 
+  // Strictly scope bank queries to THIS examinationId only (no cross-exam leakage).
   const bankQuestions = await db.question.findMany({
     where: {
       examinationId: mockTest.examinationId,
@@ -74,24 +80,26 @@ export default async function MockTestTakePage({
       subject: { select: { name: true, slug: true } },
     },
     orderBy: { id: "asc" },
-    take: 60,
+    take: 120,
   });
 
+  const topicMatchedBank = topicFilter
+    ? bankQuestions.filter((q) => (q.statement ?? "").toLowerCase().includes(topicFilter))
+    : [];
+  const remainingBank = topicFilter
+    ? bankQuestions.filter((q) => !(q.statement ?? "").toLowerCase().includes(topicFilter))
+    : bankQuestions;
+
+  const orderedBank = [...topicMatchedBank, ...remainingBank];
   const rotatedBank =
-    bankQuestions.length > 0
-      ? bankQuestions.map((_, i) => bankQuestions[(seedHash + i) % bankQuestions.length])
+    orderedBank.length > 0
+      ? orderedBank.map((_, i) => orderedBank[(seedHash + i) % orderedBank.length])
       : [];
 
-  const linkedQuestions = (
-    filteredLinks.length > 0
-      ? filteredLinks
-      : mockTest.questions.filter(
-          (link) => link.question.examinationId === mockTest.examinationId
-        )
-  ).map((link) => link.question);
+  const linkedQuestions = (filteredLinks.length > 0 ? filteredLinks : examLinks).map(
+    (link) => link.question
+  );
 
-  // For filtered diagnostics, prioritize exam-specific rotated bank questions
-  // so BITSAT and AEEE do not collide on Q1-Q3.
   const combined =
     isDiagnostic && hasSubjectFilter
       ? [...rotatedBank, ...linkedQuestions]
@@ -109,7 +117,7 @@ export default async function MockTestTakePage({
     return true;
   });
 
-  const targetCount = isDiagnostic ? 9 : deduped.length;
+  const targetCount = isDiagnostic ? Math.min(9, deduped.length) : deduped.length;
   const scopedQuestions = deduped.slice(0, targetCount).map((q) => ({
     id: q.id,
     prompt: q.statement ?? "",
