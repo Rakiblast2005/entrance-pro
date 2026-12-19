@@ -1,50 +1,288 @@
 ﻿import nodemailer from "nodemailer";
 
-const wrap = (tag: string, attrs: string, inner: string) => String.fromCharCode(60) + tag + (attrs ? " " + attrs : "") + String.fromCharCode(62) + inner + String.fromCharCode(60) + "/" + tag + String.fromCharCode(62);
-const btn = (href: string, label: string) => wrap("p", "style=margin:20px 0", wrap("a", "href=" + href + " style=display:inline-block;padding:12px 22px;background:#4f46e5;color:#ffffff;text-decoration:none;border-radius:8px;font-weight:600", label));
-const card = (inner: string) => wrap("div", "style=font-family:Arial,sans-serif;max-width:540px;margin:0 auto;padding:28px;border:1px solid #e2e8f0;border-radius:12px;color:#0f172a;line-height:1.5", inner);
-
-function escapeHtml(v: unknown): string {
-  return String(v).split(String.fromCharCode(38)).join("&amp;").split(String.fromCharCode(60)).join("&lt;").split(String.fromCharCode(62)).join("&gt;").split(String.fromCharCode(34)).join("&quot;").split(String.fromCharCode(39)).join("&#39;");
+export interface AuthEmailMeta {
+  location?: string;
+  browser?: string;
+  ipAddress?: string;
 }
+
+function escapeHtml(value: unknown): string {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function sanitizeUrl(url: string): string {
+  try {
+    const parsed = new URL(url);
+    if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+      return parsed.toString();
+    }
+  } catch {
+    // fall through
+  }
+  return "https://entrance-pro.vercel.app/dashboard";
+}
+
 function getTransporter() {
   const user = process.env.SMTP_USER;
   const pass = process.env.SMTP_PASS;
   if (!user || !pass) return null;
-  return nodemailer.createTransport({ service: "gmail", auth: { user, pass } });
+  return nodemailer.createTransport({
+    service: "gmail",
+    auth: { user, pass },
+  });
 }
-export async function sendGoogleAuthEmail(params: { to: string; name: string; isNewUser: boolean; appOrigin: string }) {
+
+function renderShell(params: {
+  eyebrow: string;
+  heading: string;
+  bodyHtml: string;
+  footerNote?: string;
+  appOrigin?: string;
+}): string {
+  const safeOrigin = sanitizeUrl(params.appOrigin ?? "https://entrance-pro.vercel.app");
+  const dashUrl = `${safeOrigin.replace(/\/$/, "")}/dashboard`;
+
+  return `<!doctype html>
+<html lang="en">
+  <body style="margin:0;padding:24px;background:#f4f6fb;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#0f172a;">
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:560px;margin:0 auto;background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;">
+      <tr>
+        <td style="padding:20px 28px;background:#0b1220;color:#ffffff;">
+          <div style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#93c5fd;font-weight:700;">${escapeHtml(params.eyebrow)}</div>
+          <h1 style="margin:6px 0 0;font-size:20px;line-height:1.3;font-weight:700;">${escapeHtml(params.heading)}</h1>
+        </td>
+      </tr>
+      <tr>
+        <td style="padding:24px 28px;">
+          ${params.bodyHtml}
+        </td>
+      </tr>
+      <tr>
+        <td style="padding:16px 28px;background:#f8fafc;border-top:1px solid #e2e8f0;font-size:12px;line-height:1.55;color:#64748b;">
+          <div>Entrance Pro &middot; B.Tech Entrance Preparation &amp; Admission Suite</div>
+          <div style="margin-top:4px;"><a href="${escapeHtml(dashUrl)}" style="color:#64748b;text-decoration:none;">${escapeHtml(dashUrl)}</a></div>
+          ${params.footerNote ? `<div style="margin-top:8px;font-size:11px;color:#64748b;">${params.footerNote}</div>` : ""}
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>`;
+}
+
+function renderButton(href: string, label: string): string {
+  const safeHref = escapeHtml(sanitizeUrl(href));
+  return `<table role="presentation" cellspacing="0" cellpadding="0" style="margin:20px 0 14px;">
+    <tr>
+      <td style="background:#4f46e5;border-radius:8px;">
+        <a href="${safeHref}" style="display:inline-block;padding:12px 22px;color:#ffffff;font-size:14px;font-weight:600;text-decoration:none;">${escapeHtml(label)}</a>
+      </td>
+    </tr>
+  </table>`;
+}
+
+function renderMetaTable(rows: Array<[string, string]>): string {
+  const trs = rows
+    .map(
+      ([label, value]) => `<tr>
+        <td style="padding:6px 0;color:#64748b;font-size:13px;width:120px;vertical-align:top;">${escapeHtml(label)}</td>
+        <td style="padding:6px 0;color:#0f172a;font-size:13px;font-weight:600;vertical-align:top;">${escapeHtml(value)}</td>
+      </tr>`
+    )
+    .join("");
+
+  return `<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:10px 14px;margin:14px 0 18px;">${trs}</table>`;
+}
+
+export async function sendGoogleAuthEmail(params: {
+  to: string;
+  name: string;
+  isNewUser: boolean;
+  appOrigin: string;
+  meta?: AuthEmailMeta;
+}) {
   const transporter = getTransporter();
-  if (!transporter) { console.warn("[mailer] SMTP_USER / SMTP_PASS not set; skipping email to", escapeHtml(params.to)); return; }
-  const timestamp = new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" });
-  const subject = params.isNewUser ? "Welcome to Entrance Pro - Your Engineering Exam Prep Account is Active" : "Entrance Pro - New Sign-In with Google";
-  const heading = params.isNewUser ? "Welcome to Entrance Pro, " + escapeHtml(params.name) + "!" : "New Google Sign-In Detected";
-  const message = params.isNewUser ? "Your account is ready. Access official syllabi, CBT mock tests, and your Mistake Notebook." : "Hi " + escapeHtml(params.name) + ", your account (" + escapeHtml(params.to) + ") signed in via Google on " + timestamp + " IST.";
-  const dashUrl = params.appOrigin + "/dashboard";
-  const unsubNote = params.isNewUser ? " To opt out of non-essential updates, reply with Unsubscribe or email rakeshnagarajan86@gmail.com." : "";
-  const text = heading + " - " + message + " Dashboard: " + dashUrl + unsubNote;
-  const html = card(wrap("h2", "style=margin:0 0 12px;font-size:20px", heading) + wrap("p", "style=margin:0 0 16px;color:#334155", message) + btn(escapeHtml(dashUrl), "Open Dashboard") + wrap("p", "style=margin:16px 0 0;font-size:12px;color:#64748b", "Direct link: " + escapeHtml(dashUrl)) + (params.isNewUser ? wrap("p", "style=margin:12px 0 0;font-size:11px;color:#64748b", "Do not want non-essential updates? Email rakeshnagarajan86@gmail.com with subject Unsubscribe.") : ""));
-  const headers = params.isNewUser ? { "List-Unsubscribe": "<mailto:rakeshnagarajan86@gmail.com?subject=Unsubscribe>" } : undefined;
-  await transporter.sendMail({ from: "Entrance Pro " + String.fromCharCode(60) + process.env.SMTP_USER + String.fromCharCode(62), to: params.to, subject, text, html, ...(headers ? { headers } : {}) });
+  if (!transporter) {
+    console.warn("[mailer] SMTP_USER / SMTP_PASS not set; skipping email to", escapeHtml(params.to));
+    return;
+  }
+
+  const smtpUser = process.env.SMTP_USER!;
+  const timestamp = new Date().toLocaleString("en-IN", {
+    timeZone: "Asia/Kolkata",
+    dateStyle: "medium",
+    timeStyle: "short",
+  });
+  const safeOrigin = sanitizeUrl(params.appOrigin).replace(/\/$/, "");
+  const dashUrl = `${safeOrigin}/dashboard`;
+  const profileUrl = `${safeOrigin}/profile`;
+  const supportEmail = "rakeshnagarajan86@gmail.com";
+
+  if (params.isNewUser) {
+    const subject = "Welcome to Entrance Pro - Your Engineering Exam Prep Account is Active";
+    const text = [
+      `Welcome to Entrance Pro, ${params.name}!`,
+      "Your account is ready. Access official syllabi, CBT mock tests, and your Mistake Notebook.",
+      `Dashboard: ${dashUrl}`,
+      `To opt out of non-essential updates, email ${supportEmail} with subject Unsubscribe.`,
+    ].join("\n");
+
+    const bodyHtml = `
+      <p style="margin:0 0 12px;font-size:15px;line-height:1.5;">Hi <strong>${escapeHtml(params.name)}</strong>,</p>
+      <p style="margin:0 0 14px;font-size:14px;line-height:1.6;color:#334155;">
+        Your account (<strong>${escapeHtml(params.to)}</strong>) is ready. Access official syllabi, CBT mock tests, and your Mistake Notebook.
+      </p>
+      ${renderButton(dashUrl, "Open Dashboard")}
+      <p style="margin:0;font-size:12px;color:#64748b;word-break:break-all;">Direct link: <a href="${escapeHtml(dashUrl)}" style="color:#4f46e5;text-decoration:none;">${escapeHtml(dashUrl)}</a></p>
+    `;
+
+    const html = renderShell({
+      eyebrow: "Entrance Pro Welcome",
+      heading: `Welcome to Entrance Pro, ${params.name}!`,
+      bodyHtml,
+      appOrigin: safeOrigin,
+      footerNote: `Do not want non-essential updates? Email <a href="mailto:${escapeHtml(supportEmail)}" style="color:#64748b;">${escapeHtml(supportEmail)}</a> with subject Unsubscribe.`,
+    });
+
+    await transporter.sendMail({
+      from: `Entrance Pro <${smtpUser}>`,
+      to: params.to,
+      subject,
+      text,
+      html,
+      headers: { "List-Unsubscribe": `<mailto:${supportEmail}?subject=Unsubscribe>` },
+    });
+    return;
+  }
+
+  const metaRows: Array<[string, string]> = [
+    ["Account", params.to],
+    ["Method", "Google OAuth"],
+    ["Time", `${timestamp} IST`],
+    ...(params.meta?.location ? [["Location", params.meta.location] as [string, string]] : []),
+    ...(params.meta?.browser ? [["Browser / OS", params.meta.browser] as [string, string]] : []),
+    ...(params.meta?.ipAddress ? [["IP Address", params.meta.ipAddress] as [string, string]] : []),
+  ];
+
+  const subject = "Entrance Pro - New Sign-In with Google";
+  const text = [
+    "New Google Sign-In Detected",
+    `Hi ${params.name}, your account (${params.to}) signed in via Google on ${timestamp} IST.`,
+    ...metaRows.map(([k, v]) => `${k}: ${v}`),
+    `Open Dashboard: ${dashUrl}`,
+    `Don't recognize this activity? Review your profile & security: ${profileUrl}`,
+  ].join("\n");
+
+  const bodyHtml = `
+    <p style="margin:0 0 12px;font-size:15px;line-height:1.5;">Hi <strong>${escapeHtml(params.name)}</strong>,</p>
+    <p style="margin:0 0 12px;font-size:14px;line-height:1.6;color:#334155;">
+      Your account (<a href="mailto:${escapeHtml(params.to)}" style="color:#4f46e5;text-decoration:none;">${escapeHtml(params.to)}</a>) recently signed in via Google.
+    </p>
+    ${renderMetaTable(metaRows)}
+    ${renderButton(dashUrl, "Open Dashboard")}
+    <p style="margin:0 0 18px;font-size:12px;color:#64748b;word-break:break-all;">Direct link: <a href="${escapeHtml(dashUrl)}" style="color:#4f46e5;text-decoration:none;">${escapeHtml(dashUrl)}</a></p>
+    <div style="border-top:1px solid #e2e8f0;padding-top:14px;">
+      <p style="margin:0 0 4px;font-size:13px;font-weight:700;color:#0f172a;">Don&apos;t recognize this activity?</p>
+      <p style="margin:0;font-size:12px;line-height:1.6;color:#475569;">
+        Review your account in <a href="${escapeHtml(profileUrl)}" style="color:#4f46e5;text-decoration:none;">Profile &amp; Security</a> or contact <a href="mailto:${escapeHtml(supportEmail)}" style="color:#4f46e5;text-decoration:none;">${escapeHtml(supportEmail)}</a>. Common causes include a new browser, VPN, private relay, or campus network.
+      </p>
+    </div>
+  `;
+
+  const html = renderShell({
+    eyebrow: "Entrance Pro Security",
+    heading: "New Google Sign-In Detected",
+    bodyHtml,
+    appOrigin: safeOrigin,
+  });
+
+  await transporter.sendMail({
+    from: `Entrance Pro <${smtpUser}>`,
+    to: params.to,
+    subject,
+    text,
+    html,
+  });
 }
+
 export async function sendPasswordResetEmail(params: { to: string; name: string; resetLink: string }) {
   const transporter = getTransporter();
-  if (!transporter) { console.warn("[mailer] SMTP_USER / SMTP_PASS not set; skipping password reset email to", escapeHtml(params.to)); return; }
+  if (!transporter) {
+    console.warn("[mailer] SMTP_USER / SMTP_PASS not set; skipping password reset email to", escapeHtml(params.to));
+    return;
+  }
+
+  const smtpUser = process.env.SMTP_USER!;
+  const safeLink = sanitizeUrl(params.resetLink);
   const subject = "Reset Your Entrance Pro Password (Expires in 30 Minutes)";
-  const text = "Hi " + params.name + ", reset your Entrance Pro password (expires in 30 minutes): " + params.resetLink;
-  const html = card(wrap("h2", "style=margin:0 0 12px;font-size:20px", "Reset your password") + wrap("p", "style=margin:0 0 12px;color:#334155", "Hi " + escapeHtml(params.name) + ", we received a password reset request for your Entrance Pro account. This link expires in 30 minutes.") + btn(escapeHtml(params.resetLink), "Reset Password") + wrap("p", "style=margin:16px 0 0;font-size:12px;color:#64748b", "If you did not request this, you can safely ignore this email. Link: " + escapeHtml(params.resetLink)));
-  await transporter.sendMail({ from: "Entrance Pro " + String.fromCharCode(60) + process.env.SMTP_USER + String.fromCharCode(62), to: params.to, subject, text, html });
+  const text = `Hi ${params.name}, reset your Entrance Pro password (expires in 30 minutes): ${safeLink}`;
+
+  const bodyHtml = `
+    <p style="margin:0 0 12px;font-size:15px;line-height:1.5;">Hi <strong>${escapeHtml(params.name)}</strong>,</p>
+    <p style="margin:0 0 12px;font-size:14px;line-height:1.6;color:#334155;">
+      We received a password reset request for your Entrance Pro account. This link expires in <strong>30 minutes</strong>.
+    </p>
+    ${renderButton(safeLink, "Reset Password")}
+    <p style="margin:0;font-size:12px;line-height:1.6;color:#64748b;word-break:break-all;">
+      If you did not request this, you can safely ignore this email.<br/>
+      Direct link: <a href="${escapeHtml(safeLink)}" style="color:#4f46e5;text-decoration:none;">${escapeHtml(safeLink)}</a>
+    </p>
+  `;
+
+  const html = renderShell({
+    eyebrow: "Account Security",
+    heading: "Reset your password",
+    bodyHtml,
+  });
+
+  await transporter.sendMail({
+    from: `Entrance Pro <${smtpUser}>`,
+    to: params.to,
+    subject,
+    text,
+    html,
+  });
 }
+
 export async function sendEmailVerificationEmail(params: { to: string; name: string; verifyLink: string }) {
   const transporter = getTransporter();
-  if (!transporter) { console.warn("[mailer] SMTP_USER / SMTP_PASS not set; skipping verification email to", escapeHtml(params.to)); return; }
+  if (!transporter) {
+    console.warn("[mailer] SMTP_USER / SMTP_PASS not set; skipping verification email to", escapeHtml(params.to));
+    return;
+  }
+
+  const smtpUser = process.env.SMTP_USER!;
+  const safeLink = sanitizeUrl(params.verifyLink);
   const subject = "Verify Your Entrance Pro Email Address (Expires in 24 Hours)";
-  const text = "Hi " + params.name + ", verify your Entrance Pro email address (expires in 24 hours): " + params.verifyLink;
-  const html = card(
-    wrap("h2", "style=margin:0 0 12px;font-size:20px", "Verify your email address") +
-    wrap("p", "style=margin:0 0 12px;color:#334155", "Hi " + escapeHtml(params.name) + ", please verify your email address to complete your Entrance Pro account setup. This link expires in 24 hours.") +
-    btn(escapeHtml(params.verifyLink), "Verify Email") +
-    wrap("p", "style=margin:16px 0 0;font-size:12px;color:#64748b", "If you did not create this account, you can safely ignore this email. Link: " + escapeHtml(params.verifyLink))
-  );
-  await transporter.sendMail({ from: "Entrance Pro " + String.fromCharCode(60) + process.env.SMTP_USER + String.fromCharCode(62), to: params.to, subject, text, html });
+  const text = `Hi ${params.name}, verify your Entrance Pro email address (expires in 24 hours): ${safeLink}`;
+
+  const bodyHtml = `
+    <p style="margin:0 0 12px;font-size:15px;line-height:1.5;">Hi <strong>${escapeHtml(params.name)}</strong>,</p>
+    <p style="margin:0 0 12px;font-size:14px;line-height:1.6;color:#334155;">
+      Please verify your email address to complete your Entrance Pro account setup. This link expires in <strong>24 hours</strong>.
+    </p>
+    ${renderButton(safeLink, "Verify Email")}
+    <p style="margin:0;font-size:12px;line-height:1.6;color:#64748b;word-break:break-all;">
+      If you did not create this account, you can safely ignore this email.<br/>
+      Direct link: <a href="${escapeHtml(safeLink)}" style="color:#4f46e5;text-decoration:none;">${escapeHtml(safeLink)}</a>
+    </p>
+  `;
+
+  const html = renderShell({
+    eyebrow: "Account Verification",
+    heading: "Verify your email address",
+    bodyHtml,
+  });
+
+  await transporter.sendMail({
+    from: `Entrance Pro <${smtpUser}>`,
+    to: params.to,
+    subject,
+    text,
+    html,
+  });
 }
