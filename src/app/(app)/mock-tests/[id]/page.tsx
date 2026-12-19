@@ -71,7 +71,7 @@ export default async function MockTestTakePage({
           ],
         },
       },
-      include: { options: { orderBy: { position: "asc" } } },
+      include: { options: { orderBy: { position: "asc" } }, subject: { select: { name: true, slug: true } } },
       take: 9 - sourceQuestions.length,
     });
     sourceQuestions = [...sourceQuestions, ...extra];
@@ -115,3 +115,4 @@ export default async function MockTestTakePage({
     />
   );
 }
+
