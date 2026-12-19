@@ -37,6 +37,10 @@ export default async function MockTestTakePage({
 
   const subjectFilter = subject?.trim().toLowerCase() ?? "";
   const hasSubjectFilter = Boolean(subjectFilter && subjectFilter !== "all");
+  const isDiagnostic = mockTest.title.toLowerCase().includes("diagnostic");
+
+  const examSeed = `${mockTest.examination.code}:${mockTest.id}`;
+  const seedHash = [...examSeed].reduce((acc, ch) => (acc * 31 + ch.charCodeAt(0)) >>> 0, 0);
 
   const filteredLinks = mockTest.questions.filter((link) => {
     if (link.question.examinationId !== mockTest.examinationId) return false;
@@ -51,7 +55,34 @@ export default async function MockTestTakePage({
     );
   });
 
-  let sourceQuestions = (
+  const bankQuestions = await db.question.findMany({
+    where: {
+      examinationId: mockTest.examinationId,
+      ...(hasSubjectFilter
+        ? {
+            subject: {
+              OR: [
+                { slug: { contains: subjectFilter, mode: "insensitive" } },
+                { name: { contains: subjectFilter, mode: "insensitive" } },
+              ],
+            },
+          }
+        : {}),
+    },
+    include: {
+      options: { orderBy: { position: "asc" } },
+      subject: { select: { name: true, slug: true } },
+    },
+    orderBy: { id: "asc" },
+    take: 60,
+  });
+
+  const rotatedBank =
+    bankQuestions.length > 0
+      ? bankQuestions.map((_, i) => bankQuestions[(seedHash + i) % bankQuestions.length])
+      : [];
+
+  const linkedQuestions = (
     filteredLinks.length > 0
       ? filteredLinks
       : mockTest.questions.filter(
@@ -59,25 +90,27 @@ export default async function MockTestTakePage({
         )
   ).map((link) => link.question);
 
-  if (hasSubjectFilter && sourceQuestions.length < 9) {
-    const extra = await db.question.findMany({
-      where: {
-        examinationId: mockTest.examinationId,
-        id: { notIn: sourceQuestions.map((q) => q.id) },
-        subject: {
-          OR: [
-            { slug: { contains: subjectFilter, mode: "insensitive" } },
-            { name: { contains: subjectFilter, mode: "insensitive" } },
-          ],
-        },
-      },
-      include: { options: { orderBy: { position: "asc" } }, subject: { select: { name: true, slug: true } } },
-      take: 9 - sourceQuestions.length,
-    });
-    sourceQuestions = [...sourceQuestions, ...extra];
-  }
+  // For filtered diagnostics, prioritize exam-specific rotated bank questions
+  // so BITSAT and AEEE do not collide on Q1-Q3.
+  const combined =
+    isDiagnostic && hasSubjectFilter
+      ? [...rotatedBank, ...linkedQuestions]
+      : [...linkedQuestions, ...rotatedBank];
 
-  const examQuestions = sourceQuestions.map((q) => ({
+  const seenIds = new Set<string>();
+  const seenStatements = new Set<string>();
+  const deduped = combined.filter((q) => {
+    if (q.examinationId !== mockTest.examinationId) return false;
+    if (seenIds.has(q.id)) return false;
+    const normStmt = (q.statement ?? "").trim().toLowerCase();
+    if (normStmt && seenStatements.has(normStmt)) return false;
+    seenIds.add(q.id);
+    if (normStmt) seenStatements.add(normStmt);
+    return true;
+  });
+
+  const targetCount = isDiagnostic ? 9 : deduped.length;
+  const scopedQuestions = deduped.slice(0, targetCount).map((q) => ({
     id: q.id,
     prompt: q.statement ?? "",
     options: q.options ?? [],
@@ -85,14 +118,6 @@ export default async function MockTestTakePage({
     marks: q.marks,
     negativeMarks: q.negativeMarks,
   }));
-
-  const isDiagnostic = mockTest.title.toLowerCase().includes("diagnostic");
-  let scopedQuestions = examQuestions;
-  if (isDiagnostic && examQuestions.length > 9) {
-    const hash = [...mockTest.id].reduce((acc, ch) => (acc * 31 + ch.charCodeAt(0)) >>> 0, 0);
-    const start = hash % examQuestions.length;
-    scopedQuestions = Array.from({ length: 9 }, (_, i) => examQuestions[(start + i) % examQuestions.length]);
-  }
 
   const rule = getDiagnosticRule(mockTest.examination.code, mockTest.title);
   const durationMinutes = rule ? rule.durationMinutes : mockTest.durationMinutes;
@@ -115,4 +140,3 @@ export default async function MockTestTakePage({
     />
   );
 }
-
