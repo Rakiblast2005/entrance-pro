@@ -1,71 +1,101 @@
-﻿export type DiagnosticRule = {
-  examCode: string;
+export type DiagnosticRule = {
+  questionCount: 9;
+  durationMinutes: number;
   correctMarks: number;
-  mcqNegativeMarks: number;
-  natNegativeMarks: number;
+  mcqNegativeMarks: number; // positive magnitude, e.g. 1 means -1
+  natNegativeMarks: number; // positive magnitude, e.g. 0 means no negative
   totalMarks: number;
-  durationMinutes?: number;
 };
 
-const DIAGNOSTIC_RULES: Record<string, DiagnosticRule> = {
-  JEE: { examCode: "JEE", correctMarks: 4, mcqNegativeMarks: 1, natNegativeMarks: 0, totalMarks: 300 },
-  NEET: { examCode: "NEET", correctMarks: 4, mcqNegativeMarks: 1, natNegativeMarks: 0, totalMarks: 720 },
+export const DIAGNOSTIC_RULES: Record<string, DiagnosticRule> = {
+  AEEE: {
+    questionCount: 9,
+    durationMinutes: 15,
+    correctMarks: 3,
+    mcqNegativeMarks: 1,
+    natNegativeMarks: 1,
+    totalMarks: 27,
+  },
+  BITSAT: {
+    questionCount: 9,
+    durationMinutes: 13,
+    correctMarks: 3,
+    mcqNegativeMarks: 1,
+    natNegativeMarks: 1,
+    totalMarks: 27,
+  },
+  SNUCEE: {
+    questionCount: 9,
+    durationMinutes: 17,
+    correctMarks: 4,
+    mcqNegativeMarks: 1,
+    natNegativeMarks: 1,
+    totalMarks: 36,
+  },
+  VITEEE: {
+    questionCount: 9,
+    durationMinutes: 11,
+    correctMarks: 4,
+    mcqNegativeMarks: 1,
+    natNegativeMarks: 1,
+    totalMarks: 36,
+  },
+  SRMJEEE: {
+    questionCount: 9,
+    durationMinutes: 11,
+    correctMarks: 1,
+    mcqNegativeMarks: 0,
+    natNegativeMarks: 0,
+    totalMarks: 9,
+  },
+  "JEE MAIN": {
+    questionCount: 9,
+    durationMinutes: 22,
+    correctMarks: 4,
+    mcqNegativeMarks: 1,
+    natNegativeMarks: 1,
+    totalMarks: 36,
+  },
+  MET: {
+    questionCount: 9,
+    durationMinutes: 18,
+    correctMarks: 4,
+    mcqNegativeMarks: 1,
+    natNegativeMarks: 0,
+    totalMarks: 36,
+  },
+  COMEDK: {
+    questionCount: 9,
+    durationMinutes: 9,
+    correctMarks: 1,
+    mcqNegativeMarks: 0,
+    natNegativeMarks: 0,
+    totalMarks: 9,
+  },
 };
 
-export function getDiagnosticRule(examCode?: string | null, _title?: string | null): DiagnosticRule | null {
-  if (!examCode) return null;
-  const key = examCode.trim().toUpperCase();
-  if (DIAGNOSTIC_RULES[key]) return DIAGNOSTIC_RULES[key];
-  if (key.includes("JEE")) return DIAGNOSTIC_RULES.JEE;
-  if (key.includes("NEET")) return DIAGNOSTIC_RULES.NEET;
+export function getDiagnosticRule(
+  examCode: string | null | undefined,
+  title: string | null | undefined,
+): DiagnosticRule | null {
+  if (!examCode || !title || !/diagnostic/i.test(title)) return null;
+  const code = examCode.trim().toUpperCase();
+  if (DIAGNOSTIC_RULES[code]) return DIAGNOSTIC_RULES[code]; // exact match first
+  const compact = code.replace(/[^A-Z0-9]/g, "");
+  if (compact.startsWith("COMEDK")) return DIAGNOSTIC_RULES.COMEDK; // "COMEDK UGET"
+  if (compact === "JEE" || compact === "JEEMAIN") return DIAGNOSTIC_RULES["JEE MAIN"];
   return null;
 }
+
 export type QuestionMarkingInput = {
   type?: string | null;
-  questionType?: string | null;
-  kind?: string | null;
   marks?: number | null;
   negativeMarks?: number | null;
 };
 
 export function isNumericalQuestion(q: QuestionMarkingInput): boolean {
-  const raw = `${q.type ?? ""} ${q.questionType ?? ""} ${q.kind ?? ""}`
-    .trim()
-    .toUpperCase();
-  return (
-    raw.includes("NAT") ||
-    raw.includes("NUMERICAL") ||
-    raw.includes("INTEGER") ||
-    raw.includes("NUMERIC")
-  );
-}
-
-export function getQuestionMarking(
-  rule: DiagnosticRule | null,
-  q: QuestionMarkingInput
-): { correct: number; wrongPenalty: number; label: string } {
-  if (!rule) {
-    const correct = typeof q.marks === "number" ? q.marks : 4;
-    const wrongPenalty = Math.abs(q.negativeMarks ?? 0);
-    return {
-      correct,
-      wrongPenalty,
-      label: wrongPenalty > 0 ? `+${correct} / -${wrongPenalty}` : `+${correct} / 0`,
-    };
-  }
-
-  const isNat = isNumericalQuestion(q);
-  const wrongPenalty = isNat
-    ? Math.abs(rule.natNegativeMarks)
-    : Math.abs(rule.mcqNegativeMarks);
-
-  return {
-    correct: rule.correctMarks,
-    wrongPenalty,
-    label: isNat
-      ? `NAT: +${rule.correctMarks} / -${wrongPenalty}`
-      : `MCQ: +${rule.correctMarks} / -${wrongPenalty}`,
-  };
+  const t = (q.type ?? "").toUpperCase();
+  return t.includes("NAT") || t.includes("NUMERIC") || t.includes("INTEGER");
 }
 
 export function scoreDiagnosticAnswer(params: {
@@ -76,16 +106,10 @@ export function scoreDiagnosticAnswer(params: {
 }): number {
   const answer = (params.selectedAnswer ?? "").trim();
   if (!answer) return 0;
-
-  const isCorrect =
-    answer.toLowerCase() === params.correctAnswer.trim().toLowerCase();
-  if (isCorrect) return params.rule.correctMarks;
-
-  const penalty = isNumericalQuestion(params.question)
-    ? Math.abs(params.rule.natNegativeMarks)
-    : Math.abs(params.rule.mcqNegativeMarks);
-
-  return -penalty;
+  if (answer.toLowerCase() === params.correctAnswer.trim().toLowerCase()) {
+    return params.rule.correctMarks;
+  }
+  return -(isNumericalQuestion(params.question)
+    ? params.rule.natNegativeMarks
+    : params.rule.mcqNegativeMarks);
 }
-
-
