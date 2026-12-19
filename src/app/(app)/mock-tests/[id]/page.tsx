@@ -36,9 +36,11 @@ export default async function MockTestTakePage({
   if (!mockTest) notFound();
 
   const subjectFilter = subject?.trim().toLowerCase() ?? "";
+  const hasSubjectFilter = Boolean(subjectFilter && subjectFilter !== "all");
+
   const filteredLinks = mockTest.questions.filter((link) => {
     if (link.question.examinationId !== mockTest.examinationId) return false;
-    if (!subjectFilter || subjectFilter === "all") return true;
+    if (!hasSubjectFilter) return true;
     const subjName = link.question.subject?.name?.toLowerCase() ?? "";
     const subjSlug = link.question.subject?.slug?.toLowerCase() ?? "";
     const section = link.sectionName?.toLowerCase() ?? "";
@@ -49,17 +51,39 @@ export default async function MockTestTakePage({
     );
   });
 
-  const sourceLinks = filteredLinks.length > 0 ? filteredLinks : mockTest.questions.filter(
-    (link) => link.question.examinationId === mockTest.examinationId
-  );
+  let sourceQuestions = (
+    filteredLinks.length > 0
+      ? filteredLinks
+      : mockTest.questions.filter(
+          (link) => link.question.examinationId === mockTest.examinationId
+        )
+  ).map((link) => link.question);
 
-  const examQuestions = sourceLinks.map((link) => ({
-    id: link.question.id,
-    prompt: link.question.statement ?? "",
-    options: link.question.options ?? [],
-    type: link.question.type ?? "MCQ",
-    marks: link.question.marks,
-    negativeMarks: link.question.negativeMarks,
+  if (hasSubjectFilter && sourceQuestions.length < 9) {
+    const extra = await db.question.findMany({
+      where: {
+        examinationId: mockTest.examinationId,
+        id: { notIn: sourceQuestions.map((q) => q.id) },
+        subject: {
+          OR: [
+            { slug: { contains: subjectFilter, mode: "insensitive" } },
+            { name: { contains: subjectFilter, mode: "insensitive" } },
+          ],
+        },
+      },
+      include: { options: { orderBy: { position: "asc" } } },
+      take: 9 - sourceQuestions.length,
+    });
+    sourceQuestions = [...sourceQuestions, ...extra];
+  }
+
+  const examQuestions = sourceQuestions.map((q) => ({
+    id: q.id,
+    prompt: q.statement ?? "",
+    options: q.options ?? [],
+    type: q.type ?? "MCQ",
+    marks: q.marks,
+    negativeMarks: q.negativeMarks,
   }));
 
   const isDiagnostic = mockTest.title.toLowerCase().includes("diagnostic");
@@ -72,7 +96,11 @@ export default async function MockTestTakePage({
 
   const rule = getDiagnosticRule(mockTest.examination.code, mockTest.title);
   const durationMinutes = rule ? rule.durationMinutes : mockTest.durationMinutes;
-  const totalMarks = rule ? rule.totalMarks : mockTest.totalMarks;
+  const totalMarks = hasSubjectFilter
+    ? scopedQuestions.reduce((sum, q) => sum + (q.marks ?? 4), 0)
+    : rule
+      ? rule.totalMarks
+      : mockTest.totalMarks;
 
   return (
     <MockTestRunner
