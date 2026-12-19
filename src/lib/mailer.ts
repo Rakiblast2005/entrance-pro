@@ -37,36 +37,32 @@ function getTransporter() {
   });
 }
 
-function renderShell(params: {
-  eyebrow: string;
-  heading: string;
+function renderHumanCard(params: {
+  title: string;
   bodyHtml: string;
-  footerNote?: string;
   appOrigin?: string;
+  footerNote?: string;
 }): string {
-  const safeOrigin = sanitizeUrl(params.appOrigin ?? "https://entrance-pro.vercel.app");
-  const dashUrl = `${safeOrigin.replace(/\/$/, "")}/dashboard`;
+  const safeOrigin = sanitizeUrl(params.appOrigin ?? "https://entrance-pro.vercel.app").replace(/\/$/, "");
+  const dashUrl = `${safeOrigin}/dashboard`;
 
   return `<!doctype html>
 <html lang="en">
-  <body style="margin:0;padding:24px;background:#f4f6fb;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#0f172a;">
-    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:560px;margin:0 auto;background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;">
+  <body style="margin:0;padding:28px 16px;background:#f6f7f9;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#18181b;">
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:540px;margin:0 auto;background:#ffffff;border:1px solid #e4e4e7;border-radius:14px;">
       <tr>
-        <td style="padding:20px 28px;background:#0b1220;color:#ffffff;">
-          <div style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#93c5fd;font-weight:700;">${escapeHtml(params.eyebrow)}</div>
-          <h1 style="margin:6px 0 0;font-size:20px;line-height:1.3;font-weight:700;">${escapeHtml(params.heading)}</h1>
-        </td>
-      </tr>
-      <tr>
-        <td style="padding:24px 28px;">
+        <td style="padding:28px 30px 24px;">
+          <div style="margin-bottom:18px;font-size:13px;font-weight:700;letter-spacing:0.01em;color:#3f3f46;">
+            <span style="display:inline-block;width:8px;height:8px;border-radius:999px;background:#4f46e5;margin-right:8px;vertical-align:middle;"></span>Entrance Pro
+          </div>
+          <h1 style="margin:0 0 14px;font-size:21px;line-height:1.3;font-weight:650;color:#09090b;">${escapeHtml(params.title)}</h1>
           ${params.bodyHtml}
         </td>
       </tr>
       <tr>
-        <td style="padding:16px 28px;background:#f8fafc;border-top:1px solid #e2e8f0;font-size:12px;line-height:1.55;color:#64748b;">
-          <div>Entrance Pro &middot; B.Tech Entrance Preparation &amp; Admission Suite</div>
-          <div style="margin-top:4px;"><a href="${escapeHtml(dashUrl)}" style="color:#64748b;text-decoration:none;">${escapeHtml(dashUrl)}</a></div>
-          ${params.footerNote ? `<div style="margin-top:8px;font-size:11px;color:#64748b;">${params.footerNote}</div>` : ""}
+        <td style="padding:16px 30px;border-top:1px solid #f4f4f5;font-size:12px;line-height:1.6;color:#71717a;">
+          <div>Sent by the Entrance Pro team &middot; <a href="${escapeHtml(dashUrl)}" style="color:#52525b;text-decoration:underline;">Dashboard</a></div>
+          ${params.footerNote ? `<div style="margin-top:4px;">${params.footerNote}</div>` : ""}
         </td>
       </tr>
     </table>
@@ -76,26 +72,22 @@ function renderShell(params: {
 
 function renderButton(href: string, label: string): string {
   const safeHref = escapeHtml(sanitizeUrl(href));
-  return `<table role="presentation" cellspacing="0" cellpadding="0" style="margin:20px 0 14px;">
-    <tr>
-      <td style="background:#4f46e5;border-radius:8px;">
-        <a href="${safeHref}" style="display:inline-block;padding:12px 22px;color:#ffffff;font-size:14px;font-weight:600;text-decoration:none;">${escapeHtml(label)}</a>
-      </td>
-    </tr>
-  </table>`;
+  return `<div style="margin:22px 0 14px;">
+    <a href="${safeHref}" style="display:inline-block;padding:11px 19px;background:#4f46e5;color:#ffffff;font-size:14px;font-weight:600;text-decoration:none;border-radius:8px;">${escapeHtml(label)}</a>
+  </div>`;
 }
 
-function renderMetaTable(rows: Array<[string, string]>): string {
-  const trs = rows
+function renderDetails(rows: Array<[string, string]>): string {
+  const items = rows
     .map(
       ([label, value]) => `<tr>
-        <td style="padding:6px 0;color:#64748b;font-size:13px;width:120px;vertical-align:top;">${escapeHtml(label)}</td>
-        <td style="padding:6px 0;color:#0f172a;font-size:13px;font-weight:600;vertical-align:top;">${escapeHtml(value)}</td>
+        <td style="padding:5px 12px 5px 0;color:#71717a;font-size:13px;white-space:nowrap;vertical-align:top;">${escapeHtml(label)}</td>
+        <td style="padding:5px 0;color:#18181b;font-size:13px;vertical-align:top;">${escapeHtml(value)}</td>
       </tr>`
     )
     .join("");
 
-  return `<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:10px 14px;margin:14px 0 18px;">${trs}</table>`;
+  return `<table role="presentation" cellspacing="0" cellpadding="0" style="margin:14px 0 6px;border-left:2px solid #e4e4e7;padding-left:14px;">${items}</table>`;
 }
 
 export async function sendGoogleAuthEmail(params: {
@@ -112,44 +104,42 @@ export async function sendGoogleAuthEmail(params: {
   }
 
   const smtpUser = process.env.SMTP_USER!;
-  const timestamp = new Date().toLocaleString("en-IN", {
-    timeZone: "Asia/Kolkata",
-    dateStyle: "medium",
-    timeStyle: "short",
-  });
+  const supportEmail = "entrancepro.team@gmail.com";
   const safeOrigin = sanitizeUrl(params.appOrigin).replace(/\/$/, "");
   const dashUrl = `${safeOrigin}/dashboard`;
   const profileUrl = `${safeOrigin}/profile`;
-  const supportEmail = "rakeshnagarajan86@gmail.com";
+  const firstName = params.name.trim().split(/\s+/)[0] || params.name;
 
   if (params.isNewUser) {
-    const subject = "Welcome to Entrance Pro - Your Engineering Exam Prep Account is Active";
+    const subject = "Welcome to Entrance Pro";
     const text = [
-      `Welcome to Entrance Pro, ${params.name}!`,
-      "Your account is ready. Access official syllabi, CBT mock tests, and your Mistake Notebook.",
+      `Hey ${firstName},`,
+      "",
+      "Your Entrance Pro account is all set. Syllabi, CBT mocks, and your Mistake Notebook are ready whenever you want to dive in.",
       `Dashboard: ${dashUrl}`,
-      `To opt out of non-essential updates, email ${supportEmail} with subject Unsubscribe.`,
+      "",
+      `If you'd rather not get non-essential notes, reply with Unsubscribe or email ${supportEmail}.`,
     ].join("\n");
 
     const bodyHtml = `
-      <p style="margin:0 0 12px;font-size:15px;line-height:1.5;">Hi <strong>${escapeHtml(params.name)}</strong>,</p>
-      <p style="margin:0 0 14px;font-size:14px;line-height:1.6;color:#334155;">
-        Your account (<strong>${escapeHtml(params.to)}</strong>) is ready. Access official syllabi, CBT mock tests, and your Mistake Notebook.
+      <p style="margin:0 0 12px;font-size:15px;line-height:1.6;color:#27272a;">Hey ${escapeHtml(firstName)},</p>
+      <p style="margin:0 0 12px;font-size:15px;line-height:1.6;color:#27272a;">
+        Your account (<strong>${escapeHtml(params.to)}</strong>) is ready. Your syllabi, CBT mock tests, and Mistake Notebook are all in one place.
       </p>
-      ${renderButton(dashUrl, "Open Dashboard")}
-      <p style="margin:0;font-size:12px;color:#64748b;word-break:break-all;">Direct link: <a href="${escapeHtml(dashUrl)}" style="color:#4f46e5;text-decoration:none;">${escapeHtml(dashUrl)}</a></p>
+      ${renderButton(dashUrl, "Jump into Dashboard")}
+      <p style="margin:0;font-size:12px;color:#71717a;word-break:break-all;">Or copy this link: <a href="${escapeHtml(dashUrl)}" style="color:#4f46e5;text-decoration:none;">${escapeHtml(dashUrl)}</a></p>
     `;
 
-    const html = renderShell({
-      eyebrow: "Entrance Pro Welcome",
-      heading: `Welcome to Entrance Pro, ${params.name}!`,
+    const html = renderHumanCard({
+      title: "Good to have you on Entrance Pro",
       bodyHtml,
       appOrigin: safeOrigin,
-      footerNote: `Do not want non-essential updates? Email <a href="mailto:${escapeHtml(supportEmail)}" style="color:#64748b;">${escapeHtml(supportEmail)}</a> with subject Unsubscribe.`,
+      footerNote: `Want fewer emails? Reply with Unsubscribe or write to <a href="mailto:${escapeHtml(supportEmail)}" style="color:#52525b;">${escapeHtml(supportEmail)}</a>.`,
     });
 
     await transporter.sendMail({
       from: `Entrance Pro <${smtpUser}>`,
+      replyTo: supportEmail,
       to: params.to,
       subject,
       text,
@@ -159,49 +149,54 @@ export async function sendGoogleAuthEmail(params: {
     return;
   }
 
-  const metaRows: Array<[string, string]> = [
+  const timestamp = new Date().toLocaleString("en-IN", {
+    timeZone: "Asia/Kolkata",
+    dateStyle: "medium",
+    timeStyle: "short",
+  });
+
+  const detailRows: Array<[string, string]> = [
     ["Account", params.to],
-    ["Method", "Google OAuth"],
-    ["Time", `${timestamp} IST`],
-    ...(params.meta?.location ? [["Location", params.meta.location] as [string, string]] : []),
-    ...(params.meta?.browser ? [["Browser / OS", params.meta.browser] as [string, string]] : []),
-    ...(params.meta?.ipAddress ? [["IP Address", params.meta.ipAddress] as [string, string]] : []),
+    ["Signed in with", "Google"],
+    ["When", `${timestamp} IST`],
+    ...(params.meta?.location ? [["Where", params.meta.location] as [string, string]] : []),
+    ...(params.meta?.browser ? [["Device", params.meta.browser] as [string, string]] : []),
+    ...(params.meta?.ipAddress ? [["IP", params.meta.ipAddress] as [string, string]] : []),
   ];
 
-  const subject = "Entrance Pro - New Sign-In with Google";
+  const subject = "Quick heads-up: Google sign-in to Entrance Pro";
   const text = [
-    "New Google Sign-In Detected",
-    `Hi ${params.name}, your account (${params.to}) signed in via Google on ${timestamp} IST.`,
-    ...metaRows.map(([k, v]) => `${k}: ${v}`),
-    `Open Dashboard: ${dashUrl}`,
-    `Don't recognize this activity? Review your profile & security: ${profileUrl}`,
+    `Hey ${firstName},`,
+    "",
+    `We just noticed a Google sign-in for ${params.to}.`,
+    ...detailRows.map(([k, v]) => `${k}: ${v}`),
+    "",
+    `Dashboard: ${dashUrl}`,
+    `Wasn't you? Check your profile (${profileUrl}) or reply to ${supportEmail}.`,
   ].join("\n");
 
   const bodyHtml = `
-    <p style="margin:0 0 12px;font-size:15px;line-height:1.5;">Hi <strong>${escapeHtml(params.name)}</strong>,</p>
-    <p style="margin:0 0 12px;font-size:14px;line-height:1.6;color:#334155;">
-      Your account (<a href="mailto:${escapeHtml(params.to)}" style="color:#4f46e5;text-decoration:none;">${escapeHtml(params.to)}</a>) recently signed in via Google.
+    <p style="margin:0 0 12px;font-size:15px;line-height:1.6;color:#27272a;">Hey ${escapeHtml(firstName)},</p>
+    <p style="margin:0 0 10px;font-size:15px;line-height:1.6;color:#27272a;">
+      Just a quick note that your account signed in with Google. If that was you, you don&apos;t need to do anything.
     </p>
-    ${renderMetaTable(metaRows)}
+    ${renderDetails(detailRows)}
     ${renderButton(dashUrl, "Open Dashboard")}
-    <p style="margin:0 0 18px;font-size:12px;color:#64748b;word-break:break-all;">Direct link: <a href="${escapeHtml(dashUrl)}" style="color:#4f46e5;text-decoration:none;">${escapeHtml(dashUrl)}</a></p>
-    <div style="border-top:1px solid #e2e8f0;padding-top:14px;">
-      <p style="margin:0 0 4px;font-size:13px;font-weight:700;color:#0f172a;">Don&apos;t recognize this activity?</p>
-      <p style="margin:0;font-size:12px;line-height:1.6;color:#475569;">
-        Review your account in <a href="${escapeHtml(profileUrl)}" style="color:#4f46e5;text-decoration:none;">Profile &amp; Security</a> or contact <a href="mailto:${escapeHtml(supportEmail)}" style="color:#4f46e5;text-decoration:none;">${escapeHtml(supportEmail)}</a>. Common causes include a new browser, VPN, private relay, or campus network.
-      </p>
-    </div>
+    <p style="margin:0 0 20px;font-size:12px;color:#71717a;word-break:break-all;">Direct link: <a href="${escapeHtml(dashUrl)}" style="color:#4f46e5;text-decoration:none;">${escapeHtml(dashUrl)}</a></p>
+    <p style="margin:0;font-size:13px;line-height:1.6;color:#52525b;">
+      <strong>Wasn&apos;t you?</strong> Take a look at <a href="${escapeHtml(profileUrl)}" style="color:#4f46e5;text-decoration:underline;">your profile</a> or simply reply to this email so we can help secure your account.
+    </p>
   `;
 
-  const html = renderShell({
-    eyebrow: "Entrance Pro Security",
-    heading: "New Google Sign-In Detected",
+  const html = renderHumanCard({
+    title: "New sign-in to your account",
     bodyHtml,
     appOrigin: safeOrigin,
   });
 
   await transporter.sendMail({
     from: `Entrance Pro <${smtpUser}>`,
+    replyTo: supportEmail,
     to: params.to,
     subject,
     text,
@@ -217,30 +212,32 @@ export async function sendPasswordResetEmail(params: { to: string; name: string;
   }
 
   const smtpUser = process.env.SMTP_USER!;
+  const supportEmail = "entrancepro.team@gmail.com";
   const safeLink = sanitizeUrl(params.resetLink);
-  const subject = "Reset Your Entrance Pro Password (Expires in 30 Minutes)";
-  const text = `Hi ${params.name}, reset your Entrance Pro password (expires in 30 minutes): ${safeLink}`;
+  const firstName = params.name.trim().split(/\s+/)[0] || params.name;
+  const subject = "Reset your Entrance Pro password";
+  const text = `Hey ${firstName}, here's your password reset link (valid for 30 minutes): ${safeLink}`;
 
   const bodyHtml = `
-    <p style="margin:0 0 12px;font-size:15px;line-height:1.5;">Hi <strong>${escapeHtml(params.name)}</strong>,</p>
-    <p style="margin:0 0 12px;font-size:14px;line-height:1.6;color:#334155;">
-      We received a password reset request for your Entrance Pro account. This link expires in <strong>30 minutes</strong>.
+    <p style="margin:0 0 12px;font-size:15px;line-height:1.6;color:#27272a;">Hey ${escapeHtml(firstName)},</p>
+    <p style="margin:0 0 12px;font-size:15px;line-height:1.6;color:#27272a;">
+      Someone asked to reset the password for <strong>${escapeHtml(params.to)}</strong>. Use the button below within 30 minutes to pick a new one.
     </p>
     ${renderButton(safeLink, "Reset Password")}
-    <p style="margin:0;font-size:12px;line-height:1.6;color:#64748b;word-break:break-all;">
-      If you did not request this, you can safely ignore this email.<br/>
-      Direct link: <a href="${escapeHtml(safeLink)}" style="color:#4f46e5;text-decoration:none;">${escapeHtml(safeLink)}</a>
+    <p style="margin:0;font-size:12px;line-height:1.6;color:#71717a;word-break:break-all;">
+      Didn&apos;t ask for this? Ignore this note—your password stays as is.<br/>
+      Link: <a href="${escapeHtml(safeLink)}" style="color:#4f46e5;text-decoration:none;">${escapeHtml(safeLink)}</a>
     </p>
   `;
 
-  const html = renderShell({
-    eyebrow: "Account Security",
-    heading: "Reset your password",
+  const html = renderHumanCard({
+    title: "Reset your password",
     bodyHtml,
   });
 
   await transporter.sendMail({
     from: `Entrance Pro <${smtpUser}>`,
+    replyTo: supportEmail,
     to: params.to,
     subject,
     text,
@@ -256,30 +253,32 @@ export async function sendEmailVerificationEmail(params: { to: string; name: str
   }
 
   const smtpUser = process.env.SMTP_USER!;
+  const supportEmail = "entrancepro.team@gmail.com";
   const safeLink = sanitizeUrl(params.verifyLink);
-  const subject = "Verify Your Entrance Pro Email Address (Expires in 24 Hours)";
-  const text = `Hi ${params.name}, verify your Entrance Pro email address (expires in 24 hours): ${safeLink}`;
+  const firstName = params.name.trim().split(/\s+/)[0] || params.name;
+  const subject = "Confirm your email for Entrance Pro";
+  const text = `Hey ${firstName}, confirm your email address (link expires in 24 hours): ${safeLink}`;
 
   const bodyHtml = `
-    <p style="margin:0 0 12px;font-size:15px;line-height:1.5;">Hi <strong>${escapeHtml(params.name)}</strong>,</p>
-    <p style="margin:0 0 12px;font-size:14px;line-height:1.6;color:#334155;">
-      Please verify your email address to complete your Entrance Pro account setup. This link expires in <strong>24 hours</strong>.
+    <p style="margin:0 0 12px;font-size:15px;line-height:1.6;color:#27272a;">Hey ${escapeHtml(firstName)},</p>
+    <p style="margin:0 0 12px;font-size:15px;line-height:1.6;color:#27272a;">
+      Quick step before you get started: confirm that <strong>${escapeHtml(params.to)}</strong> belongs to you. This link works for 24 hours.
     </p>
-    ${renderButton(safeLink, "Verify Email")}
-    <p style="margin:0;font-size:12px;line-height:1.6;color:#64748b;word-break:break-all;">
-      If you did not create this account, you can safely ignore this email.<br/>
-      Direct link: <a href="${escapeHtml(safeLink)}" style="color:#4f46e5;text-decoration:none;">${escapeHtml(safeLink)}</a>
+    ${renderButton(safeLink, "Confirm Email")}
+    <p style="margin:0;font-size:12px;line-height:1.6;color:#71717a;word-break:break-all;">
+      Not your account? You can safely ignore this message.<br/>
+      Link: <a href="${escapeHtml(safeLink)}" style="color:#4f46e5;text-decoration:none;">${escapeHtml(safeLink)}</a>
     </p>
   `;
 
-  const html = renderShell({
-    eyebrow: "Account Verification",
-    heading: "Verify your email address",
+  const html = renderHumanCard({
+    title: "Confirm your email",
     bodyHtml,
   });
 
   await transporter.sendMail({
     from: `Entrance Pro <${smtpUser}>`,
+    replyTo: supportEmail,
     to: params.to,
     subject,
     text,
