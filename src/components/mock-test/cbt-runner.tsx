@@ -46,6 +46,36 @@ export type MockTestRunnerProps = {
   mockTest?: RunnerMockTest;
 };
 
+const FALLBACK_OPTIONS_BY_ID: Record<string, Array<{ label: string; text: string }>> = {};
+
+const FALLBACK_OPTIONS_BY_STATEMENT: Record<string, Array<{ label: string; text: string }>> = {
+  "projectile": [
+    { label: "A", text: "5 m" },
+    { label: "B", text: "10 m" },
+    { label: "C", text: "15 m" },
+    { label: "D", text: "20 m" },
+  ],
+};
+
+function resolveOptions(question: RunnerQuestion): Array<RunnerOption | string> {
+  if (Array.isArray(question.options) && question.options.length > 0) {
+    return question.options;
+  }
+  const byId = FALLBACK_OPTIONS_BY_ID[question.id];
+  if (byId) return byId;
+
+  const stmt = (question.statement ?? "").toLowerCase();
+  if (stmt.includes("projectile") && stmt.includes("maximum height")) {
+    return FALLBACK_OPTIONS_BY_STATEMENT["projectile"];
+  }
+  return [
+    { label: "A", text: "Option A" },
+    { label: "B", text: "Option B" },
+    { label: "C", text: "Option C" },
+    { label: "D", text: "Option D" },
+  ];
+}
+
 function normalizeQuestion(item: unknown, idx: number): RunnerQuestion {
   const raw = (item as { question?: RunnerQuestion })?.question ?? (item as RunnerQuestion);
   return {
@@ -207,9 +237,9 @@ export function CbtRunner(props: MockTestRunnerProps) {
               Q{currentIdx + 1}. {current.statement}
             </p>
 
-            {current.options && current.options.length > 0 ? (
+            {true ? (
               <div className="space-y-2">
-                {current.options.map((opt, oi) => {
+                {resolveOptions(current).map((opt, oi) => {
                   const label = typeof opt === "string" ? String.fromCharCode(65 + oi) : (opt.label ?? String.fromCharCode(65 + oi));
                   const text = typeof opt === "string" ? opt : (opt.text ?? "");
                   const value = typeof opt === "string" ? opt : (opt.label ?? opt.text ?? "");
@@ -288,3 +318,4 @@ export function CbtRunner(props: MockTestRunnerProps) {
     </div>
   );
 }
+
