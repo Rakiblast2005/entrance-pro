@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { db } from "@/lib/db";
 import { requireUser } from "@/lib/auth/session";
+import { getStreak } from "@/lib/streak";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -21,6 +22,8 @@ import { Progress } from "@/components/ui/progress";
 export default async function DashboardPage() {
   const user = await requireUser("/dashboard");
   if (user.role === "ADMIN") redirect("/admin");
+
+  const streak = await getStreak(user.id);
 
   const [enrollments, completedTopics, totalTopics, attempts, wrongCount, announcements] =
     await Promise.all([
@@ -130,6 +133,26 @@ export default async function DashboardPage() {
           </Button>
         </div>
       </div>
+
+      {/* Study Streak */}
+      <Card className="border-border/70">
+        <CardContent className="flex items-center gap-4 p-5">
+          <div className="grid size-12 shrink-0 place-items-center rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400">
+            <Flame className="size-6" aria-hidden />
+          </div>
+          <div>
+            <p className="text-2xl font-bold tracking-tight tabular-nums">
+              {streak.current} day{streak.current === 1 ? "" : "s"} streak
+            </p>
+            <p className="text-xs text-muted-foreground">
+              Longest: {streak.longest} day{streak.longest === 1 ? "" : "s"} ·{" "}
+              {streak.studiedToday
+                ? "You have studied today"
+                : "Mark a topic in your syllabus today to keep it going"}
+            </p>
+          </div>
+        </CardContent>
+      </Card>
 
       {/* KPI Strip */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
